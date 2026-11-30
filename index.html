@@ -595,6 +595,39 @@
             font-size: 0; line-height: 0;
         }
         .pillar-icon .ui-icon { width: 22px; height: 22px; }
+
+        @keyframes iconSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+        @keyframes iconPulseGlow {
+            0%, 100% { filter: drop-shadow(0 0 6px rgba(0,212,255,0.35)); opacity: 0.92; }
+            50% { filter: drop-shadow(0 0 14px rgba(0,212,255,0.75)); opacity: 1; }
+        }
+        @keyframes iconShimmer {
+            0% { filter: drop-shadow(0 0 6px rgba(0,212,255,0.3)) hue-rotate(0deg); }
+            50% { filter: drop-shadow(0 0 12px rgba(124,58,237,0.55)) hue-rotate(25deg); }
+            100% { filter: drop-shadow(0 0 6px rgba(0,212,255,0.3)) hue-rotate(0deg); }
+        }
+        @keyframes iconFloatY { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+        @keyframes iconRocket {
+            0%, 100% { transform: translate(0,0) rotate(-12deg); }
+            50% { transform: translate(2px, -3px) rotate(-18deg); }
+        }
+        .ui-icon { animation: iconPulseGlow 3s ease-in-out infinite; will-change: transform, filter; }
+        .achievement:nth-child(1) .ui-icon { animation: iconRocket 2.4s ease-in-out infinite, iconPulseGlow 3s ease-in-out infinite; }
+        .achievement:nth-child(2) .ui-icon { animation: iconFloatY 2.8s ease-in-out infinite, iconPulseGlow 3s ease-in-out infinite; }
+        .achievement:nth-child(3) .ui-icon { animation: iconShimmer 3.5s ease-in-out infinite; }
+        .achievement:nth-child(4) .ui-icon { animation: iconSpin 7s linear infinite, iconPulseGlow 3s ease-in-out infinite; }
+        .pillar:nth-child(1) .ui-icon { animation: iconShimmer 4s ease-in-out infinite; }
+        .pillar:nth-child(2) .ui-icon { animation: iconPulseGlow 2s ease-in-out infinite, iconFloatY 2.2s ease-in-out infinite; }
+        .pillar:nth-child(3) .ui-icon { animation: iconFloatY 3s ease-in-out infinite, iconPulseGlow 3s ease-in-out infinite; }
+        .pillar:nth-child(4) .ui-icon { animation: iconPulseGlow 2.5s ease-in-out infinite; }
+        .skill-category:nth-child(odd) .ui-icon { animation: iconShimmer 5s ease-in-out infinite; }
+        .skill-category:nth-child(even) .ui-icon { animation: iconFloatY 3.2s ease-in-out infinite, iconPulseGlow 3.5s ease-in-out infinite; }
+        .skill-category:nth-child(4n) .ui-icon { animation: iconSpin 10s linear infinite, iconPulseGlow 3s ease-in-out infinite; }
+        .achievement:hover .ui-icon, .pillar:hover .ui-icon, .skill-category:hover .ui-icon {
+            filter: drop-shadow(0 0 16px rgba(0,212,255,0.85));
+        }
+        @media (prefers-reduced-motion: reduce) { .ui-icon { animation: none !important; } }
+
         .social-icon { color: var(--accent-cyan); }
         .social-icon svg { color: inherit; }
         .social-icon:hover { color: #fff; border-color: var(--accent-cyan); }
@@ -1474,7 +1507,7 @@
             <div class="about-photo-wrap fade-in">
                 <div class="about-photo-ring" aria-hidden="true"></div>
                 <button type="button" class="about-photo-btn" id="about-photo-btn" aria-label="Open photo" style="all:unset;display:block;cursor:zoom-in;">
-                <img class="about-photo" src="photo-avatar-240.png" width="180" height="180"
+                <img class="about-photo" src="photo-avatar-240.png?v=20261201" width="180" height="180"
                      alt="Дмитрий Парамонов" loading="lazy" decoding="async">
                 </button>
                 <p class="about-photo-caption">DevOps / SRE Team Lead</p>
@@ -2750,34 +2783,44 @@
         // ========== ABOUT PHOTO LIGHTBOX ==========
         (function initPhotoLightbox() {
             var btn = document.getElementById('about-photo-btn');
+            var wrap = document.querySelector('.about-photo-wrap');
             var root = document.getElementById('photo-lightbox');
             var closeBtn = document.getElementById('photo-lightbox-close');
-            if (!btn || !root) return;
-
-            function openPhoto() {
+            var img = document.getElementById('photo-lightbox-img');
+            if (!root) return;
+            function openPhoto(e) {
+                if (e) { e.preventDefault(); e.stopPropagation(); }
+                if (img) img.src = 'photo-full.jpg?v=20261201';
                 root.classList.add('open');
                 root.setAttribute('aria-hidden', 'false');
                 document.body.classList.add('photo-lightbox-open');
             }
-            function closePhoto() {
+            function closePhoto(e) {
+                if (e) { e.preventDefault(); e.stopPropagation(); }
                 root.classList.remove('open');
                 root.setAttribute('aria-hidden', 'true');
                 document.body.classList.remove('photo-lightbox-open');
             }
-
-            btn.addEventListener('click', function (e) {
-                e.preventDefault();
-                openPhoto();
-            });
-            if (closeBtn) closeBtn.addEventListener('click', function (e) {
-                e.preventDefault();
-                closePhoto();
-            });
-            root.addEventListener('click', function (e) {
-                if (e.target === root) closePhoto();
-            });
+            function bindOpen(el) {
+                if (!el) return;
+                el.addEventListener('click', openPhoto);
+                el.addEventListener('touchend', openPhoto, { passive: false });
+            }
+            bindOpen(btn);
+            if (wrap) {
+                wrap.style.cursor = 'zoom-in';
+                wrap.addEventListener('click', function (e) {
+                    if (e.target.closest && e.target.closest('a')) return;
+                    openPhoto(e);
+                });
+            }
+            if (closeBtn) {
+                closeBtn.addEventListener('click', closePhoto);
+                closeBtn.addEventListener('touchend', closePhoto, { passive: false });
+            }
+            root.addEventListener('click', function (e) { if (e.target === root) closePhoto(e); });
             document.addEventListener('keydown', function (e) {
-                if (e.key === 'Escape' && root.classList.contains('open')) closePhoto();
+                if (e.key === 'Escape' && root.classList.contains('open')) closePhoto(e);
             });
         })();
 
@@ -3262,7 +3305,7 @@
         <button type="button" class="photo-lightbox-close" id="photo-lightbox-close" aria-label="Close">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
-        <img src="photo-avatar-240.png" alt="Дмитрий Парамонов" id="photo-lightbox-img" decoding="async">
+        <img src="photo-full.jpg?v=20261201" alt="Дмитрий Парамонов" id="photo-lightbox-img" decoding="async">
     </div>
 </body>
 </html>
