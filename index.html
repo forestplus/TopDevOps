@@ -368,6 +368,29 @@
             padding: 0.35rem 0.9rem;
         }
         .resume-lightbox-counter strong { color: var(--accent-cyan); }
+        .resume-lightbox-center {
+            display: inline-flex; align-items: center; gap: 0.55rem;
+        }
+        .resume-lightbox-lang {
+            display: inline-flex; gap: 0.35rem;
+            font-family: 'JetBrains Mono', monospace; font-size: 0.72rem;
+        }
+        .resume-lightbox-lang button {
+            background: none;
+            border: 1px solid rgba(255,255,255,0.12);
+            color: var(--text-muted);
+            padding: 0.28rem 0.55rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-family: inherit;
+            -webkit-tap-highlight-color: transparent;
+            transition: border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+        }
+        .resume-lightbox-lang button.active {
+            border-color: var(--accent-cyan);
+            color: var(--accent-cyan);
+            box-shadow: 0 0 10px var(--glow-cyan);
+        }
         .resume-lightbox-frame {
             position: relative;
             flex: 1 1 auto;
@@ -2397,6 +2420,7 @@
                 root.classList.add('open');
                 root.setAttribute('aria-hidden', 'false');
                 document.body.classList.add('resume-lightbox-open');
+                syncLightboxLangButtons();
             }
 
             function closeLightbox() {
@@ -2409,17 +2433,39 @@
                 resetZoom(false);
             }
 
+            function syncLightboxLangButtons() {
+                const wrap = el('resume-lightbox-lang');
+                if (!wrap) return;
+                wrap.querySelectorAll('button').forEach(function (b) {
+                    b.classList.toggle('active', b.getAttribute('data-lang') === lang);
+                });
+            }
+
             function bindListeners() {
                 if (listenersBound) return;
                 const root = el('resume-lightbox');
                 const lbPrev = el('resume-lightbox-prev');
                 const lbNext = el('resume-lightbox-next');
                 const lbClose = el('resume-lightbox-close');
+                const langWrap = el('resume-lightbox-lang');
                 if (!root) return;
 
                 if (lbPrev) lbPrev.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); go(page - 1); });
                 if (lbNext) lbNext.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); go(page + 1); });
                 if (lbClose) lbClose.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); closeLightbox(); });
+
+                if (langWrap) {
+                    langWrap.querySelectorAll('button').forEach(function (btn) {
+                        btn.addEventListener('click', function (e) {
+                            e.preventDefault();
+                            e.stopPropagation();
+                            var nextLang = btn.getAttribute('data-lang');
+                            if (!nextLang || nextLang === lang) return;
+                            var headerBtn = document.querySelector('.lang-switch button[data-lang="' + nextLang + '"]');
+                            if (typeof setLang === 'function') setLang(nextLang, headerBtn || btn);
+                        });
+                    });
+                }
 
                 root.addEventListener('touchstart', onLbTouchStart, { passive: true });
                 root.addEventListener('touchmove', onLbTouchMove, { passive: false });
@@ -2566,6 +2612,7 @@
                 page = 1;
                 renderCarousel();
                 if (lightboxOpen) renderLightbox();
+                syncLightboxLangButtons();
             });
 
             lang = currentLang || 'ru';
@@ -3033,7 +3080,13 @@
             <button type="button" class="resume-lightbox-nav prev" id="resume-lightbox-prev" aria-label="Previous page">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
             </button>
-            <div class="resume-lightbox-counter"><strong id="resume-lightbox-current">1</strong> / <span id="resume-lightbox-total">4</span></div>
+            <div class="resume-lightbox-center">
+                <div class="resume-lightbox-counter"><strong id="resume-lightbox-current">1</strong> / <span id="resume-lightbox-total">4</span></div>
+                <div class="resume-lightbox-lang" id="resume-lightbox-lang">
+                    <button type="button" data-lang="ru" class="active">RU</button>
+                    <button type="button" data-lang="en">EN</button>
+                </div>
+            </div>
             <button type="button" class="resume-lightbox-nav next" id="resume-lightbox-next" aria-label="Next page">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
             </button>
