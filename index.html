@@ -158,11 +158,14 @@
         }
         header.scrolled { padding: 0.6rem 2rem; background: rgba(5,5,8,0.95); }
         .logo {
-            font-family: 'JetBrains Mono', monospace; font-size: 1.1rem; font-weight: 600;
+            font-family: 'JetBrains Mono', monospace; font-size: 1.05rem; font-weight: 600;
             color: var(--accent-cyan); text-shadow: 0 0 20px var(--glow-cyan);
             text-decoration: none; cursor: pointer;
+            display: inline-flex; align-items: center; gap: 0.45rem;
         }
+        .logo svg { width: 18px; height: 18px; flex-shrink: 0; }
         .logo span { color: var(--text-primary); }
+        .logo:hover { filter: brightness(1.15); }
         nav { display: flex; gap: 2rem; align-items: center; }
         nav a {
             color: var(--text-secondary); text-decoration: none; font-size: 0.85rem;
@@ -228,41 +231,85 @@
             display: flex; flex-direction: column; align-items: center; gap: 2.2rem;
             max-width: 760px; width: 100%;
         }
-        /* live ops dashboard — replaces the old terminal + photo */
-        .ops-panel {
-            width: 100%; background: linear-gradient(160deg, rgba(255,255,255,0.05), rgba(255,255,255,0.015));
+        /* Resume page carousel (LinkedIn-style PDF pages) */
+        .resume-carousel {
+            width: 100%; max-width: 420px; margin: 0 auto;
+            background: linear-gradient(160deg, rgba(255,255,255,0.05), rgba(255,255,255,0.015));
             backdrop-filter: blur(18px) saturate(160%); -webkit-backdrop-filter: blur(18px) saturate(160%);
             border: 1px solid rgba(255,255,255,0.09);
-            border-radius: 16px; overflow: hidden; box-shadow: inset 0 1px 0 rgba(255,255,255,0.07), 0 0 40px rgba(0,212,255,0.06);
+            border-radius: 16px; overflow: hidden;
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.07), 0 0 40px rgba(0,212,255,0.06);
+            transition: box-shadow 0.5s ease, border-color 0.35s ease;
         }
-        .ops-header {
-            display: flex; align-items: center; gap: 0.6rem; padding: 0.8rem 1.2rem;
-            border-bottom: 1px solid var(--border); font-family: 'JetBrains Mono', monospace;
-            font-size: 0.72rem; color: var(--text-secondary); letter-spacing: 0.06em;
+        .resume-carousel:hover {
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.09), 0 0 48px rgba(0,212,255,0.12);
         }
-        .ops-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent-green); box-shadow: 0 0 8px var(--accent-green); animation: pulse2 2s infinite; }
-        @keyframes pulse2 { 0%,100% { opacity: 1; } 50% { opacity: 0.4; } }
-        .ops-metrics { display: grid; grid-template-columns: repeat(4, 1fr); }
-        .ops-metric { padding: 1.1rem 0.6rem; text-align: center; border-right: 1px solid var(--border); }
-        .ops-metric:last-child { border-right: none; }
-        .ops-value { font-family: 'JetBrains Mono', monospace; font-size: 1.25rem; font-weight: 700; color: var(--accent-cyan); }
-        .ops-label { font-size: 0.65rem; color: var(--text-muted); margin-top: 0.25rem; }
-        .spark { display: flex; gap: 2px; justify-content: center; align-items: flex-end; height: 16px; margin-top: 0.5rem; }
-        .spark span { width: 3px; border-radius: 1px; background: var(--accent-cyan); opacity: 0.55; animation: sparkPulse 2.2s ease-in-out infinite; transform-origin: bottom; }
-        .spark span:nth-child(1){height:35%;animation-delay:0s;}
-        .spark span:nth-child(2){height:65%;animation-delay:.15s;}
-        .spark span:nth-child(3){height:45%;animation-delay:.3s;}
-        .spark span:nth-child(4){height:80%;animation-delay:.45s;}
-        .spark span:nth-child(5){height:55%;animation-delay:.6s;}
-        .spark span:nth-child(6){height:70%;animation-delay:.75s;}
-        @keyframes sparkPulse { 0%,100% { transform: scaleY(1); } 50% { transform: scaleY(1.5); } }
-        .ops-ticker { border-top: 1px solid var(--border); overflow: hidden; white-space: nowrap; padding: 0.6rem 0; }
-        .ops-ticker-track { display: flex; width: max-content; animation: tickerScroll 24s linear infinite; }
-        .ops-ticker-set { display: flex; gap: 2.2rem; flex-shrink: 0; padding-right: 2.2rem; font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; color: var(--text-secondary); }
-        @keyframes tickerScroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+        .resume-carousel-header {
+            display: flex; align-items: center; justify-content: space-between;
+            gap: 0.6rem; padding: 0.7rem 1rem;
+            border-bottom: 1px solid var(--border);
+            font-family: \'JetBrains Mono\', monospace; font-size: 0.72rem;
+            color: var(--text-secondary); letter-spacing: 0.04em;
+        }
+        .resume-carousel-title {
+            display: inline-flex; align-items: center; gap: 0.45rem;
+            color: var(--text-primary); font-weight: 600;
+        }
+        .resume-carousel-title svg { width: 14px; height: 14px; color: var(--accent-cyan); }
+        .resume-page-indicator { color: var(--text-muted); white-space: nowrap; }
+        .resume-page-indicator strong { color: var(--accent-cyan); font-weight: 700; }
+        .resume-stage {
+            position: relative; background: #0a0a12;
+            aspect-ratio: 800 / 1130; max-height: min(52vh, 480px);
+            display: flex; align-items: center; justify-content: center;
+            overflow: hidden; touch-action: pan-y;
+        }
+        .resume-stage img {
+            width: 100%; height: 100%; object-fit: contain; object-position: top center;
+            display: block; user-select: none; -webkit-user-drag: none;
+            transition: opacity 0.25s ease;
+        }
+        .resume-stage img.is-loading { opacity: 0.35; }
+        .resume-nav-btn {
+            position: absolute; top: 50%; transform: translateY(-50%);
+            width: 36px; height: 36px; border-radius: 50%;
+            border: 1px solid rgba(255,255,255,0.12);
+            background: rgba(5,5,8,0.75); color: var(--accent-cyan);
+            display: grid; place-items: center; cursor: pointer;
+            backdrop-filter: blur(10px);
+            transition: background 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
+            z-index: 2;
+        }
+        .resume-nav-btn:hover { background: rgba(0,212,255,0.12); border-color: var(--accent-cyan); }
+        .resume-nav-btn:disabled { opacity: 0.25; cursor: default; pointer-events: none; }
+        .resume-nav-btn.prev { left: 0.55rem; }
+        .resume-nav-btn.next { right: 0.55rem; }
+        .resume-nav-btn svg { width: 16px; height: 16px; }
+        .resume-carousel-footer {
+            display: flex; align-items: center; justify-content: space-between;
+            gap: 0.75rem; padding: 0.65rem 1rem;
+            border-top: 1px solid var(--border);
+        }
+        .resume-dots { display: flex; gap: 0.4rem; align-items: center; }
+        .resume-dot {
+            width: 7px; height: 7px; border-radius: 50%;
+            border: none; padding: 0; cursor: pointer;
+            background: rgba(255,255,255,0.18);
+            transition: background 0.2s ease, transform 0.2s ease;
+        }
+        .resume-dot.active { background: var(--accent-cyan); transform: scale(1.2); box-shadow: 0 0 8px var(--glow-cyan); }
+        .resume-open-pdf {
+            font-family: \'JetBrains Mono\', monospace; font-size: 0.68rem;
+            color: var(--accent-cyan); text-decoration: none;
+            border: 1px solid var(--border); border-radius: 20px;
+            padding: 0.28rem 0.7rem;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+        .resume-open-pdf:hover { border-color: var(--accent-cyan); box-shadow: 0 0 12px rgba(0,212,255,0.2); }
         @media (prefers-reduced-motion: reduce) {
-            .ops-ticker-track, .spark span, .ops-dot { animation: none; }
+            .resume-stage img { transition: none; }
         }
+
         .status-badge {
             display: inline-flex; align-items: center; gap: 0.5rem; white-space: nowrap;
             background: rgba(16,185,129,0.1); border: 1px solid rgba(16,185,129,0.3);
@@ -800,8 +847,8 @@
             nav a.active { color: var(--accent-cyan); }
             .nav-toggle { display: inline-flex; }
             .contact-buttons { flex-direction: column; align-items: center; }
-            .ops-metrics { grid-template-columns: repeat(2, 1fr); }
-            .ops-metric:nth-child(2) { border-right: none; }
+            .resume-carousel { max-width: 100%; }
+            .resume-stage { max-height: min(48vh, 420px); }
         }
         @media (max-width: 600px) {
             .stats { grid-template-columns: repeat(2, 1fr); }
@@ -1007,16 +1054,6 @@
             transform: translateY(0) translateX(0);
         }
 
-        /* Ops panel glass hover */
-        .ops-panel {
-            transition: box-shadow 0.5s var(--ease-out-expo), border-color 0.35s ease;
-        }
-        .ops-panel:hover {
-            box-shadow:
-                inset 0 1px 0 rgba(255, 255, 255, 0.09),
-                0 0 48px rgba(0, 212, 255, 0.1);
-        }
-
         /* Nav links — smoother underline */
         nav a::after {
             transition: width 0.35s var(--ease-out-expo);
@@ -1067,7 +1104,10 @@
 
     <!-- Header -->
     <header id="header">
-        <a href="#top" class="logo" aria-label="Home / Главная">dmitriy@devops<span>~</span></a>
+        <a href="https://t.me/TopDevOps" class="logo" target="_blank" rel="noopener noreferrer" aria-label="Telegram @TopDevOps">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.15 1.568-.769 5.36-1.087 7.11-.134.739-.398 1.0-.655 1.03-.552.088-1.03-.36-1.597-.66-.89-.48-1.393-.78-2.261-1.25-1.005-.54-.353-.84.22-1.33.15-.13 2.713-2.49 2.763-2.702.006-.027.014-.125-.047-.177-.06-.052-.148-.034-.212-.02-.09.02-1.527.97-4.31 2.85-.407.28-.776.416-1.106.408-.364-.01-1.064-.206-1.585-.376-.64-.21-1.148-.32-1.104-.677.023-.186.35-.378.963-.574 3.776-1.643 6.294-2.726 7.569-3.257 3.62-1.51 4.37-1.772 4.86-1.78z"/></svg>
+            @TopDevOps
+        </a>
         <nav id="primary-nav" aria-label="Основная навигация">
             <a href="#top" data-ru="Главная" data-en="Home">Главная</a>
             <a href="#about" data-ru="Обо мне" data-en="About">Обо мне</a>
@@ -1106,51 +1146,29 @@
                 <span class="hero-spec-tag">CIO</span>
             </div>
 
-            <!-- Live ops dashboard — replaces photo + terminal -->
-            <div class="ops-panel spotlight" aria-hidden="true">
-                <div class="ops-header">
-                    <span class="ops-dot"></span>
-                    <span data-ru="SYSTEM STATUS // production" data-en="SYSTEM STATUS // production">SYSTEM STATUS // production</span>
+            <!-- Resume page carousel (RU/EN PDF pages) -->
+            <div class="resume-carousel spotlight" id="resume-carousel" role="region" aria-label="Resume pages">
+                <div class="resume-carousel-header">
+                    <span class="resume-carousel-title">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                        <span data-ru="Резюме" data-en="Resume">Резюме</span>
+                    </span>
+                    <span class="resume-page-indicator" id="resume-page-indicator" aria-live="polite">
+                        <strong id="resume-page-current">1</strong> / <span id="resume-page-total">4</span>
+                    </span>
                 </div>
-                <div class="ops-metrics">
-                    <div class="ops-metric">
-                        <div class="ops-value">99.98%</div>
-                        <div class="ops-label" data-ru="uptime" data-en="uptime">uptime</div>
-                        <div class="spark"><span></span><span></span><span></span><span></span><span></span><span></span></div>
-                    </div>
-                    <div class="ops-metric">
-                        <div class="ops-value">42ms</div>
-                        <div class="ops-label" data-ru="latency p95" data-en="latency p95">latency p95</div>
-                        <div class="spark"><span></span><span></span><span></span><span></span><span></span><span></span></div>
-                    </div>
-                    <div class="ops-metric">
-                        <div class="ops-value">128/128</div>
-                        <div class="ops-label" data-ru="pods healthy" data-en="pods healthy">pods healthy</div>
-                        <div class="spark"><span></span><span></span><span></span><span></span><span></span><span></span></div>
-                    </div>
-                    <div class="ops-metric">
-                        <div class="ops-value">0</div>
-                        <div class="ops-label" data-ru="open incidents" data-en="open incidents">open incidents</div>
-                        <div class="spark"><span></span><span></span><span></span><span></span><span></span><span></span></div>
-                    </div>
+                <div class="resume-stage" id="resume-stage">
+                    <button type="button" class="resume-nav-btn prev" id="resume-prev" aria-label="Previous page">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+                    </button>
+                    <img id="resume-page-img" src="resume-pages/ru-1.jpg" alt="Resume page 1" width="800" height="1130" decoding="async">
+                    <button type="button" class="resume-nav-btn next" id="resume-next" aria-label="Next page">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+                    </button>
                 </div>
-                <div class="ops-ticker">
-                    <div class="ops-ticker-track">
-                        <div class="ops-ticker-set">
-                            <span data-ru="▸ [OK] проверка здоровья кластера пройдена" data-en="▸ [OK] cluster health check passed">▸ [OK] проверка здоровья кластера пройдена</span>
-                            <span data-ru="▸ [INFO] rolling deployment завершён" data-en="▸ [INFO] rolling deployment completed">▸ [INFO] rolling deployment завершён</span>
-                            <span data-ru="▸ [OK] backup-снапшот подтверждён" data-en="▸ [OK] backup snapshot verified">▸ [OK] backup-снапшот подтверждён</span>
-                            <span data-ru="▸ [INFO] autoscaling: +2 узла" data-en="▸ [INFO] autoscaling: +2 nodes added">▸ [INFO] autoscaling: +2 узла</span>
-                            <span data-ru="▸ [OK] сертификат обновлён (Let's Encrypt)" data-en="▸ [OK] certificate renewed (Let's Encrypt)">▸ [OK] сертификат обновлён (Let's Encrypt)</span>
-                        </div>
-                        <div class="ops-ticker-set" aria-hidden="true">
-                            <span data-ru="▸ [OK] проверка здоровья кластера пройдена" data-en="▸ [OK] cluster health check passed">▸ [OK] проверка здоровья кластера пройдена</span>
-                            <span data-ru="▸ [INFO] rolling deployment завершён" data-en="▸ [INFO] rolling deployment completed">▸ [INFO] rolling deployment завершён</span>
-                            <span data-ru="▸ [OK] backup-снапшот подтверждён" data-en="▸ [OK] backup snapshot verified">▸ [OK] backup-снапшот подтверждён</span>
-                            <span data-ru="▸ [INFO] autoscaling: +2 узла" data-en="▸ [INFO] autoscaling: +2 nodes added">▸ [INFO] autoscaling: +2 узла</span>
-                            <span data-ru="▸ [OK] сертификат обновлён (Let's Encrypt)" data-en="▸ [OK] certificate renewed (Let's Encrypt)">▸ [OK] сертификат обновлён (Let's Encrypt)</span>
-                        </div>
-                    </div>
+                <div class="resume-carousel-footer">
+                    <div class="resume-dots" id="resume-dots" role="tablist" aria-label="Pages"></div>
+                    <a href="resume.pdf" class="resume-open-pdf" id="resume-open-pdf" target="_blank" rel="noopener noreferrer" data-ru="Открыть PDF" data-en="Open PDF">Открыть PDF</a>
                 </div>
             </div>
 
@@ -2079,9 +2097,11 @@
             });
             const resumeBtn = document.getElementById('resume-btn');
             const resumeBtnHero = document.getElementById('resume-btn-hero');
+            const resumeOpenPdf = document.getElementById('resume-open-pdf');
             const resumeHref = lang === 'en' ? 'resume_en.pdf' : 'resume.pdf';
             if (resumeBtn) resumeBtn.setAttribute('href', resumeHref);
             if (resumeBtnHero) resumeBtnHero.setAttribute('href', resumeHref);
+            if (resumeOpenPdf) resumeOpenPdf.setAttribute('href', resumeHref);
             document.documentElement.setAttribute('lang', lang);
             try { localStorage.setItem('topdevops.lang', lang); } catch (e) { /* private mode */ }
             document.dispatchEvent(new CustomEvent('langchange', { detail: lang }));
@@ -2103,6 +2123,96 @@
                 lang = browserLang.indexOf('ru') === 0 ? 'ru' : 'en';
             }
             setLang(lang, document.querySelector('.lang-switch button[data-lang="' + lang + '"]'));
+        })();
+
+        // ========== RESUME PAGE CAROUSEL ==========
+        (function initResumeCarousel() {
+            const TOTAL = 4;
+            const img = document.getElementById('resume-page-img');
+            const dotsWrap = document.getElementById('resume-dots');
+            const prevBtn = document.getElementById('resume-prev');
+            const nextBtn = document.getElementById('resume-next');
+            const curEl = document.getElementById('resume-page-current');
+            const totalEl = document.getElementById('resume-page-total');
+            const stage = document.getElementById('resume-stage');
+            if (!img || !dotsWrap || !prevBtn || !nextBtn) return;
+
+            let page = 1;
+            let lang = currentLang || 'ru';
+            const dots = [];
+
+            if (totalEl) totalEl.textContent = String(TOTAL);
+
+            for (let i = 1; i <= TOTAL; i++) {
+                const d = document.createElement('button');
+                d.type = 'button';
+                d.className = 'resume-dot' + (i === 1 ? ' active' : '');
+                d.setAttribute('aria-label', 'Page ' + i);
+                d.addEventListener('click', () => go(i));
+                dotsWrap.appendChild(d);
+                dots.push(d);
+            }
+
+            function srcFor(l, p) {
+                return 'resume-pages/' + (l === 'en' ? 'en' : 'ru') + '-' + p + '.jpg';
+            }
+
+            function render() {
+                const nextSrc = srcFor(lang, page);
+                if (img.getAttribute('src') !== nextSrc) {
+                    img.classList.add('is-loading');
+                    img.onload = function () { img.classList.remove('is-loading'); };
+                    img.onerror = function () { img.classList.remove('is-loading'); };
+                    img.src = nextSrc;
+                }
+                img.alt = (lang === 'en' ? 'Resume page ' : 'Страница резюме ') + page;
+                if (curEl) curEl.textContent = String(page);
+                dots.forEach((d, idx) => d.classList.toggle('active', idx + 1 === page));
+                prevBtn.disabled = page <= 1;
+                nextBtn.disabled = page >= TOTAL;
+            }
+
+            function go(p) {
+                page = Math.max(1, Math.min(TOTAL, p));
+                render();
+            }
+
+            prevBtn.addEventListener('click', () => go(page - 1));
+            nextBtn.addEventListener('click', () => go(page + 1));
+
+            stage.addEventListener('keydown', (e) => {
+                if (e.key === 'ArrowLeft') go(page - 1);
+                if (e.key === 'ArrowRight') go(page + 1);
+            });
+            stage.setAttribute('tabindex', '0');
+
+            let touchX = null;
+            stage.addEventListener('touchstart', (e) => {
+                touchX = e.changedTouches[0].clientX;
+            }, { passive: true });
+            stage.addEventListener('touchend', (e) => {
+                if (touchX === null) return;
+                const dx = e.changedTouches[0].clientX - touchX;
+                touchX = null;
+                if (Math.abs(dx) < 40) return;
+                if (dx < 0) go(page + 1); else go(page - 1);
+            }, { passive: true });
+
+            document.addEventListener('langchange', (e) => {
+                lang = e.detail || currentLang || 'ru';
+                page = 1;
+                render();
+            });
+
+            lang = currentLang || 'ru';
+            render();
+
+            ['ru', 'en'].forEach((l) => {
+                for (let p = 1; p <= TOTAL; p++) {
+                    const pre = new Image();
+                    pre.src = srcFor(l, p);
+                }
+            });
         })();
 
         // ========== AI/ML NEWS TICKER ==========
