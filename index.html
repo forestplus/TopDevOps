@@ -256,8 +256,30 @@
             color: var(--text-primary); font-weight: 600;
         }
         .resume-carousel-title svg { width: 14px; height: 14px; color: var(--accent-cyan); }
-        .resume-page-indicator { color: var(--text-muted); white-space: nowrap; }
+        .resume-page-indicator {
+            color: var(--text-muted); white-space: nowrap;
+            display: inline-flex; align-items: center; gap: 0.55rem;
+        }
         .resume-page-indicator strong { color: var(--accent-cyan); font-weight: 700; }
+        .resume-fs-btn {
+            display: inline-flex; align-items: center; justify-content: center;
+            width: 34px; height: 34px; padding: 0;
+            border-radius: 9px;
+            border: 1px solid rgba(255,255,255,0.14);
+            background: rgba(0,212,255,0.08);
+            color: var(--accent-cyan);
+            cursor: pointer;
+            transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+            -webkit-tap-highlight-color: transparent;
+            flex-shrink: 0;
+        }
+        .resume-fs-btn svg { width: 16px; height: 16px; pointer-events: none; }
+        .resume-fs-btn:hover,
+        .resume-fs-btn:active {
+            background: rgba(0,212,255,0.16);
+            border-color: var(--accent-cyan);
+            box-shadow: 0 0 14px rgba(0,212,255,0.25);
+        }
         .resume-stage {
             position: relative; background: #0a0a12;
             aspect-ratio: 800 / 1130; max-height: min(52vh, 480px);
@@ -1268,6 +1290,12 @@
                         <span data-ru="Резюме" data-en="Resume">Резюме</span>
                     </span>
                     <span class="resume-page-indicator" id="resume-page-indicator" aria-live="polite">
+                        <button type="button" class="resume-fs-btn" id="resume-fs-btn" aria-label="Fullscreen" title="Fullscreen">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/>
+                                <line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/>
+                            </svg>
+                        </button>
                         <strong id="resume-page-current">1</strong> / <span id="resume-page-total">4</span>
                     </span>
                 </div>
@@ -2359,6 +2387,20 @@
                 lightbox.setAttribute('aria-hidden', 'true');
                 document.body.classList.remove('resume-lightbox-open');
                 resetZoom(false);
+            }
+
+            const fsBtn = document.getElementById('resume-fs-btn');
+            if (fsBtn) {
+                fsBtn.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    openLightbox();
+                });
+                fsBtn.addEventListener('touchend', function (e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    openLightbox();
+                }, { passive: false });
             }
 
             prevBtn.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); go(page - 1); });
