@@ -573,7 +573,33 @@
             filter: drop-shadow(0 0 8px rgba(0,212,255,0.35));
             transition: transform 0.4s ease;
         }
-        .achievement:hover .achievement-icon { transform: scale(1.15) rotate(-4deg); }
+        
+        .ui-icon {
+            width: 1.35em; height: 1.35em;
+            display: block;
+            color: var(--accent-cyan);
+            filter: drop-shadow(0 0 8px rgba(0,212,255,0.35));
+        }
+        .achievement-icon {
+            display: flex; align-items: center; justify-content: center;
+            margin-bottom: 0.55rem;
+        }
+        .achievement-icon .ui-icon { width: 28px; height: 28px; }
+        .skill-category-title .icon {
+            display: inline-flex; align-items: center; justify-content: center;
+            margin-right: 0.35rem; vertical-align: -0.2em;
+        }
+        .skill-category-title .icon .ui-icon { width: 20px; height: 20px; }
+        .pillar-icon {
+            display: inline-flex; align-items: center; justify-content: center;
+            font-size: 0; line-height: 0;
+        }
+        .pillar-icon .ui-icon { width: 22px; height: 22px; }
+        .social-icon { color: var(--accent-cyan); }
+        .social-icon svg { color: inherit; }
+        .social-icon:hover { color: #fff; border-color: var(--accent-cyan); }
+
+.achievement:hover .achievement-icon { transform: scale(1.15) rotate(-4deg); }
         .achievement { overflow: hidden; }
         .achievement::after {
             content: ''; position: absolute; top: 0; left: -150%; width: 60%; height: 100%;
@@ -944,7 +970,7 @@
         .contact-icon { font-size: 1.3rem; }
         .social-icons { display: flex; justify-content: center; align-items: center; gap: 1rem; margin-top: 1.6rem; margin-bottom: 2.2rem; }
         .social-icon {
-            color: var(--text-secondary); display: inline-flex; align-items: center; justify-content: center;
+            color: var(--accent-cyan); display: inline-flex; align-items: center; justify-content: center;
             width: 52px; height: 52px; border-radius: 16px;
             background: linear-gradient(160deg, rgba(255,255,255,0.07), rgba(255,255,255,0.02));
             backdrop-filter: blur(14px) saturate(160%); -webkit-backdrop-filter: blur(14px) saturate(160%);
@@ -1419,22 +1445,22 @@
     <!-- Stats -->
     <div class="stats">
         <div class="stat-card fade-in spotlight achievement">
-            <div class="achievement-icon">🚀</div>
+            <div class="achievement-icon"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="M12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-5c1.62-2.2 5-3 5-3"/><path d="M12 15v5s3.03-.55 5-2c2.2-1.62 3-5 3-5"/></svg></div>
             <div class="stat-number" data-target="20">0</div>
             <div class="stat-label" data-ru="лет опыта в IT" data-en="years in IT">лет опыта в IT</div>
         </div>
         <div class="stat-card fade-in spotlight achievement">
-            <div class="achievement-icon">🖥️</div>
+            <div class="achievement-icon"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="3" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg></div>
             <div class="stat-number-row"><span class="stat-gt">&gt;</span><div class="stat-number" data-target="250">0</div></div>
             <div class="stat-label" data-ru="серверов" data-en="servers">серверов</div>
         </div>
         <div class="stat-card fade-in spotlight achievement">
-            <div class="achievement-icon">🏆</div>
+            <div class="achievement-icon"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg></div>
             <div class="stat-number" data-target="10">0</div>
             <div class="stat-label" data-ru="этапов карьеры" data-en="career stages">этапов карьеры</div>
         </div>
         <div class="stat-card fade-in spotlight achievement">
-            <div class="achievement-icon">⚙️</div>
+            <div class="achievement-icon"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20a8 8 0 1 0 0-16 8 8 0 0 0 0 16Z"/><path d="M12 14a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></div>
             <div class="stat-number" data-target="9">0</div>
             <div class="stat-label" data-ru="лет в DevOps" data-en="years in DevOps">лет в DevOps</div>
         </div>
@@ -1529,22 +1555,22 @@
             </div>
             <div class="pillars">
                 <div class="pillar fade-in spotlight">
-                    <div class="pillar-icon-badge"><span class="pillar-icon">🛡️</span></div>
+                    <div class="pillar-icon-badge"><span class="pillar-icon"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg></span></div>
                     <div class="pillar-title" data-ru="Надёжность" data-en="Reliability">Надёжность</div>
                     <div class="pillar-desc" data-ru="Проектирую инфраструктуру так, чтобы инциденты решались быстро, а не повторялись" data-en="I design infrastructure so incidents get resolved fast — and do not repeat">Проектирую инфраструктуру так, чтобы инциденты решались быстро, а не повторялись</div>
                 </div>
                 <div class="pillar fade-in spotlight">
-                    <div class="pillar-icon-badge"><span class="pillar-icon">⚡</span></div>
+                    <div class="pillar-icon-badge"><span class="pillar-icon"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg></span></div>
                     <div class="pillar-title" data-ru="Скорость" data-en="Speed">Скорость</div>
                     <div class="pillar-desc" data-ru="Выстраиваю CI/CD и автоматизацию, которые сокращают time-to-market" data-en="I build CI/CD and automation that cut time-to-market">Выстраиваю CI/CD и автоматизацию, которые сокращают time-to-market</div>
                 </div>
                 <div class="pillar fade-in spotlight">
-                    <div class="pillar-icon-badge"><span class="pillar-icon">👥</span></div>
+                    <div class="pillar-icon-badge"><span class="pillar-icon"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span></div>
                     <div class="pillar-title" data-ru="Люди" data-en="People">Люди</div>
                     <div class="pillar-desc" data-ru="Нанимаю, обучаю и выращиваю сильные DevOps-команды" data-en="I hire, train, and grow strong DevOps teams">Нанимаю, обучаю и выращиваю сильные DevOps-команды</div>
                 </div>
                 <div class="pillar fade-in spotlight">
-                    <div class="pillar-icon-badge"><span class="pillar-icon">🔒</span></div>
+                    <div class="pillar-icon-badge"><span class="pillar-icon"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span></div>
                     <div class="pillar-title" data-ru="Безопасность" data-en="Security">Безопасность</div>
                     <div class="pillar-desc" data-ru="Внедряю DevSecOps как часть процесса, а не отдельный этап" data-en="I build DevSecOps into the process, not as a bolt-on step">Внедряю DevSecOps как часть процесса, а не отдельный этап</div>
                 </div>
@@ -1763,7 +1789,7 @@
         <p class="section-subtitle" data-ru="стек_навыков / skills_stack" data-en="skills_stack / skills_stack">стек_навыков / skills_stack</p>
         <div class="skills-grid">
             <div class="skill-category fade-in spotlight">
-                <div class="skill-category-title"><span class="icon">🚀</span> <span data-ru="Оркестрация" data-en="Orchestration">Оркестрация</span></div>
+                <div class="skill-category-title"><span class="icon"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="M12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-5c1.62-2.2 5-3 5-3"/><path d="M12 15v5s3.03-.55 5-2c2.2-1.62 3-5 3-5"/></svg></span> <span data-ru="Оркестрация" data-en="Orchestration">Оркестрация</span></div>
                 <div class="skill-items">
                     <span class="skill-item" data-tip-ru="Оркестрация контейнеров в кластере" data-tip-en="Container orchestration at scale">Kubernetes</span>
                     <span class="skill-item" data-tip-ru="Kubernetes-платформа Red Hat для enterprise" data-tip-en="Red Hat's enterprise Kubernetes platform">OpenShift</span>
@@ -1773,7 +1799,7 @@
                 </div>
             </div>
             <div class="skill-category fade-in spotlight">
-                <div class="skill-category-title"><span class="icon">☁️</span> <span data-ru="Облака" data-en="Cloud">Облака</span></div>
+                <div class="skill-category-title"><span class="icon"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg></span> <span data-ru="Облака" data-en="Cloud">Облака</span></div>
                 <div class="skill-items">
                     <span class="skill-item" data-tip-ru="Облачная платформа Amazon" data-tip-en="Amazon's cloud platform">AWS</span>
                     <span class="skill-item" data-tip-ru="Облачная платформа Microsoft" data-tip-en="Microsoft's cloud platform">Microsoft Azure</span>
@@ -1783,7 +1809,7 @@
                 </div>
             </div>
             <div class="skill-category fade-in spotlight">
-                <div class="skill-category-title"><span class="icon">🖥️</span> <span data-ru="VPS / Bare metal" data-en="VPS / Bare metal">VPS / Bare metal</span></div>
+                <div class="skill-category-title"><span class="icon"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="3" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg></span> <span data-ru="VPS / Bare metal" data-en="VPS / Bare metal">VPS / Bare metal</span></div>
                 <div class="skill-items">
                     <span class="skill-item" data-tip-ru="Немецкий провайдер VPS и серверов" data-tip-en="German VPS & server provider">Hetzner</span>
                     <span class="skill-item" data-tip-ru="Облачный провайдер для разработчиков" data-tip-en="Developer-friendly cloud provider">DigitalOcean</span>
@@ -1793,7 +1819,7 @@
                 </div>
             </div>
             <div class="skill-category fade-in spotlight">
-                <div class="skill-category-title"><span class="icon">📦</span> <span data-ru="Виртуализация" data-en="Virtualization">Виртуализация</span></div>
+                <div class="skill-category-title"><span class="icon"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.5 9.4 7.55 4.24"/><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.29 7 12 12l8.71-5"/><path d="M12 22V12"/></svg></span> <span data-ru="Виртуализация" data-en="Virtualization">Виртуализация</span></div>
                 <div class="skill-items">
                     <span class="skill-item" data-tip-ru="Гипервизор для виртуализации серверов" data-tip-en="Server virtualization hypervisor">VMware ESXi</span>
                     <span class="skill-item" data-tip-ru="Гипервизор виртуализации от Microsoft" data-tip-en="Microsoft's virtualization hypervisor">Microsoft Hyper-V</span>
@@ -1805,7 +1831,7 @@
                 </div>
             </div>
             <div class="skill-category fade-in spotlight">
-                <div class="skill-category-title"><span class="icon">⚙️</span> <span>CI / CD</span></div>
+                <div class="skill-category-title"><span class="icon"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20a8 8 0 1 0 0-16 8 8 0 0 0 0 16Z"/><path d="M12 14a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></span> <span>CI / CD</span></div>
                 <div class="skill-items">
                     <span class="skill-item" data-tip-ru="CI/CD сервер от JetBrains" data-tip-en="JetBrains' CI/CD server">TeamCity</span>
                     <span class="skill-item" data-tip-ru="Популярный open-source CI/CD сервер" data-tip-en="Popular open-source CI/CD server">Jenkins</span>
@@ -1814,7 +1840,7 @@
                 </div>
             </div>
             <div class="skill-category fade-in spotlight">
-                <div class="skill-category-title"><span class="icon">🤖</span> <span data-ru="Автоматизация и скрипты" data-en="Automation & scripting">Автоматизация и скрипты</span></div>
+                <div class="skill-category-title"><span class="icon"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg></span> <span data-ru="Автоматизация и скрипты" data-en="Automation & scripting">Автоматизация и скрипты</span></div>
                 <div class="skill-items">
                     <span class="skill-item" data-tip-ru="Автоматизация конфигураций без агентов" data-tip-en="Agentless configuration automation">Ansible</span>
                     <span class="skill-item" data-tip-ru="Скриптинг в Linux/Unix" data-tip-en="Linux/Unix shell scripting">Bash</span>
@@ -1825,7 +1851,7 @@
                 </div>
             </div>
             <div class="skill-category fade-in spotlight">
-                <div class="skill-category-title"><span class="icon">🔐</span> <span data-ru="Сети и безопасность" data-en="Networking & security">Сети и безопасность</span></div>
+                <div class="skill-category-title"><span class="icon"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="M9 12h6"/><path d="M12 9v6"/></svg></span> <span data-ru="Сети и безопасность" data-en="Networking & security">Сети и безопасность</span></div>
                 <div class="skill-items">
                     <span class="skill-item" data-tip-ru="Файрвол и фильтрация трафика в Linux" data-tip-en="Linux firewall & traffic filtering">iptables / Firewalld</span>
                     <span class="skill-item" data-tip-ru="Защита от брутфорс-атак" data-tip-en="Brute-force attack protection">Fail2Ban</span>
@@ -1836,7 +1862,7 @@
                 </div>
             </div>
             <div class="skill-category fade-in spotlight">
-                <div class="skill-category-title"><span class="icon">📊</span> <span data-ru="Мониторинг" data-en="Monitoring">Мониторинг</span></div>
+                <div class="skill-category-title"><span class="icon"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg></span> <span data-ru="Мониторинг" data-en="Monitoring">Мониторинг</span></div>
                 <div class="skill-items">
                     <span class="skill-item" data-tip-ru="Сбор метрик и алертинг" data-tip-en="Metrics collection & alerting">Prometheus</span>
                     <span class="skill-item" data-tip-ru="Дашборды и визуализация метрик" data-tip-en="Dashboards & metrics visualization">Grafana</span>
@@ -1847,7 +1873,7 @@
                 </div>
             </div>
             <div class="skill-category fade-in spotlight">
-                <div class="skill-category-title"><span class="icon">🌐</span> <span>WEB</span></div>
+                <div class="skill-category-title"><span class="icon"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg></span> <span>WEB</span></div>
                 <div class="skill-items">
                     <span class="skill-item" data-tip-ru="Популярный веб-сервер и обратный proxy" data-tip-en="Popular web server & reverse proxy">NGINX</span>
                     <span class="skill-item" data-tip-ru="Классический веб-сервер" data-tip-en="Classic web server">Apache</span>
@@ -1855,7 +1881,7 @@
                 </div>
             </div>
             <div class="skill-category fade-in spotlight">
-                <div class="skill-category-title"><span class="icon">🗄️</span> <span data-ru="Данные" data-en="Data">Данные</span></div>
+                <div class="skill-category-title"><span class="icon"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg></span> <span data-ru="Данные" data-en="Data">Данные</span></div>
                 <div class="skill-items">
                     <span class="skill-item" data-tip-ru="Реляционная СУБД" data-tip-en="Relational database">PostgreSQL</span>
                     <span class="skill-item" data-tip-ru="Реляционные СУБД" data-tip-en="Relational databases">MySQL / MariaDB</span>
@@ -1865,7 +1891,7 @@
                 </div>
             </div>
             <div class="skill-category fade-in spotlight">
-                <div class="skill-category-title"><span class="icon">🎫</span> <span data-ru="ITSM / ITIL" data-en="ITSM / ITIL">ITSM / ITIL</span></div>
+                <div class="skill-category-title"><span class="icon"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9a3 3 0 1 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 1 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2"/><path d="M13 17v2"/><path d="M13 11v2"/></svg></span> <span data-ru="ITSM / ITIL" data-en="ITSM / ITIL">ITSM / ITIL</span></div>
                 <div class="skill-items">
                     <span class="skill-item" data-tip-ru="ITSM-система: заявки, инциденты, лицензии, инвентаризация" data-tip-en="ITSM suite: tickets, incidents, licenses, inventory">GLPI</span>
                     <span class="skill-item" data-ru="ServiceDesk / HelpDesk" data-en="ServiceDesk / HelpDesk" data-tip-ru="Приём и обработка обращений пользователей" data-tip-en="User request intake & handling">ServiceDesk / HelpDesk</span>
@@ -1878,7 +1904,7 @@
                 </div>
             </div>
             <div class="skill-category fade-in spotlight">
-                <div class="skill-category-title"><span class="icon">🤖</span> <span data-ru="AI / ML / LLM" data-en="AI / ML / LLM">AI / ML / LLM</span></div>
+                <div class="skill-category-title"><span class="icon"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg></span> <span data-ru="AI / ML / LLM" data-en="AI / ML / LLM">AI / ML / LLM</span></div>
                 <div class="skill-items">
                     <a class="skill-item" href="https://claude.com/product/claude-code" target="_blank" rel="noopener noreferrer" aria-label="Claude Code — official website" data-tip-ru="AI-агент для написания и рефакторинга кода" data-tip-en="AI agent for coding & refactoring">Claude Code</a>
                     <a class="skill-item" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer" aria-label="ChatGPT — official website" data-tip-ru="Диалоговая LLM для анализа и генерации текста/кода" data-tip-en="Conversational LLM for text & code generation">ChatGPT</a>
@@ -1890,7 +1916,7 @@
                 </div>
             </div>
             <div class="skill-category fade-in spotlight">
-                <div class="skill-category-title"><span class="icon">📋</span> <span data-ru="Управление" data-en="Management">Управление</span></div>
+                <div class="skill-category-title"><span class="icon"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg></span> <span data-ru="Управление" data-en="Management">Управление</span></div>
                 <div class="skill-items">
                     <span class="skill-item" data-tip-ru="Планирование развития продукта" data-tip-en="Product development planning">Roadmap</span>
                     <span class="skill-item" data-tip-ru="Визуализация потока задач по колонкам" data-tip-en="Visualizing task flow across columns">Kanban</span>
