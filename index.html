@@ -570,7 +570,7 @@
         .stat-card:hover { transform: translateY(-5px); border-color: var(--accent-cyan); box-shadow: 0 10px 40px rgba(0,212,255,0.1); }
         .achievement-icon {
             font-size: 1.5rem; margin-bottom: 0.5rem; opacity: 0.85;
-            filter: drop-shadow(0 0 8px rgba(0,212,255,0.35));
+            filter: drop-shadow(0 0 12px rgba(34,211,238,0.65));
             transition: transform 0.4s ease;
         }
         
@@ -578,7 +578,7 @@
             width: 1.35em; height: 1.35em;
             display: block;
             color: var(--accent-cyan);
-            filter: drop-shadow(0 0 8px rgba(0,212,255,0.35));
+            filter: drop-shadow(0 0 12px rgba(34,211,238,0.65));
         }
         .achievement-icon {
             display: flex; align-items: center; justify-content: center;
@@ -598,21 +598,25 @@
 
         
         @keyframes iconColorFlow {
-            0%   { color: #00d4ff; }
-            33%  { color: #818cf8; }
-            66%  { color: #2dd4bf; }
-            100% { color: #00d4ff; }
+            0%   { color: #22d3ee; filter: drop-shadow(0 0 10px rgba(34,211,238,0.75)); }
+            20%  { color: #a3e635; filter: drop-shadow(0 0 12px rgba(163,230,53,0.7)); }
+            40%  { color: #f472b6; filter: drop-shadow(0 0 12px rgba(244,114,182,0.7)); }
+            60%  { color: #c084fc; filter: drop-shadow(0 0 12px rgba(192,132,252,0.75)); }
+            80%  { color: #38bdf8; filter: drop-shadow(0 0 12px rgba(56,189,248,0.75)); }
+            100% { color: #22d3ee; filter: drop-shadow(0 0 10px rgba(34,211,238,0.75)); }
         }
         @keyframes iconShimmer {
-            0%   { color: #00d4ff; filter: drop-shadow(0 0 8px rgba(0,212,255,0.55)); }
-            25%  { color: #22d3ee; filter: drop-shadow(0 0 10px rgba(34,211,238,0.55)); }
-            50%  { color: #a78bfa; filter: drop-shadow(0 0 12px rgba(167,139,250,0.6)); }
-            75%  { color: #38bdf8; filter: drop-shadow(0 0 10px rgba(56,189,248,0.55)); }
-            100% { color: #00d4ff; filter: drop-shadow(0 0 8px rgba(0,212,255,0.55)); }
+            0%   { color: #22d3ee; filter: drop-shadow(0 0 12px rgba(34,211,238,0.85)); }
+            25%  { color: #facc15; filter: drop-shadow(0 0 14px rgba(250,204,21,0.8)); }
+            50%  { color: #f472b6; filter: drop-shadow(0 0 14px rgba(244,114,182,0.85)); }
+            75%  { color: #a78bfa; filter: drop-shadow(0 0 14px rgba(167,139,250,0.85)); }
+            100% { color: #22d3ee; filter: drop-shadow(0 0 12px rgba(34,211,238,0.85)); }
         }
         @keyframes socialColorFlow {
-            0%, 100% { color: #00d4ff; }
-            50% { color: #67e8f9; }
+            0%   { color: #22d3ee; }
+            33%  { color: #f472b6; }
+            66%  { color: #a78bfa; }
+            100% { color: #22d3ee; }
         }
 @keyframes iconSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
         @keyframes iconPulseGlow {
@@ -1525,7 +1529,7 @@
             <div class="about-photo-wrap fade-in">
                 <div class="about-photo-ring" aria-hidden="true"></div>
                 <button type="button" class="about-photo-btn" id="about-photo-btn" aria-label="Open photo" style="all:unset;display:block;cursor:zoom-in;">
-                <img class="about-photo" src="photo-avatar-240.png?v=20261201b" width="180" height="180"
+                <img class="about-photo" src="photo-avatar-240.png?v=20261201c" width="180" height="180"
                      alt="Дмитрий Парамонов" loading="lazy" decoding="async">
                 </button>
                 <p class="about-photo-caption">DevOps / SRE Team Lead</p>
@@ -2810,7 +2814,7 @@
             if (!root) return;
             function openPhoto(e) {
                 if (e) { e.preventDefault(); e.stopPropagation(); }
-                if (img) img.src = 'photo-full.jpg?v=20261201b';
+                if (img) img.src = 'photo-full.jpg?v=20261201c
                 root.classList.add('open');
                 root.setAttribute('aria-hidden', 'false');
                 document.body.classList.add('photo-lightbox-open');
@@ -3325,7 +3329,7 @@
         <button type="button" class="photo-lightbox-close" id="photo-lightbox-close" aria-label="Close">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
-        <img src="photo-full.jpg?v=20261201b" alt="Дмитрий Парамонов" id="photo-lightbox-img" decoding="async">
+        <img src="photo-full.jpg?v=20261201c" alt="Дмитрий Парамонов" id="photo-lightbox-img" decoding="async">
     </div>
 </body>
 </html>
