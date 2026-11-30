@@ -1387,7 +1387,85 @@
             }
         }
 
-        </style>
+        
+        /* Force vivid icon motion (iOS-safe stroke + transform) */
+        @keyframes iconColorFlow {
+            0%   { stroke: #7c3aed; color: #7c3aed; filter: drop-shadow(0 0 10px rgba(124,58,237,0.9)); }
+            16%  { stroke: #ec4899; color: #ec4899; filter: drop-shadow(0 0 12px rgba(236,72,153,0.95)); }
+            33%  { stroke: #f59e0b; color: #f59e0b; filter: drop-shadow(0 0 12px rgba(245,158,11,0.95)); }
+            50%  { stroke: #eab308; color: #eab308; filter: drop-shadow(0 0 12px rgba(234,179,8,0.9)); }
+            66%  { stroke: #84cc16; color: #84cc16; filter: drop-shadow(0 0 12px rgba(132,204,22,0.9)); }
+            83%  { stroke: #00d4ff; color: #00d4ff; filter: drop-shadow(0 0 12px rgba(0,212,255,0.95)); }
+            100% { stroke: #7c3aed; color: #7c3aed; filter: drop-shadow(0 0 10px rgba(124,58,237,0.9)); }
+        }
+        @keyframes iconSpin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        @keyframes iconFloatY {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-4px); }
+        }
+               @keyframes iconRocket {
+            0%, 100% { transform: translate(0,0) rotate(-12deg); }
+            50% { transform: translate(2px, -4px) rotate(-20deg); }
+        }
+        .ui-icon {
+            animation: iconColorFlow 5s linear infinite !important;
+            will-change: transform, filter, color, stroke;
+        }
+        .achievement:nth-child(1) .ui-icon,
+        .skill-category:nth-child(1) .ui-icon {
+            animation: iconRocket 2.4s ease-in-out infinite, iconColorFlow 5s linear infinite !important;
+        }
+        .achievement:nth-child(4) .ui-icon,
+        .skill-category:nth-child(5) .ui-icon,
+        .skill-category:nth-child(4n) .ui-icon {
+            animation: iconSpin 7s linear infinite, iconColorFlow 5s linear infinite !important;
+        }
+        .achievement:nth-child(2) .ui-icon,
+        .pillar:nth-child(3) .ui-icon,
+        .skill-category:nth-child(even) .ui-icon {
+            animation: iconFloatY 2.8s ease-in-out infinite, iconColorFlow 5s linear infinite !important;
+        }
+        .social-icon {
+            animation: socialColorFlow 5s linear infinite !important;
+        }
+        .social-icon svg {
+            transition: transform 0.3s ease;
+        }
+        .social-icon:hover svg {
+            transform: scale(1.12);
+        }
+
+    
+        .about-photo-btn {
+            display: block;
+            padding: 0;
+            margin: 0 auto;
+            border: none;
+            background: transparent;
+            cursor: zoom-in;
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
+            position: relative;
+            z-index: 2;
+        }
+        .about-photo-btn .about-photo,
+        .about-photo {
+            pointer-events: none;
+        }
+        .about-photo-wrap {
+            position: relative;
+            width: 180px;
+            margin: 0 auto;
+            cursor: zoom-in;
+            z-index: 2;
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
+        }
+
+    </style>
 </head>
 <body>
 
@@ -1533,7 +1611,7 @@
         <div class="about about-layout">
             <div class="about-photo-wrap fade-in">
                 <div class="about-photo-ring" aria-hidden="true"></div>
-                <button type="button" class="about-photo-btn" id="about-photo-btn" aria-label="Open photo" style="all:unset;display:block;cursor:zoom-in;">
+                <button type="button" class="about-photo-btn" id="about-photo-btn" aria-label="Open photo">
                 <img class="about-photo" src="photo-avatar-240.png?v=20261201c" width="180" height="180"
                      alt="Дмитрий Парамонов" loading="lazy" decoding="async">
                 </button>
@@ -2817,37 +2895,49 @@
             var closeBtn = document.getElementById('photo-lightbox-close');
             var img = document.getElementById('photo-lightbox-img');
             if (!root) return;
+
+            var lastOpen = 0;
             function openPhoto(e) {
-                if (e) { e.preventDefault(); e.stopPropagation(); }
+                if (e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                }
+                var now = Date.now();
+                if (now - lastOpen < 400) return; // debounce double fire
+                lastOpen = now;
                 if (img) img.src = 'photo-full.jpg?v=20261201c';
                 root.classList.add('open');
                 root.setAttribute('aria-hidden', 'false');
                 document.body.classList.add('photo-lightbox-open');
             }
             function closePhoto(e) {
-                if (e) { e.preventDefault(); e.stopPropagation(); }
+                if (e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                }
                 root.classList.remove('open');
                 root.setAttribute('aria-hidden', 'true');
                 document.body.classList.remove('photo-lightbox-open');
             }
+
             function bindOpen(el) {
                 if (!el) return;
                 el.addEventListener('click', openPhoto);
-                el.addEventListener('touchend', openPhoto, { passive: false });
-            }
-            bindOpen(btn);
-            if (wrap) {
-                wrap.style.cursor = 'zoom-in';
-                wrap.addEventListener('click', function (e) {
-                    if (e.target.closest && e.target.closest('a')) return;
-                    openPhoto(e);
+                el.addEventListener('pointerup', function (e) {
+                    if (e.pointerType === 'touch' || e.pointerType === 'pen') openPhoto(e);
                 });
             }
+            bindOpen(btn);
+            bindOpen(wrap);
             if (closeBtn) {
                 closeBtn.addEventListener('click', closePhoto);
-                closeBtn.addEventListener('touchend', closePhoto, { passive: false });
+                closeBtn.addEventListener('pointerup', function (e) {
+                    if (e.pointerType === 'touch' || e.pointerType === 'pen') closePhoto(e);
+                });
             }
-            root.addEventListener('click', function (e) { if (e.target === root) closePhoto(e); });
+            root.addEventListener('click', function (e) {
+                if (e.target === root) closePhoto(e);
+            });
             document.addEventListener('keydown', function (e) {
                 if (e.key === 'Escape' && root.classList.contains('open')) closePhoto(e);
             });
