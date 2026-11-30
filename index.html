@@ -2277,14 +2277,14 @@
             const curEl = document.getElementById('resume-page-current');
             const totalEl = document.getElementById('resume-page-total');
             const stage = document.getElementById('resume-stage');
-            const lightbox = document.getElementById('resume-lightbox');
-            const lbFrame = document.getElementById('resume-lightbox-frame');
-            const lbImg = document.getElementById('resume-lightbox-img');
-            const lbPrev = document.getElementById('resume-lightbox-prev');
-            const lbNext = document.getElementById('resume-lightbox-next');
-            const lbClose = document.getElementById('resume-lightbox-close');
-            const lbCur = document.getElementById('resume-lightbox-current');
-            const lbTotal = document.getElementById('resume-lightbox-total');
+            let lightbox = document.getElementById('resume-lightbox');
+            let lbFrame = document.getElementById('resume-lightbox-frame');
+            let lbImg = document.getElementById('resume-lightbox-img');
+            let lbPrev = document.getElementById('resume-lightbox-prev');
+            let lbNext = document.getElementById('resume-lightbox-next');
+            let lbClose = document.getElementById('resume-lightbox-close');
+            let lbCur = document.getElementById('resume-lightbox-current');
+            let lbTotal = document.getElementById('resume-lightbox-total');
             if (!img || !dotsWrap || !prevBtn || !nextBtn || !stage) return;
 
             let page = 1;
@@ -2370,8 +2370,48 @@
                 if (lightboxOpen) renderLightbox();
             }
 
+            function ensureLightboxEls() {
+                if (!lightbox) lightbox = document.getElementById('resume-lightbox');
+                if (!lbImg) lbImg = document.getElementById('resume-lightbox-img');
+                if (!lbPrev) lbPrev = document.getElementById('resume-lightbox-prev');
+                if (!lbNext) lbNext = document.getElementById('resume-lightbox-next');
+                if (!lbClose) lbClose = document.getElementById('resume-lightbox-close');
+                if (!lbCur) lbCur = document.getElementById('resume-lightbox-current');
+                if (!lbTotal) lbTotal = document.getElementById('resume-lightbox-total');
+                return !!(lightbox && lbImg);
+            }
+
+            var lightboxListenersBound = false;
+            function bindLightboxListeners() {
+                if (lightboxListenersBound || !ensureLightboxEls()) return;
+                if (lbPrev) lbPrev.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); go(page - 1); });
+                if (lbNext) lbNext.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); go(page + 1); });
+                if (lbClose) lbClose.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); closeLightbox(); });
+                lightbox.addEventListener('click', function (e) { if (e.target === lightbox) closeLightbox(); });
+                lightbox.addEventListener('touchstart', onLbTouchStart, { passive: true });
+                lightbox.addEventListener('touchmove', onLbTouchMove, { passive: false });
+                lightbox.addEventListener('touchend', onLbTouchEnd, { passive: true });
+                lightbox.addEventListener('touchcancel', onLbTouchEnd, { passive: true });
+                var lastTap = 0;
+                lightbox.addEventListener('click', function (e) {
+                    if (e.target.closest && (e.target.closest('.resume-lightbox-close') || e.target.closest('.resume-lightbox-nav'))) return;
+                    var now = Date.now();
+                    if (now - lastTap < 300) {
+                        if (scale > 1.1) resetZoom(true);
+                        else {
+                            scale = 2; tx = 0; ty = 0;
+                            if (lbImg) { lbImg.classList.add('is-animating'); applyZoom(); setTimeout(function(){ if (lbImg) lbImg.classList.remove('is-animating'); }, 300); }
+                        }
+                        lastTap = 0;
+                    } else lastTap = now;
+                });
+                lightboxListenersBound = true;
+            }
+
+            window.__openResumeLightbox = openLightbox;
             function openLightbox() {
-                if (!lightbox || !lbImg) return;
+                if (!ensureLightboxEls()) { console.warn('lightbox missing'); return; }
+                bindLightboxListeners();
                 lightboxOpen = true;
                 lbImg.src = srcFor(lang, page);
                 renderLightbox();
@@ -2381,7 +2421,7 @@
             }
 
             function closeLightbox() {
-                if (!lightbox) return;
+                if (!ensureLightboxEls()) return;
                 lightboxOpen = false;
                 lightbox.classList.remove('open');
                 lightbox.setAttribute('aria-hidden', 'true');
