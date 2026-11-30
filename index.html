@@ -2403,8 +2403,33 @@
                 resetZoom(false);
             }
 
+            var pageSoundCtx = null;
+            function playPageSound() {
+                try {
+                    var Ctx = window.AudioContext || window.webkitAudioContext;
+                    if (!Ctx) return;
+                    if (!pageSoundCtx) pageSoundCtx = new Ctx();
+                    if (pageSoundCtx.state === 'suspended') pageSoundCtx.resume();
+                    var t0 = pageSoundCtx.currentTime;
+                    var osc = pageSoundCtx.createOscillator();
+                    var gain = pageSoundCtx.createGain();
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(1800, t0);
+                    osc.frequency.exponentialRampToValueAtTime(900, t0 + 0.04);
+                    gain.gain.setValueAtTime(0.0001, t0);
+                    gain.gain.exponentialRampToValueAtTime(0.045, t0 + 0.005);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.05);
+                    osc.connect(gain);
+                    gain.connect(pageSoundCtx.destination);
+                    osc.start(t0);
+                    osc.stop(t0 + 0.06);
+                } catch (err) { /* ignore audio errors */ }
+            }
+
             function go(p) {
-                page = Math.max(1, Math.min(TOTAL, p));
+                var next = Math.max(1, Math.min(TOTAL, p));
+                if (next !== page) playPageSound();
+                page = next;
                 renderCarousel();
                 if (lightboxOpen) renderLightbox();
             }
@@ -2609,7 +2634,7 @@
 
             document.addEventListener('langchange', function (e) {
                 lang = e.detail || currentLang || 'ru';
-                page = 1;
+                // keep the same page number when switching RU/EN
                 renderCarousel();
                 if (lightboxOpen) renderLightbox();
                 syncLightboxLangButtons();
