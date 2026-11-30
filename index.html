@@ -596,7 +596,25 @@
         }
         .pillar-icon .ui-icon { width: 22px; height: 22px; }
 
-        @keyframes iconSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+        
+        @keyframes iconColorFlow {
+            0%   { color: #00d4ff; }
+            33%  { color: #818cf8; }
+            66%  { color: #2dd4bf; }
+            100% { color: #00d4ff; }
+        }
+        @keyframes iconShimmer {
+            0%   { color: #00d4ff; filter: drop-shadow(0 0 8px rgba(0,212,255,0.55)); }
+            25%  { color: #22d3ee; filter: drop-shadow(0 0 10px rgba(34,211,238,0.55)); }
+            50%  { color: #a78bfa; filter: drop-shadow(0 0 12px rgba(167,139,250,0.6)); }
+            75%  { color: #38bdf8; filter: drop-shadow(0 0 10px rgba(56,189,248,0.55)); }
+            100% { color: #00d4ff; filter: drop-shadow(0 0 8px rgba(0,212,255,0.55)); }
+        }
+        @keyframes socialColorFlow {
+            0%, 100% { color: #00d4ff; }
+            50% { color: #67e8f9; }
+        }
+@keyframes iconSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
         @keyframes iconPulseGlow {
             0%, 100% { filter: drop-shadow(0 0 6px rgba(0,212,255,0.35)); opacity: 0.92; }
             50% { filter: drop-shadow(0 0 14px rgba(0,212,255,0.75)); opacity: 1; }
@@ -611,24 +629,24 @@
             0%, 100% { transform: translate(0,0) rotate(-12deg); }
             50% { transform: translate(2px, -3px) rotate(-18deg); }
         }
-        .ui-icon { animation: iconPulseGlow 3s ease-in-out infinite; will-change: transform, filter; }
-        .achievement:nth-child(1) .ui-icon { animation: iconRocket 2.4s ease-in-out infinite, iconPulseGlow 3s ease-in-out infinite; }
-        .achievement:nth-child(2) .ui-icon { animation: iconFloatY 2.8s ease-in-out infinite, iconPulseGlow 3s ease-in-out infinite; }
+        .ui-icon { animation: iconColorFlow 6s ease-in-out infinite, iconColorFlow 5s ease-in-out infinite; will-change: transform, filter, color; }
+        .achievement:nth-child(1) .ui-icon { animation: iconRocket 2.4s ease-in-out infinite, iconColorFlow 5s ease-in-out infinite; }
+        .achievement:nth-child(2) .ui-icon { animation: iconFloatY 2.8s ease-in-out infinite, iconColorFlow 5s ease-in-out infinite; }
         .achievement:nth-child(3) .ui-icon { animation: iconShimmer 3.5s ease-in-out infinite; }
-        .achievement:nth-child(4) .ui-icon { animation: iconSpin 7s linear infinite, iconPulseGlow 3s ease-in-out infinite; }
+        .achievement:nth-child(4) .ui-icon { animation: iconSpin 7s linear infinite, iconColorFlow 5s ease-in-out infinite; }
         .pillar:nth-child(1) .ui-icon { animation: iconShimmer 4s ease-in-out infinite; }
-        .pillar:nth-child(2) .ui-icon { animation: iconPulseGlow 2s ease-in-out infinite, iconFloatY 2.2s ease-in-out infinite; }
-        .pillar:nth-child(3) .ui-icon { animation: iconFloatY 3s ease-in-out infinite, iconPulseGlow 3s ease-in-out infinite; }
-        .pillar:nth-child(4) .ui-icon { animation: iconPulseGlow 2.5s ease-in-out infinite; }
+        .pillar:nth-child(2) .ui-icon { animation: iconColorFlow 4s ease-in-out infinite, iconFloatY 2.2s ease-in-out infinite; }
+        .pillar:nth-child(3) .ui-icon { animation: iconFloatY 3s ease-in-out infinite, iconColorFlow 5s ease-in-out infinite; }
+        .pillar:nth-child(4) .ui-icon { animation: iconColorFlow 4.5s ease-in-out infinite; }
         .skill-category:nth-child(odd) .ui-icon { animation: iconShimmer 5s ease-in-out infinite; }
-        .skill-category:nth-child(even) .ui-icon { animation: iconFloatY 3.2s ease-in-out infinite, iconPulseGlow 3.5s ease-in-out infinite; }
-        .skill-category:nth-child(4n) .ui-icon { animation: iconSpin 10s linear infinite, iconPulseGlow 3s ease-in-out infinite; }
+        .skill-category:nth-child(even) .ui-icon { animation: iconFloatY 3.2s ease-in-out infinite, iconColorFlow 5.5s ease-in-out infinite; }
+        .skill-category:nth-child(4n) .ui-icon { animation: iconSpin 10s linear infinite, iconColorFlow 5s ease-in-out infinite; }
         .achievement:hover .ui-icon, .pillar:hover .ui-icon, .skill-category:hover .ui-icon {
             filter: drop-shadow(0 0 16px rgba(0,212,255,0.85));
         }
         @media (prefers-reduced-motion: reduce) { .ui-icon { animation: none !important; } }
 
-        .social-icon { color: var(--accent-cyan); }
+        .social-icon { color: var(--accent-cyan); animation: socialColorFlow 5s ease-in-out infinite; }
         .social-icon svg { color: inherit; }
         .social-icon:hover { color: #fff; border-color: var(--accent-cyan); }
 
@@ -1003,7 +1021,7 @@
         .contact-icon { font-size: 1.3rem; }
         .social-icons { display: flex; justify-content: center; align-items: center; gap: 1rem; margin-top: 1.6rem; margin-bottom: 2.2rem; }
         .social-icon {
-            color: var(--accent-cyan); display: inline-flex; align-items: center; justify-content: center;
+            color: var(--accent-cyan); animation: socialColorFlow 5s ease-in-out infinite; display: inline-flex; align-items: center; justify-content: center;
             width: 52px; height: 52px; border-radius: 16px;
             background: linear-gradient(160deg, rgba(255,255,255,0.07), rgba(255,255,255,0.02));
             backdrop-filter: blur(14px) saturate(160%); -webkit-backdrop-filter: blur(14px) saturate(160%);
@@ -1015,8 +1033,8 @@
         .social-icon:hover { transform: translateY(-4px); box-shadow: inset 0 1px 0 rgba(255,255,255,0.12), 0 10px 28px rgba(0,212,255,0.18); }
         .social-icon.linkedin-icon:hover { color: #0A66C2; border-color: rgba(10,102,194,0.4); }
         .social-icon.telegram-icon:hover { color: #229ED9; border-color: rgba(34,158,217,0.4); }
-        .social-icon.email-icon { color: #ffffff; font-family: 'JetBrains Mono', monospace; font-size: 1.5rem; font-weight: 700; line-height: 1; }
-        .social-icon.email-icon:hover { border-color: rgba(236,72,153,0.4); color: var(--accent-pink); }
+        .social-icon.email-icon { color: var(--accent-cyan); }
+        .social-icon.email-icon:hover { border-color: rgba(0,212,255,0.45); color: #fff; }
         /* hover tooltip "cloud" for social icons, same pattern as skill tags */
         .social-icon { position: relative; }
         .social-icon::after {
@@ -1507,7 +1525,7 @@
             <div class="about-photo-wrap fade-in">
                 <div class="about-photo-ring" aria-hidden="true"></div>
                 <button type="button" class="about-photo-btn" id="about-photo-btn" aria-label="Open photo" style="all:unset;display:block;cursor:zoom-in;">
-                <img class="about-photo" src="photo-avatar-240.png?v=20261201" width="180" height="180"
+                <img class="about-photo" src="photo-avatar-240.png?v=20261201b" width="180" height="180"
                      alt="Дмитрий Парамонов" loading="lazy" decoding="async">
                 </button>
                 <p class="about-photo-caption">DevOps / SRE Team Lead</p>
@@ -2095,7 +2113,9 @@
             <a href="https://t.me/TopDevOps" class="social-icon telegram-icon magnetic" target="_blank" rel="noopener" aria-label="Telegram" data-tip-ru="Написать мне в Telegram" data-tip-en="Message me on Telegram">
                 <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.568 8.16c-.18 1.897-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.79-.417-1.225.258-1.932.177-.185 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212-.07-.062-.174-.041-.249-.024-.106.024-1.793 1.14-5.062 3.345-.479.329-.913.489-1.302.48-.428-.009-1.252-.242-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.831-2.529 6.998-3.014 3.332-1.362 4.025-1.598 4.476-1.606.099-.002.321.023.465.14.12.1.153.235.166.335.014.104.024.294.006.51z"/></svg>
             </a>
-            <a href="mailto:forestplus@ya.ru" class="social-icon email-icon magnetic" aria-label="Email" data-tip-ru="Отправить мне письмо" data-tip-en="Send me an email">@</a>
+            <a href="mailto:forestplus@ya.ru" class="social-icon email-icon magnetic" aria-label="Email" data-tip-ru="Отправить мне письмо" data-tip-en="Send me an email">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
+            </a>
         </div>
         <div class="contacts">
             <p class="contact-tagline" data-ru="Открыт к интересным проектам и долгосрочному сотрудничеству!" data-en="Open to interesting projects and long-term collaboration!">Открыт к интересным проектам и долгосрочному сотрудничеству!</p>
@@ -2790,7 +2810,7 @@
             if (!root) return;
             function openPhoto(e) {
                 if (e) { e.preventDefault(); e.stopPropagation(); }
-                if (img) img.src = 'photo-full.jpg?v=20261201';
+                if (img) img.src = 'photo-full.jpg?v=20261201b';
                 root.classList.add('open');
                 root.setAttribute('aria-hidden', 'false');
                 document.body.classList.add('photo-lightbox-open');
@@ -3305,7 +3325,7 @@
         <button type="button" class="photo-lightbox-close" id="photo-lightbox-close" aria-label="Close">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
-        <img src="photo-full.jpg?v=20261201" alt="Дмитрий Парамонов" id="photo-lightbox-img" decoding="async">
+        <img src="photo-full.jpg?v=20261201b" alt="Дмитрий Парамонов" id="photo-lightbox-img" decoding="async">
     </div>
 </body>
 </html>
