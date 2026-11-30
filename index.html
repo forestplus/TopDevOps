@@ -284,7 +284,7 @@
             position: relative; background: #0a0a12;
             aspect-ratio: 800 / 1130; max-height: min(52vh, 480px);
             display: flex; align-items: center; justify-content: center;
-            overflow: hidden; touch-action: manipulation;
+            overflow: hidden; touch-action: none;
             cursor: zoom-in;
             -webkit-tap-highlight-color: transparent;
         }
@@ -338,85 +338,101 @@
         /* Fullscreen resume lightbox */
         .resume-lightbox {
             position: fixed; inset: 0; z-index: 12000;
-            display: flex; align-items: center; justify-content: center;
-            background: rgba(3, 4, 10, 0.92);
-            backdrop-filter: blur(16px) saturate(140%);
-            -webkit-backdrop-filter: blur(16px) saturate(140%);
+            display: flex; flex-direction: column;
+            background: #0a0b10;
             opacity: 0; visibility: hidden; pointer-events: none;
-            transition: opacity 0.28s ease, visibility 0.28s ease;
+            transition: opacity 0.25s ease, visibility 0.25s ease;
         }
         .resume-lightbox.open {
             opacity: 1; visibility: visible; pointer-events: auto;
         }
+        .resume-lightbox-top {
+            flex: 0 0 auto;
+            display: flex; align-items: center; justify-content: space-between;
+            gap: 0.75rem;
+            padding: max(0.7rem, env(safe-area-inset-top)) 1rem 0.7rem;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+            background: rgba(8,10,18,0.96);
+        }
+        .resume-lightbox-top .resume-lightbox-nav {
+            position: static; transform: none;
+            width: 40px; height: 40px;
+        }
+        .resume-lightbox-counter {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 999px;
+            padding: 0.35rem 0.9rem;
+        }
+        .resume-lightbox-counter strong { color: var(--accent-cyan); }
         .resume-lightbox-frame {
             position: relative;
-            width: min(92vw, 720px);
-            height: min(86vh, 980px);
+            flex: 1 1 auto;
+            min-height: 0;
+            width: 100%;
             display: flex; align-items: center; justify-content: center;
             overflow: hidden;
             touch-action: none;
+            background: #11131a;
+            padding: 0.5rem;
         }
         .resume-lightbox-img {
             max-width: 100%; max-height: 100%;
             width: auto; height: auto;
             object-fit: contain;
-            border-radius: 10px;
-            box-shadow:
-                0 18px 60px rgba(0,0,0,0.55),
-                0 0 0 1px rgba(255,255,255,0.08),
-                0 0 40px rgba(0,212,255,0.12);
+            border-radius: 8px;
+            background: #fff;
+            box-shadow: 0 12px 40px rgba(0,0,0,0.45);
             transform: translate3d(0,0,0) scale(1);
             transform-origin: center center;
-            opacity: 0;
-            transition: opacity 0.25s ease;
             user-select: none; -webkit-user-drag: none;
-            background: #fff;
             will-change: transform;
-        }
-        .resume-lightbox.open .resume-lightbox-img {
             opacity: 1;
         }
         .resume-lightbox-img.is-animating {
-            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
+            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .resume-lightbox-bottom {
+            flex: 0 0 auto;
+            display: flex; align-items: center; justify-content: center;
+            padding: 0.85rem 1rem max(1rem, env(safe-area-inset-bottom));
+            border-top: 1px solid rgba(255,255,255,0.08);
+            background: rgba(8,10,18,0.96);
+        }
+        .resume-lightbox-exit {
+            display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem;
+            min-width: 160px;
+            padding: 0.75rem 1.4rem;
+            border-radius: 999px;
+            border: 1px solid rgba(0,212,255,0.35);
+            background: rgba(0,212,255,0.12);
+            color: var(--accent-cyan);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .resume-lightbox-exit:active {
+            background: rgba(0,212,255,0.22);
         }
         .resume-lightbox-close,
         .resume-lightbox-nav {
-            position: absolute; border: 1px solid rgba(255,255,255,0.14);
+            border: 1px solid rgba(255,255,255,0.14);
             background: rgba(8,10,18,0.78); color: var(--accent-cyan);
             border-radius: 50%; display: grid; place-items: center;
             cursor: pointer; backdrop-filter: blur(10px);
             transition: background 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
             z-index: 2;
+            -webkit-tap-highlight-color: transparent;
         }
-        .resume-lightbox-close {
-            top: max(0.8rem, env(safe-area-inset-top));
-            right: max(0.8rem, env(safe-area-inset-right));
-            width: 42px; height: 42px;
-        }
-        .resume-lightbox-nav {
-            top: 50%; transform: translateY(-50%);
-            width: 42px; height: 42px;
-        }
-        .resume-lightbox-nav.prev { left: max(0.5rem, env(safe-area-inset-left)); }
-        .resume-lightbox-nav.next { right: max(0.5rem, env(safe-area-inset-right)); }
-        .resume-lightbox-close:hover,
-        .resume-lightbox-nav:hover {
-            background: rgba(0,212,255,0.14); border-color: var(--accent-cyan);
-        }
+        .resume-lightbox-close { display: none; }
         .resume-lightbox-nav:disabled { opacity: 0.25; pointer-events: none; }
-        .resume-lightbox-meta {
-            position: absolute;
-            left: 50%; bottom: max(0.9rem, env(safe-area-inset-bottom));
-            transform: translateX(-50%);
-            font-family: \'JetBrains Mono\', monospace; font-size: 0.75rem;
-            color: var(--text-secondary);
-            background: rgba(8,10,18,0.7);
-            border: 1px solid rgba(255,255,255,0.08);
-            border-radius: 20px; padding: 0.35rem 0.85rem;
-            backdrop-filter: blur(8px);
-        }
-        .resume-lightbox-meta strong { color: var(--accent-cyan); }
-        body.resume-lightbox-open { overflow: hidden; }
+        body.resume-lightbox-open { overflow: hidden; overscroll-behavior: none; touch-action: none; }
+
 
         @media (prefers-reduced-motion: reduce) {
             .resume-stage img,
@@ -2277,32 +2293,24 @@
             const curEl = document.getElementById('resume-page-current');
             const totalEl = document.getElementById('resume-page-total');
             const stage = document.getElementById('resume-stage');
-            let lightbox = document.getElementById('resume-lightbox');
-            let lbFrame = document.getElementById('resume-lightbox-frame');
-            let lbImg = document.getElementById('resume-lightbox-img');
-            let lbPrev = document.getElementById('resume-lightbox-prev');
-            let lbNext = document.getElementById('resume-lightbox-next');
-            let lbClose = document.getElementById('resume-lightbox-close');
-            let lbCur = document.getElementById('resume-lightbox-current');
-            let lbTotal = document.getElementById('resume-lightbox-total');
+            const fsBtn = document.getElementById('resume-fs-btn');
             if (!img || !dotsWrap || !prevBtn || !nextBtn || !stage) return;
 
             let page = 1;
             let lang = currentLang || 'ru';
             let lightboxOpen = false;
+            let listenersBound = false;
             const dots = [];
 
-            // lightbox zoom state
             let scale = 1, tx = 0, ty = 0;
             let startScale = 1, startTx = 0, startTy = 0;
-            let pinchDist0 = 0;
+            let pinchDist0 = 1;
             let panX0 = 0, panY0 = 0;
             let pointers = new Map();
-            let gestureMode = null; // 'pan' | 'pinch' | 'swipe'
+            let gestureMode = null;
             let swipeX0 = 0, swipeY0 = 0;
 
             if (totalEl) totalEl.textContent = String(TOTAL);
-            if (lbTotal) lbTotal.textContent = String(TOTAL);
 
             for (let i = 1; i <= TOTAL; i++) {
                 const d = document.createElement('button');
@@ -2317,6 +2325,8 @@
             function srcFor(l, p) {
                 return 'resume-pages/' + (l === 'en' ? 'en' : 'ru') + '-' + p + '.jpg';
             }
+
+            function el(id) { return document.getElementById(id); }
 
             function renderCarousel() {
                 const nextSrc = srcFor(lang, page);
@@ -2334,31 +2344,37 @@
             }
 
             function applyZoom() {
-                if (!lbImg) return;
-                lbImg.style.transform = 'translate3d(' + tx + 'px,' + ty + 'px,0) scale(' + scale + ')';
+                const node = el('resume-lightbox-img');
+                if (!node) return;
+                node.style.transform = 'translate3d(' + tx + 'px,' + ty + 'px,0) scale(' + scale + ')';
             }
 
             function resetZoom(animate) {
                 scale = 1; tx = 0; ty = 0;
-                if (lbImg) {
-                    if (animate) lbImg.classList.add('is-animating');
-                    applyZoom();
-                    if (animate) {
-                        window.setTimeout(function () {
-                            if (lbImg) lbImg.classList.remove('is-animating');
-                        }, 300);
-                    }
+                const node = el('resume-lightbox-img');
+                if (!node) return;
+                if (animate) node.classList.add('is-animating');
+                applyZoom();
+                if (animate) {
+                    window.setTimeout(function () {
+                        const n = el('resume-lightbox-img');
+                        if (n) n.classList.remove('is-animating');
+                    }, 280);
                 }
             }
 
             function renderLightbox() {
-                if (!lbImg || !lightbox) return;
+                const lbImg = el('resume-lightbox-img');
+                const lbCur = el('resume-lightbox-current');
+                const lbTotal = el('resume-lightbox-total');
+                const lbPrev = el('resume-lightbox-prev');
+                const lbNext = el('resume-lightbox-next');
+                if (!lbImg) return;
                 const nextSrc = srcFor(lang, page);
-                if (lbImg.getAttribute('src') !== nextSrc) {
-                    lbImg.src = nextSrc;
-                }
+                if (lbImg.getAttribute('src') !== nextSrc) lbImg.src = nextSrc;
                 lbImg.alt = (lang === 'en' ? 'Resume page ' : 'Страница резюме ') + page;
                 if (lbCur) lbCur.textContent = String(page);
+                if (lbTotal) lbTotal.textContent = String(TOTAL);
                 if (lbPrev) lbPrev.disabled = page <= 1;
                 if (lbNext) lbNext.disabled = page >= TOTAL;
                 resetZoom(false);
@@ -2370,138 +2386,90 @@
                 if (lightboxOpen) renderLightbox();
             }
 
-            function ensureLightboxEls() {
-                if (!lightbox) lightbox = document.getElementById('resume-lightbox');
-                if (!lbImg) lbImg = document.getElementById('resume-lightbox-img');
-                if (!lbPrev) lbPrev = document.getElementById('resume-lightbox-prev');
-                if (!lbNext) lbNext = document.getElementById('resume-lightbox-next');
-                if (!lbClose) lbClose = document.getElementById('resume-lightbox-close');
-                if (!lbCur) lbCur = document.getElementById('resume-lightbox-current');
-                if (!lbTotal) lbTotal = document.getElementById('resume-lightbox-total');
-                return !!(lightbox && lbImg);
-            }
-
-            var lightboxListenersBound = false;
-            function bindLightboxListeners() {
-                if (lightboxListenersBound || !ensureLightboxEls()) return;
-                if (lbPrev) lbPrev.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); go(page - 1); });
-                if (lbNext) lbNext.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); go(page + 1); });
-                if (lbClose) lbClose.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); closeLightbox(); });
-                lightbox.addEventListener('click', function (e) { if (e.target === lightbox) closeLightbox(); });
-                lightbox.addEventListener('touchstart', onLbTouchStart, { passive: true });
-                lightbox.addEventListener('touchmove', onLbTouchMove, { passive: false });
-                lightbox.addEventListener('touchend', onLbTouchEnd, { passive: true });
-                lightbox.addEventListener('touchcancel', onLbTouchEnd, { passive: true });
-                var lastTap = 0;
-                lightbox.addEventListener('click', function (e) {
-                    if (e.target.closest && (e.target.closest('.resume-lightbox-close') || e.target.closest('.resume-lightbox-nav'))) return;
-                    var now = Date.now();
-                    if (now - lastTap < 300) {
-                        if (scale > 1.1) resetZoom(true);
-                        else {
-                            scale = 2; tx = 0; ty = 0;
-                            if (lbImg) { lbImg.classList.add('is-animating'); applyZoom(); setTimeout(function(){ if (lbImg) lbImg.classList.remove('is-animating'); }, 300); }
-                        }
-                        lastTap = 0;
-                    } else lastTap = now;
-                });
-                lightboxListenersBound = true;
-            }
-
-            window.__openResumeLightbox = openLightbox;
             function openLightbox() {
-                if (!ensureLightboxEls()) { console.warn('lightbox missing'); return; }
-                bindLightboxListeners();
+                const root = el('resume-lightbox');
+                const lbImg = el('resume-lightbox-img');
+                if (!root || !lbImg) return;
+                bindListeners();
                 lightboxOpen = true;
                 lbImg.src = srcFor(lang, page);
                 renderLightbox();
-                lightbox.classList.add('open');
-                lightbox.setAttribute('aria-hidden', 'false');
+                root.classList.add('open');
+                root.setAttribute('aria-hidden', 'false');
                 document.body.classList.add('resume-lightbox-open');
             }
 
             function closeLightbox() {
-                if (!ensureLightboxEls()) return;
+                const root = el('resume-lightbox');
+                if (!root) return;
                 lightboxOpen = false;
-                lightbox.classList.remove('open');
-                lightbox.setAttribute('aria-hidden', 'true');
+                root.classList.remove('open');
+                root.setAttribute('aria-hidden', 'true');
                 document.body.classList.remove('resume-lightbox-open');
                 resetZoom(false);
             }
 
-            const fsBtn = document.getElementById('resume-fs-btn');
+            function bindListeners() {
+                if (listenersBound) return;
+                const root = el('resume-lightbox');
+                const lbPrev = el('resume-lightbox-prev');
+                const lbNext = el('resume-lightbox-next');
+                const lbClose = el('resume-lightbox-close');
+                if (!root) return;
+
+                if (lbPrev) lbPrev.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); go(page - 1); });
+                if (lbNext) lbNext.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); go(page + 1); });
+                if (lbClose) lbClose.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); closeLightbox(); });
+
+                root.addEventListener('touchstart', onLbTouchStart, { passive: true });
+                root.addEventListener('touchmove', onLbTouchMove, { passive: false });
+                root.addEventListener('touchend', onLbTouchEnd, { passive: true });
+                root.addEventListener('touchcancel', onLbTouchEnd, { passive: true });
+                listenersBound = true;
+            }
+
             if (fsBtn) {
-                fsBtn.addEventListener('click', function (e) {
+                function onFs(e) {
                     e.preventDefault();
                     e.stopPropagation();
                     openLightbox();
-                });
-                fsBtn.addEventListener('touchend', function (e) {
-                    e.preventDefault();
-                    e.stopPropagation();
-                    openLightbox();
-                }, { passive: false });
+                }
+                fsBtn.addEventListener('click', onFs);
+                fsBtn.addEventListener('touchend', onFs, { passive: false });
             }
 
             prevBtn.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); go(page - 1); });
             nextBtn.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); go(page + 1); });
-            if (lbPrev) lbPrev.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); go(page - 1); });
-            if (lbNext) lbNext.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); go(page + 1); });
-            if (lbClose) lbClose.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); closeLightbox(); });
-            if (lightbox) {
-                lightbox.addEventListener('click', function (e) {
-                    if (e.target === lightbox) closeLightbox();
-                });
-            }
 
-            // ---- Open lightbox on TAP (works on iOS: handle touchend, not only click) ----
-            (function bindStageTap() {
-                var sx = 0, sy = 0, moved = false, active = false;
-
-                function onStart(x, y) {
-                    sx = x; sy = y; moved = false; active = true;
-                }
-                function onMove(x, y) {
-                    if (!active) return;
-                    if (Math.abs(x - sx) > 12 || Math.abs(y - sy) > 12) moved = true;
-                }
-                function onEnd(x, y) {
-                    if (!active) return;
-                    active = false;
-                    var dx = x - sx, dy = y - sy;
-                    if (!moved && Math.abs(dx) < 12 && Math.abs(dy) < 12) {
-                        openLightbox();
-                        return;
-                    }
-                    // horizontal swipe changes page
-                    if (Math.abs(dx) >= 40 && Math.abs(dx) > Math.abs(dy)) {
-                        if (dx < 0) go(page + 1); else go(page - 1);
-                    }
-                }
-
+            // Carousel swipe: only pages, never the site
+            (function bindStageSwipe() {
+                var sx = 0, sy = 0, active = false, axis = null;
                 stage.addEventListener('touchstart', function (e) {
                     if (e.target.closest && e.target.closest('.resume-nav-btn')) return;
                     var t = e.changedTouches[0];
-                    onStart(t.clientX, t.clientY);
+                    sx = t.clientX; sy = t.clientY; active = true; axis = null;
                 }, { passive: true });
-
                 stage.addEventListener('touchmove', function (e) {
                     if (!active) return;
                     var t = e.changedTouches[0];
-                    onMove(t.clientX, t.clientY);
-                }, { passive: true });
-
+                    var dx = t.clientX - sx, dy = t.clientY - sy;
+                    if (!axis && (Math.abs(dx) > 8 || Math.abs(dy) > 8)) {
+                        axis = Math.abs(dx) > Math.abs(dy) ? 'h' : 'v';
+                    }
+                    if (axis === 'h') {
+                        e.preventDefault();
+                    }
+                }, { passive: false });
                 stage.addEventListener('touchend', function (e) {
                     if (!active) return;
+                    active = false;
                     var t = e.changedTouches[0];
-                    onEnd(t.clientX, t.clientY);
+                    var dx = t.clientX - sx, dy = t.clientY - sy;
+                    if (axis === 'h' && Math.abs(dx) >= 40) {
+                        if (dx < 0) go(page + 1); else go(page - 1);
+                    }
+                    axis = null;
                 }, { passive: true });
-
-                // desktop / mouse
-                stage.addEventListener('click', function (e) {
-                    if (e.target.closest && e.target.closest('.resume-nav-btn')) return;
-                    openLightbox();
-                });
             })();
 
             stage.setAttribute('tabindex', '0');
@@ -2518,24 +2486,20 @@
                 if (e.key === 'ArrowRight') go(page + 1);
             });
 
-            // ---- Lightbox: pinch-to-zoom + pan + swipe pages ----
             function dist(a, b) {
-                var dx = a.clientX - b.clientX, dy = a.clientY - b.clientY;
-                return Math.hypot(dx, dy);
+                return Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY);
             }
 
             function onLbTouchStart(e) {
                 if (!lightboxOpen) return;
                 for (var i = 0; i < e.changedTouches.length; i++) {
-                    var t = e.changedTouches[i];
-                    pointers.set(t.identifier, t);
+                    pointers.set(e.changedTouches[i].identifier, e.changedTouches[i]);
                 }
                 if (pointers.size === 2) {
                     var pts = Array.from(pointers.values());
                     gestureMode = 'pinch';
                     pinchDist0 = dist(pts[0], pts[1]) || 1;
-                    startScale = scale;
-                    startTx = tx; startTy = ty;
+                    startScale = scale; startTx = tx; startTy = ty;
                 } else if (pointers.size === 1) {
                     var p = e.changedTouches[0];
                     swipeX0 = p.clientX; swipeY0 = p.clientY;
@@ -2559,10 +2523,8 @@
                         gestureMode = 'pinch';
                         pinchDist0 = d;
                         startScale = scale;
-                        startTx = tx; startTy = ty;
                     }
-                    var next = startScale * (d / pinchDist0);
-                    scale = Math.max(1, Math.min(4, next));
+                    scale = Math.max(1, Math.min(4, startScale * (d / pinchDist0)));
                     if (scale <= 1.02) { scale = 1; tx = 0; ty = 0; }
                     applyZoom();
                 } else if (pointers.size === 1 && gestureMode === 'pan') {
@@ -2571,6 +2533,8 @@
                     tx = startTx + (p.clientX - panX0);
                     ty = startTy + (p.clientY - panY0);
                     applyZoom();
+                } else if (pointers.size === 1 && gestureMode === 'swipe') {
+                    e.preventDefault();
                 }
             }
 
@@ -2596,37 +2560,6 @@
                     if (scale < 1.05) resetZoom(true);
                 }
             }
-
-            if (lightbox) {
-                lightbox.addEventListener('touchstart', onLbTouchStart, { passive: true });
-                lightbox.addEventListener('touchmove', onLbTouchMove, { passive: false });
-                lightbox.addEventListener('touchend', onLbTouchEnd, { passive: true });
-                lightbox.addEventListener('touchcancel', onLbTouchEnd, { passive: true });
-            }
-
-            // double-tap to toggle zoom in lightbox
-            (function bindDoubleTap() {
-                var lastTap = 0;
-                if (!lightbox) return;
-                lightbox.addEventListener('click', function (e) {
-                    if (e.target.closest && (e.target.closest('.resume-lightbox-close') || e.target.closest('.resume-lightbox-nav'))) return;
-                    var now = Date.now();
-                    if (now - lastTap < 300) {
-                        if (scale > 1.1) resetZoom(true);
-                        else {
-                            scale = 2; tx = 0; ty = 0;
-                            if (lbImg) lbImg.classList.add('is-animating');
-                            applyZoom();
-                            window.setTimeout(function () {
-                                if (lbImg) lbImg.classList.remove('is-animating');
-                            }, 300);
-                        }
-                        lastTap = 0;
-                    } else {
-                        lastTap = now;
-                    }
-                });
-            })();
 
             document.addEventListener('langchange', function (e) {
                 lang = e.detail || currentLang || 'ru';
@@ -3096,19 +3029,24 @@
 
     <!-- Resume fullscreen lightbox -->
     <div class="resume-lightbox" id="resume-lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Resume preview">
-        <button type="button" class="resume-lightbox-close" id="resume-lightbox-close" aria-label="Close">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-        </button>
-        <button type="button" class="resume-lightbox-nav prev" id="resume-lightbox-prev" aria-label="Previous page">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
-        </button>
-        <div class="resume-lightbox-frame" id="resume-lightbox-frame">
-            <img class="resume-lightbox-img" id="resume-lightbox-img" alt="Resume page" decoding="async">
+        <div class="resume-lightbox-top">
+            <button type="button" class="resume-lightbox-nav prev" id="resume-lightbox-prev" aria-label="Previous page">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+            </button>
+            <div class="resume-lightbox-counter"><strong id="resume-lightbox-current">1</strong> / <span id="resume-lightbox-total">4</span></div>
+            <button type="button" class="resume-lightbox-nav next" id="resume-lightbox-next" aria-label="Next page">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
         </div>
-        <button type="button" class="resume-lightbox-nav next" id="resume-lightbox-next" aria-label="Next page">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
-        </button>
-        <div class="resume-lightbox-meta"><strong id="resume-lightbox-current">1</strong> / <span id="resume-lightbox-total">4</span></div>
-    </div>
+        <div class="resume-lightbox-frame" id="resume-lightbox-frame">
+            <img class="resume-lightbox-img" id="resume-lightbox-img" alt="Resume page" decoding="async" draggable="false">
+        </div>
+        <div class="resume-lightbox-bottom">
+            <button type="button" class="resume-lightbox-exit" id="resume-lightbox-close">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                <span data-ru="Закрыть" data-en="Close">Закрыть</span>
+            </button>
+        </div>
+    </div>    </div>
 </body>
 </html>
