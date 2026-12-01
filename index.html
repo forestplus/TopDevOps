@@ -1582,6 +1582,10 @@
             .notes-group.notes-pulse { animation: none; }
         }
 
+    
+        @keyframes notesOpenBump {0%{transform:scale(1)}45%{transform:scale(1.025)}100%{transform:scale(1)}}
+        .notes-group.notes-open-bump{animation:notesOpenBump .45s cubic-bezier(.22,1,.36,1) both;transform-origin:center top}
+        @media (prefers-reduced-motion:reduce){.notes-group.notes-open-bump{animation:none}}
     </style>
 </head>
 <body>
@@ -3435,10 +3439,17 @@
             var btn = group.querySelector('.notes-toggle');
             var body = group.querySelector('.notes-group-body');
             if (!btn || !body) return;
+            var wasOpen = group.classList.contains('open');
             group.classList.toggle('open', open);
             btn.setAttribute('aria-expanded', open ? 'true' : 'false');
             if (open) body.removeAttribute('inert');
             else body.setAttribute('inert', '');
+            if (open && !wasOpen) {
+                group.classList.remove('notes-open-bump');
+                void group.offsetWidth;
+                group.classList.add('notes-open-bump');
+                group.addEventListener('animationend', function () { group.classList.remove('notes-open-bump'); }, { once: true });
+            }
         }
 
         function allOpen() {
