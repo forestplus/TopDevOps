@@ -1469,13 +1469,43 @@
         }
 
     
-        /* Silver metallic light sweep — top-left → bottom-right */
-        @keyframes silverSheen {
-            0%   { transform: translateX(-130%) translateY(-30%) rotate(25deg); opacity: 0; }
+        
+        /* Silver metallic sheen — randomized direction per card */
+        @keyframes silverSheenTLBR {
+            0%   { transform: translate(-140%, -40%) rotate(28deg); opacity: 0; }
+            12%  { opacity: 0.9; }
+            55%  { opacity: 0.45; }
+            100% { transform: translate(220%, 50%) rotate(28deg); opacity: 0; }
+        }
+        @keyframes silverSheenTRBL {
+            0%   { transform: translate(140%, -40%) rotate(-28deg); opacity: 0; }
+            12%  { opacity: 0.9; }
+            55%  { opacity: 0.45; }
+            100% { transform: translate(-220%, 50%) rotate(-28deg); opacity: 0; }
+        }
+        @keyframes silverSheenBLTR {
+            0%   { transform: translate(-140%, 50%) rotate(-28deg); opacity: 0; }
+            12%  { opacity: 0.9; }
+            55%  { opacity: 0.45; }
+            100% { transform: translate(220%, -40%) rotate(-28deg); opacity: 0; }
+        }
+        @keyframes silverSheenBRTL {
+            0%   { transform: translate(140%, 50%) rotate(28deg); opacity: 0; }
+            12%  { opacity: 0.9; }
+            55%  { opacity: 0.45; }
+            100% { transform: translate(-220%, -40%) rotate(28deg); opacity: 0; }
+        }
+        @keyframes silverSheenLR {
+            0%   { transform: translateX(-160%) translateY(0) rotate(12deg); opacity: 0; }
             12%  { opacity: 0.85; }
-            45%  { opacity: 0.55; }
-            70%  { opacity: 0; }
-            100% { transform: translateX(220%) translateY(40%) rotate(25deg); opacity: 0; }
+            55%  { opacity: 0.4; }
+            100% { transform: translateX(220%) translateY(0) rotate(12deg); opacity: 0; }
+        }
+        @keyframes silverSheenRL {
+            0%   { transform: translateX(160%) translateY(0) rotate(-12deg); opacity: 0; }
+            12%  { opacity: 0.85; }
+            55%  { opacity: 0.4; }
+            100% { transform: translateX(-220%) translateY(0) rotate(-12deg); opacity: 0; }
         }
         .pillar,
         .timeline-content,
@@ -1492,57 +1522,49 @@
         .achievement::before {
             content: '';
             position: absolute;
-            top: -40%;
-            left: -40%;
-            width: 45%;
-            height: 180%;
+            top: -45%;
+            left: -10%;
+            width: 48%;
+            height: 190%;
             pointer-events: none;
             z-index: 2;
             background: linear-gradient(
                 115deg,
                 rgba(255,255,255,0) 0%,
                 rgba(255,255,255,0.04) 28%,
-                rgba(220,228,238,0.22) 45%,
-                rgba(255,255,255,0.55) 50%,
-                rgba(192,200,212,0.18) 55%,
+                rgba(220,228,238,0.22) 44%,
+                rgba(255,255,255,0.58) 50%,
+                rgba(192,200,212,0.18) 56%,
                 rgba(255,255,255,0.04) 72%,
                 rgba(255,255,255,0) 100%
             );
-            filter: blur(0.4px);
-            animation: silverSheen 5.5s ease-in-out infinite;
+            filter: blur(0.35px);
+            opacity: 0;
+            animation: silverSheenTLBR 5.8s ease-in-out infinite;
             will-change: transform, opacity;
         }
-        .pillar:nth-child(2)::before,
-        .skill-category:nth-child(2)::before,
-        .timeline-item:nth-child(2) .timeline-content::before { animation-delay: 0.9s; }
-        .pillar:nth-child(3)::before,
-        .skill-category:nth-child(3)::before,
-        .timeline-item:nth-child(3) .timeline-content::before { animation-delay: 1.8s; }
-        .pillar:nth-child(4)::before,
-        .skill-category:nth-child(4)::before,
-        .timeline-item:nth-child(4) .timeline-content::before { animation-delay: 2.7s; }
-        .skill-category:nth-child(5)::before,
-        .timeline-item:nth-child(5) .timeline-content::before { animation-delay: 3.4s; }
-        .skill-category:nth-child(6)::before,
-        .timeline-item:nth-child(6) .timeline-content::before { animation-delay: 0.5s; }
-        .skill-category:nth-child(7)::before { animation-delay: 1.3s; }
-        .skill-category:nth-child(8)::before { animation-delay: 2.1s; }
-        .skill-category:nth-child(9)::before { animation-delay: 2.9s; }
-        .skill-category:nth-child(10)::before { animation-delay: 3.6s; }
+        /* direction variants via data-sheen */
+        [data-sheen="tlbr"]::before { animation-name: silverSheenTLBR; }
+        [data-sheen="trbl"]::before { animation-name: silverSheenTRBL; }
+        [data-sheen="bltr"]::before { animation-name: silverSheenBLTR; }
+        [data-sheen="brtl"]::before { animation-name: silverSheenBRTL; }
+        [data-sheen="lr"]::before   { animation-name: silverSheenLR; }
+        [data-sheen="rl"]::before   { animation-name: silverSheenRL; }
         .pillar:hover::before,
         .timeline-content:hover::before,
         .skill-category:hover::before,
         .stat-card:hover::before,
         .achievement:hover::before {
-            animation-duration: 2.4s;
+            animation-duration: 2.3s;
         }
         @media (prefers-reduced-motion: reduce) {
             .pillar::before,
             .timeline-content::before,
             .skill-category::before,
             .stat-card::before,
-            .achievement::before { animation: none; opacity: 0; }
+            .achievement::before { animation: none !important; opacity: 0 !important; }
         }
+
 
     </style>
 </head>
@@ -3518,5 +3540,40 @@
         </button>
         <img src="photo-full.jpg?v=20261201c" alt="Дмитрий Парамонов" id="photo-lightbox-img" decoding="async">
     </div>
+<script>
+
+        // Random silver sheen direction per card (on load + every full cycle ~6s batch reshuffle optional)
+        (function randomizeSheen() {
+            var dirs = ['tlbr', 'trbl', 'bltr', 'brtl', 'lr', 'rl'];
+            var sel = '.pillar, .timeline-content, .skill-category, .stat-card, .achievement';
+            function assign() {
+                document.querySelectorAll(sel).forEach(function (el) {
+                    var d = dirs[Math.floor(Math.random() * dirs.length)];
+                    el.setAttribute('data-sheen', d);
+                    // staggered delay so cards don't sync
+                    var delay = (Math.random() * 4.5).toFixed(2) + 's';
+                    var dur = (4.8 + Math.random() * 2.4).toFixed(2) + 's';
+                    el.style.setProperty('--sheen-delay', delay);
+                    el.style.setProperty('--sheen-dur', dur);
+                });
+            }
+            // apply animation-delay/duration via attribute selector fallback inline on ::before using CSS vars
+            var style = document.createElement('style');
+            style.textContent = [
+                '.pillar::before, .timeline-content::before, .skill-category::before, .stat-card::before, .achievement::before {',
+                '  animation-delay: var(--sheen-delay, 0s);',
+                '  animation-duration: var(--sheen-dur, 5.8s);',
+                '}'
+            ].join('\n');
+            document.head.appendChild(style);
+
+            function run() { assign(); }
+            if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run);
+            else run();
+            // re-roll directions periodically so each cycle feels fresh
+            setInterval(assign, 12000);
+        })();
+
+    </script>
 </body>
 </html>
