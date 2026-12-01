@@ -1468,6 +1468,82 @@
             touch-action: manipulation;
         }
 
+    
+        /* Silver metallic light sweep — top-left → bottom-right */
+        @keyframes silverSheen {
+            0%   { transform: translateX(-130%) translateY(-30%) rotate(25deg); opacity: 0; }
+            12%  { opacity: 0.85; }
+            45%  { opacity: 0.55; }
+            70%  { opacity: 0; }
+            100% { transform: translateX(220%) translateY(40%) rotate(25deg); opacity: 0; }
+        }
+        .pillar,
+        .timeline-content,
+        .skill-category,
+        .stat-card,
+        .achievement {
+            position: relative;
+            overflow: hidden;
+        }
+        .pillar::before,
+        .timeline-content::before,
+        .skill-category::before,
+        .stat-card::before,
+        .achievement::before {
+            content: '';
+            position: absolute;
+            top: -40%;
+            left: -40%;
+            width: 45%;
+            height: 180%;
+            pointer-events: none;
+            z-index: 2;
+            background: linear-gradient(
+                115deg,
+                rgba(255,255,255,0) 0%,
+                rgba(255,255,255,0.04) 28%,
+                rgba(220,228,238,0.22) 45%,
+                rgba(255,255,255,0.55) 50%,
+                rgba(192,200,212,0.18) 55%,
+                rgba(255,255,255,0.04) 72%,
+                rgba(255,255,255,0) 100%
+            );
+            filter: blur(0.4px);
+            animation: silverSheen 5.5s ease-in-out infinite;
+            will-change: transform, opacity;
+        }
+        .pillar:nth-child(2)::before,
+        .skill-category:nth-child(2)::before,
+        .timeline-item:nth-child(2) .timeline-content::before { animation-delay: 0.9s; }
+        .pillar:nth-child(3)::before,
+        .skill-category:nth-child(3)::before,
+        .timeline-item:nth-child(3) .timeline-content::before { animation-delay: 1.8s; }
+        .pillar:nth-child(4)::before,
+        .skill-category:nth-child(4)::before,
+        .timeline-item:nth-child(4) .timeline-content::before { animation-delay: 2.7s; }
+        .skill-category:nth-child(5)::before,
+        .timeline-item:nth-child(5) .timeline-content::before { animation-delay: 3.4s; }
+        .skill-category:nth-child(6)::before,
+        .timeline-item:nth-child(6) .timeline-content::before { animation-delay: 0.5s; }
+        .skill-category:nth-child(7)::before { animation-delay: 1.3s; }
+        .skill-category:nth-child(8)::before { animation-delay: 2.1s; }
+        .skill-category:nth-child(9)::before { animation-delay: 2.9s; }
+        .skill-category:nth-child(10)::before { animation-delay: 3.6s; }
+        .pillar:hover::before,
+        .timeline-content:hover::before,
+        .skill-category:hover::before,
+        .stat-card:hover::before,
+        .achievement:hover::before {
+            animation-duration: 2.4s;
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .pillar::before,
+            .timeline-content::before,
+            .skill-category::before,
+            .stat-card::before,
+            .achievement::before { animation: none; opacity: 0; }
+        }
+
     </style>
 </head>
 <body>
