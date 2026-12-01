@@ -1566,6 +1566,22 @@
         }
 
 
+    
+        /* Notes groups: one-shot cascade pulse on scroll into view */
+        @keyframes notesGroupPulse {
+            0%   { transform: scale(1); box-shadow: inset 0 1px 0 rgba(255,255,255,0.06), 0 8px 28px rgba(0,0,0,0.22); }
+            40%  { transform: scale(1.035); box-shadow: inset 0 1px 0 rgba(255,255,255,0.1), 0 12px 36px rgba(0,212,255,0.12), 0 0 0 1px rgba(0,212,255,0.2); }
+            100% { transform: scale(1); box-shadow: inset 0 1px 0 rgba(255,255,255,0.06), 0 8px 28px rgba(0,0,0,0.22); }
+        }
+        .notes-group.notes-pulse {
+            animation: notesGroupPulse 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+            transform-origin: center center;
+            will-change: transform;
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .notes-group.notes-pulse { animation: none; }
+        }
+
     </style>
 </head>
 <body>
@@ -3572,6 +3588,41 @@
             else run();
             // re-roll directions periodically so each cycle feels fresh
             setInterval(assign, 12000);
+        })();
+
+    </script>
+<script>
+
+        // One-shot cascade pulse for notes groups when section enters view
+        (function notesCascadePulse() {
+            var section = document.getElementById('notes');
+            if (!section) return;
+            var done = false;
+            function run() {
+                if (done) return;
+                done = true;
+                var groups = section.querySelectorAll('.notes-group');
+                groups.forEach(function (el, idx) {
+                    setTimeout(function () {
+                        el.classList.remove('notes-pulse');
+                        // force reflow to restart animation if needed
+                        void el.offsetWidth;
+                        el.classList.add('notes-pulse');
+                        el.addEventListener('animationend', function () {
+                            el.classList.remove('notes-pulse');
+                        }, { once: true });
+                    }, idx * 120);
+                });
+            }
+            var obs = new IntersectionObserver(function (entries) {
+                entries.forEach(function (entry) {
+                    if (entry.isIntersecting) {
+                        run();
+                        obs.disconnect();
+                    }
+                });
+            }, { threshold: 0.2 });
+            obs.observe(section);
         })();
 
     </script>
