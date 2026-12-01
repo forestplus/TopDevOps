@@ -11,6 +11,13 @@ Standalone experimental portal in `/v3/`. It does not modify the production root
 ## Sections
 Profile, engineering expertise, AI / LLM, projects, knowledge base, featured insight and contact.
 
+## Motion & interaction
+- Ambient canvas network with blue / amber nodes, proximity links and visibility-aware rendering.
+- Pointer-reactive hero lighting, parallax circuit backdrop and subtle portrait tilt.
+- Seamless technology ticker, scroll progress line, staggered entrance transitions and interactive card lighting.
+- Touch-friendly fallbacks and `prefers-reduced-motion` support.
+- All implementation files, styles and scripts are isolated under `v3/`.
+
 ## Functionality
 - RU / EN content toggle.
 - Responsive mobile navigation.
