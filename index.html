@@ -677,7 +677,7 @@
 
         /* profile photo */
         .about-layout { display: grid; grid-template-columns: 200px 1fr; gap: 2.5rem; align-items: start; }
-        .about-photo-wrap { position: relative; width: 180px; margin: 0 auto; }
+        .about-photo-wrap { position: relative; width: 180px; margin: 0 auto;  padding-bottom: 0.25rem;}
         .about-photo {
             width: 180px; height: 180px; border-radius: 50%;
             object-fit: cover; display: block;
@@ -734,9 +734,11 @@
         @keyframes spinSlow { to { transform: rotate(360deg); } }
         @media (prefers-reduced-motion: reduce) { .about-photo-ring { animation: none; } }
         .about-photo-caption {
-            text-align: center; margin-top: 0.85rem;
+            text-align: center; margin-top: 1.55rem;
             font-family: 'JetBrains Mono', monospace; font-size: 0.7rem;
             color: var(--text-muted); letter-spacing: 0.04em;
+            position: relative;
+            z-index: 1;
         }
         @media (max-width: 720px) {
             .about-layout { grid-template-columns: 1fr; justify-items: center; text-align: center; }
@@ -1453,7 +1455,8 @@
         }
         .about-photo-btn .about-photo,
         .about-photo {
-            pointer-events: none;
+            pointer-events: auto;
+            cursor: zoom-in;
         }
         .about-photo-wrap {
             position: relative;
@@ -2889,58 +2892,71 @@
 
         // ========== ABOUT PHOTO LIGHTBOX ==========
         (function initPhotoLightbox() {
-            var btn = document.getElementById('about-photo-btn');
-            var wrap = document.querySelector('.about-photo-wrap');
-            var root = document.getElementById('photo-lightbox');
-            var closeBtn = document.getElementById('photo-lightbox-close');
-            var img = document.getElementById('photo-lightbox-img');
-            if (!root) return;
+            function boot() {
+                var btn = document.getElementById('about-photo-btn');
+                var wrap = document.querySelector('.about-photo-wrap');
+                var root = document.getElementById('photo-lightbox');
+                var closeBtn = document.getElementById('photo-lightbox-close');
+                var img = document.getElementById('photo-lightbox-img');
+                if (!root) return;
 
-            var lastOpen = 0;
-            function openPhoto(e) {
-                if (e) {
-                    e.preventDefault();
-                    e.stopPropagation();
+                var lastOpen = 0;
+                function openPhoto(e) {
+                    if (e) {
+                        e.preventDefault();
+                        e.stopPropagation();
+                    }
+                    var now = Date.now();
+                    if (now - lastOpen < 400) return;
+                    lastOpen = now;
+                    if (img) img.src = 'photo-full.jpg?v=20261201c';
+                    root.classList.add('open');
+                    root.setAttribute('aria-hidden', 'false');
+                    document.body.classList.add('photo-lightbox-open');
                 }
-                var now = Date.now();
-                if (now - lastOpen < 400) return; // debounce double fire
-                lastOpen = now;
-                if (img) img.src = 'photo-full.jpg?v=20261201c';
-                root.classList.add('open');
-                root.setAttribute('aria-hidden', 'false');
-                document.body.classList.add('photo-lightbox-open');
-            }
-            function closePhoto(e) {
-                if (e) {
-                    e.preventDefault();
-                    e.stopPropagation();
+                function closePhoto(e) {
+                    if (e) {
+                        e.preventDefault();
+                        e.stopPropagation();
+                    }
+                    root.classList.remove('open');
+                    root.setAttribute('aria-hidden', 'true');
+                    document.body.classList.remove('photo-lightbox-open');
                 }
-                root.classList.remove('open');
-                root.setAttribute('aria-hidden', 'true');
-                document.body.classList.remove('photo-lightbox-open');
-            }
 
-            function bindOpen(el) {
-                if (!el) return;
-                el.addEventListener('click', openPhoto);
-                el.addEventListener('pointerup', function (e) {
-                    if (e.pointerType === 'touch' || e.pointerType === 'pen') openPhoto(e);
+                function bindOpen(el) {
+                    if (!el) return;
+                    el.style.cursor = 'zoom-in';
+                    el.addEventListener('click', openPhoto, true);
+                    el.addEventListener('touchend', function (e) {
+                        openPhoto(e);
+                    }, { passive: false });
+                }
+                bindOpen(btn);
+                bindOpen(wrap);
+                // also bind image directly
+                var photoImg = document.querySelector('.about-photo');
+                if (photoImg) {
+                    photoImg.style.pointerEvents = 'auto';
+                    photoImg.style.cursor = 'zoom-in';
+                    bindOpen(photoImg);
+                }
+                if (closeBtn) {
+                    closeBtn.addEventListener('click', closePhoto, true);
+                    closeBtn.addEventListener('touchend', closePhoto, { passive: false });
+                }
+                root.addEventListener('click', function (e) {
+                    if (e.target === root) closePhoto(e);
+                });
+                document.addEventListener('keydown', function (e) {
+                    if (e.key === 'Escape' && root.classList.contains('open')) closePhoto(e);
                 });
             }
-            bindOpen(btn);
-            bindOpen(wrap);
-            if (closeBtn) {
-                closeBtn.addEventListener('click', closePhoto);
-                closeBtn.addEventListener('pointerup', function (e) {
-                    if (e.pointerType === 'touch' || e.pointerType === 'pen') closePhoto(e);
-                });
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', boot);
+            } else {
+                boot();
             }
-            root.addEventListener('click', function (e) {
-                if (e.target === root) closePhoto(e);
-            });
-            document.addEventListener('keydown', function (e) {
-                if (e.key === 'Escape' && root.classList.contains('open')) closePhoto(e);
-            });
         })();
 
         // ========== AI/ML NEWS TICKER ==========
