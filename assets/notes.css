@@ -41,6 +41,26 @@ a:hover { text-decoration: underline; }
   text-decoration: none; white-space: nowrap;
 }
 .notes-topnav .brand:hover { text-shadow: 0 0 12px var(--glow); text-decoration: none; }
+
+.notes-topnav .brand.brand-tg {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--accent);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+}
+.notes-topnav .brand.brand-tg svg {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 auto;
+}
+.notes-topnav .brand.brand-tg:hover {
+  text-shadow: 0 0 12px var(--glow);
+  color: #67e8f9;
+}
+
 .notes-topnav .brand span { color: var(--ink); }
 .notes-topnav-links {
   display: flex; gap: 0.35rem 0.65rem; flex-wrap: wrap; align-items: center; justify-content: flex-end;
