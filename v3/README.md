@@ -1,11 +1,24 @@
-# TopDevOps v3 — portal prototype
+# TopDevOps v3 — visual portal prototype
 
-This is an isolated design and functionality prototype of the future TopDevOps portal.
+Standalone experimental portal in `/v3/`. It does not modify the production root or the separate v4 preview.
 
-- Entry point: `/v3/` (GitHub Pages / static hosting).
-- The current root website is not modified.
-- The prototype is a standalone responsive HTML page with inline styles and scripts.
-- RU/EN language switch, mobile navigation, profile, expertise, project, journal and contact sections are included.
-- Links to existing root-level resources are intentionally relative (for example `../notes.html` and `../resume-ru.pdf`).
+## Design direction
+- Premium dark-navy technology editorial style.
+- Blue / cyan and warm amber circuit-board visual language based on the supplied references.
+- Large cinematic hero composition, restrained typography, generous whitespace and editorial section layouts.
+- Portrait and existing site materials reused from the repository.
 
-The v3 directory is a sandbox for iterating on the future portal before any decision to replace the production homepage.
+## Sections
+Profile, engineering expertise, AI / LLM, projects, knowledge base, featured insight and contact.
+
+## Functionality
+- RU / EN content toggle.
+- Responsive mobile navigation.
+- Sticky translucent header.
+- Scroll reveal transitions with reduced-motion support.
+- Working links to existing resumes, knowledge directories and contact channels.
+
+## Preview
+`https://topdevops.pro/v3/`
+
+This directory is a design sandbox. Production homepage remains unchanged.
