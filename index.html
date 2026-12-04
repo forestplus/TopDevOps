@@ -625,7 +625,18 @@
         /* hero-title keeps color flow — design element */
 
         @media (max-width: 640px) {
-            .hero-title { font-size: 1.3rem; letter-spacing: 0.06em; }
+            .hero-title {
+                font-size: clamp(0.72rem, 3.6vw, 1.05rem);
+                letter-spacing: 0.02em;
+                white-space: nowrap;
+                padding: 0 0.5rem;
+            }
+        }
+        @media (max-width: 380px) {
+            .hero-title {
+                font-size: clamp(0.62rem, 3.2vw, 0.9rem);
+                letter-spacing: 0.01em;
+            }
         }
         .hero-location { color: var(--text-secondary); font-size: clamp(0.66rem, 3.15vw, 0.9rem); text-align: center; white-space: nowrap; }
         .hero-city { color: var(--text-muted); font-size: 0.8rem; text-align: center; margin-top: 0.2rem; font-family: 'JetBrains Mono', monospace; letter-spacing: 0.03em; }
@@ -2146,11 +2157,11 @@
 
             <div class="hero-specs" aria-label="Специализации">
                 <span class="hero-spec-tag">DevOps</span>
+                <span class="hero-spec-tag">FDE</span>
                 <span class="hero-spec-tag">DevSecOps</span>
                 <span class="hero-spec-tag">AI/ML</span>
                 <span class="hero-spec-tag">SRE</span>
                 <span class="hero-spec-tag">CTO</span>
-                <span class="hero-spec-tag">CIO</span>
             </div>
 
             <!-- Resume page carousel (RU/EN PDF pages) -->
@@ -2846,7 +2857,7 @@
     <!-- Footer -->
     <footer>
         <p class="footer-status">
-            <span class="footer-tags">#DevOps #DevSecOps #AI/ML #SRE #CTO #CIO #ITManager</span>
+            <span class="footer-tags">#DevOps #FDE #DevSecOps #AI/ML #SRE #CTO #ITManager</span>
         </p>
         <p style="margin-top:0.5rem; font-size:0.7rem; color:#ffffff;" data-ru="© 2026 Дмитрий Парамонов" data-en="© 2026 Dmitriy Paramonov">© 2026 Дмитрий Парамонов</p>
         <p class="visitor-count" id="visitor-count-line" hidden title="Уникальных посетителей сегодня">0</p>
