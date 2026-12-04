@@ -1,0 +1,1144 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>DevOps Engineer · Игровая студия СПб · Подготовка к интервью · Дмитрий Парамонов</title>
+<style>
+  :root{
+    --bg:#0b1120;--panel:#111a2e;--card:#16213a;--card2:#1b2742;
+    --text:#e6edf7;--muted:#94a3b8;--accent:#38bdf8;--green:#22c55e;
+    --amber:#f59e0b;--red:#ef4444;--violet:#a78bfa;--pink:#ec4899;--border:#2a3a5c;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+       background:var(--bg);color:var(--text);line-height:1.65}
+  header{background:linear-gradient(135deg,#0ea5e9,#ec4899);color:#fff;padding:30px 22px;text-align:center;
+         position:sticky;top:0;z-index:200;box-shadow:0 6px 18px rgba(0,0,0,.4)}
+  header h1{margin:0 0 6px;font-size:1.7rem}
+  header p{margin:0;opacity:.92;font-size:.95rem}
+  .layout{max-width:1320px;margin:0 auto;padding:22px;display:flex;gap:22px}
+  nav.toc{width:310px;flex-shrink:0;background:var(--panel);border:1px solid var(--border);
+          border-radius:14px;padding:16px;position:sticky;top:110px;align-self:flex-start;
+          max-height:calc(100vh - 130px);overflow-y:auto}
+  nav.toc h2{margin:0 0 10px;color:var(--accent);font-size:1.05rem}
+  nav.toc ul{list-style:none;margin:0;padding:0}
+  nav.toc li{margin-bottom:3px}
+  nav.toc a{display:block;color:var(--muted);text-decoration:none;font-size:.86rem;
+            padding:5px 10px;border-radius:7px;transition:.15s}
+  nav.toc a:hover,nav.toc a.active{background:rgba(56,189,248,.12);color:var(--accent)}
+  nav.toc .grp{color:#cbd5e1;font-weight:700;font-size:.76rem;text-transform:uppercase;
+               letter-spacing:.04em;margin:14px 0 6px;padding-left:6px}
+  main{flex:1;min-width:0}
+  .searchbar{position:sticky;top:110px;z-index:50;background:var(--panel);border:1px solid var(--border);
+             border-radius:12px;padding:10px 14px;margin-bottom:18px;display:flex;gap:10px;align-items:center}
+  .searchbar input{flex:1;background:#0a1326;border:1px solid var(--border);color:var(--text);
+                   padding:9px 12px;border-radius:8px;font-size:.95rem;outline:none}
+  .searchbar input:focus{border-color:var(--accent)}
+  .searchbar .count{color:var(--muted);font-size:.85rem;white-space:nowrap}
+  section{background:var(--panel);border:1px solid var(--border);border-radius:14px;
+          padding:22px;margin-bottom:22px;scroll-margin-top:120px}
+  h2{margin:0 0 14px;color:var(--accent);border-bottom:1px solid var(--border);padding-bottom:10px;font-size:1.35rem}
+  h3{color:var(--green);margin:22px 0 8px;font-size:1.1rem}
+  h4{color:#f1f5f9;margin:16px 0 6px}
+  p{margin:8px 0}
+  ul,ol{padding-left:22px;margin:8px 0}
+  li{margin-bottom:5px}
+  code{background:#060d1f;color:#7dd3fc;padding:2px 6px;border-radius:5px;font-family:"Fira Code",monospace;font-size:.88em}
+  pre{background:#060d1f;border:1px solid var(--border);border-radius:8px;padding:14px;
+      overflow-x:auto;font-family:"Fira Code",monospace;font-size:.82rem;color:#d1fae5;margin:10px 0;line-height:1.5}
+  .qa{background:var(--card);border-left:4px solid var(--accent);border-radius:10px;padding:14px 16px;margin:12px 0}
+  .qa.red{border-left-color:var(--red)}.qa.amber{border-left-color:var(--amber)}
+  .qa.green{border-left-color:var(--green)}.qa.violet{border-left-color:var(--violet)}
+  .qa.pink{border-left-color:var(--pink)}
+  .q{font-weight:700;color:#f8fafc;margin-bottom:6px}
+  .a{color:var(--text)}
+  .kp{background:rgba(34,197,94,.1);color:#bbf7d0;border:1px solid rgba(34,197,94,.25);
+      padding:9px 13px;border-radius:8px;font-style:italic;margin-top:8px;font-size:.94rem}
+  .tag{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.03em;text-transform:uppercase;
+       padding:2px 9px;border-radius:999px;margin:0 6px 6px 0}
+  .t-blue{background:rgba(56,189,248,.15);color:var(--accent)}
+  .t-green{background:rgba(34,197,94,.15);color:var(--green)}
+  .t-amber{background:rgba(245,158,11,.15);color:var(--amber)}
+  .t-red{background:rgba(239,68,68,.15);color:var(--red)}
+  .t-violet{background:rgba(167,139,250,.15);color:var(--violet)}
+  .t-pink{background:rgba(236,72,153,.15);color:var(--pink)}
+  table{width:100%;border-collapse:collapse;margin:12px 0;font-size:.92rem}
+  th,td{border:1px solid var(--border);padding:9px 10px;vertical-align:top;text-align:left}
+  th{background:#0a1326;color:var(--accent)}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+  .card{background:var(--card2);border:1px solid var(--border);border-radius:10px;padding:14px}
+  .pitch{background:#0a1326;border:1px dashed var(--accent);border-radius:10px;padding:14px 16px;
+         white-space:pre-wrap;font-size:.95rem;color:#dbeafe}
+  .toplink{display:inline-block;margin-top:10px;font-size:.82rem;color:var(--accent);text-decoration:none}
+  .toplink:hover{text-decoration:underline}
+  .note{background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.25);border-radius:8px;
+        padding:10px 13px;color:#fde68a;font-size:.92rem}
+  .hide{display:none!important}
+  @media(max-width:980px){
+    .layout{flex-direction:column}
+    nav.toc{width:100%;position:relative;top:0;max-height:none}
+    .searchbar{position:relative;top:0}
+    section{scroll-margin-top:20px}
+    .grid2,.grid3{grid-template-columns:1fr}
+    header{position:relative}
+  }
+</style>
+</head>
+<body id="top">
+
+<header>
+  <h1>DevOps Engineer · Игровая студия (СПб) — полная подготовка</h1>
+  <p>Дмитрий Парамонов · DAU 500K · Ubuntu · Nginx · GitHub Actions · MongoDB · ClickHouse · Grafana · Dedicated servers</p>
+</header>
+
+<div class="layout">
+<nav class="toc" id="toc">
+  <h2>Навигация</h2>
+  <div class="grp">Контекст</div>
+  <ul>
+    <li><a href="#company">1. Компания и продукт</a></li>
+    <li><a href="#vacancy">2. Разбор вакансии</a></li>
+    <li><a href="#match">3. Почему я = match</a></li>
+  </ul>
+  <div class="grp">Сценарий A: Рекрутер / HR</div>
+  <ul>
+    <li><a href="#hr-pitch">4. Спич о себе (для HR)</a></li>
+    <li><a href="#hr-qa">5. Вопросы HR + ответы</a></li>
+    <li><a href="#hr-logistics">6. Зарплата / формат / логистика</a></li>
+  </ul>
+  <div class="grp">Сценарий B: Техническое интервью</div>
+  <ul>
+    <li><a href="#tech-pitch">7. Спич о себе (для тех. интервьюера)</a></li>
+    <li><a href="#linux">8. Linux (Ubuntu) — глубокие вопросы</a></li>
+    <li><a href="#nginx">9. Nginx / Proxy / CDN</a></li>
+    <li><a href="#networking">10. Сети: TCP/IP, DNS, HTTP(S)</a></li>
+    <li><a href="#mongodb">11. MongoDB — эксплуатация</a></li>
+    <li><a href="#clickhouse">12. ClickHouse — эксплуатация</a></li>
+    <li><a href="#cicd">13. CI/CD (GitHub Actions)</a></li>
+    <li><a href="#monitoring">14. Monitoring (Prometheus/Grafana)</a></li>
+    <li><a href="#docker">15. Docker</a></li>
+    <li><a href="#scripting">16. Python / Bash / Ansible</a></li>
+    <li><a href="#servers">17. Dedicated servers / setup from scratch</a></li>
+    <li><a href="#incidents">18. Инциденты / root cause analysis</a></li>
+    <li><a href="#architecture">19. Архитектура для DAU 500K</a></li>
+  </ul>
+  <div class="grp">Завершение</div>
+  <ul>
+    <li><a href="#questions-ask">20. Вопросы работодателю</a></li>
+    <li><a href="#checklist">21. Чек-лист</a></li>
+  </ul>
+</nav>
+
+<main>
+<div class="searchbar">
+  <input id="search" type="text" placeholder="Поиск: nginx, DNS, MongoDB, ClickHouse, GitHub Actions, 500K, incident…" />
+  <span class="count" id="count"></span>
+</div>
+
+<!-- ═══════════════════ 1. COMPANY ═══════════════════ -->
+<section id="company">
+<h2>1. Компания и продукт</h2>
+<span class="tag t-blue">Игровая студия</span><span class="tag t-pink">СПб, основана 2006</span>
+<span class="tag t-green">DAU 500K</span><span class="tag t-amber">Околоигровой / знакомства</span>
+<span class="tag t-violet">Новая роль в команде</span>
+
+<p><b>Кто они.</b> Игровая студия из Санкт-Петербурга, основана в 2006 году. Создаёт онлайн-игры и сервисы с миллионной аудиторией по всему миру. Миссия — «объединять людей через лёгкое игровое общение, везде».</p>
+
+<h3>Проект, на который ищут</h3>
+<p>Флагманский <b>околоигровой проект, посвящённый знакомствам и общению</b>. DAU 500 000. Это не «игра» в классическом смысле, а <b>социальная/дейтинговая платформа с игровыми механиками</b> — чат, профили, события, аналитика, мультимедиа.</p>
+
+<h3>Что это значит технически (важно для понимания стека)</h3>
+<table>
+<tr><th>Компонент</th><th>Зачем в их стеке</th></tr>
+<tr><td><b>MongoDB</b></td><td>Профили пользователей, сообщения, события — гибкие документы, быстрая запись/чтение</td></tr>
+<tr><td><b>ClickHouse</b></td><td>Аналитика событий (аналитика действий пользователей, метрики вовлечённости, retention) — миллионы событий/сек</td></tr>
+<tr><td><b>Nginx</b></td><td>Reverse proxy, балансировка, SSL termination, static assets, rate limiting</td></tr>
+<tr><td><b>CDN</b></td><td>Раздача статики (аватарки, изображения, ресурсы) по всему миру, снижение latency</td></tr>
+<tr><td><b>Grafana + Prometheus</b></td><td>Метрики, алерты, дашборды для SRE/ops</td></tr>
+<tr><td><b>GitHub Actions</b></td><td>CI/CD: сборка, тесты, деплой на выделенные сервера</td></tr>
+<tr><td><b>Dedicated servers</b></td><td>Игровая/социальная инфраструктура часто на bare-metal для предсказуемой производительности и стоимости</td></tr>
+<tr><td><b>Deploy напрямую на сервер</b></td><td>Без Kubernetes — классический подход: скрипт/Ansible/SSH → обновление на сервере</td></tr>
+</table>
+
+<div class="note"><b>Ключевой инсайт:</b> Это НЕ Kubernetes-роль. Стек «старой школы» — Linux, Nginx, dedicated servers, прямой деплой. Это идеально ложится на ваш исходный опыт системного администратора + DevOps-автоматизацию. Вы здесь не «ещё один K8s-инженер», а человек, который умеет и руками настроить сервер, и автоматизировать, и выстроить процессы.</div>
+
+<h3>Масштаб: что такое DAU 500K</h3>
+<ul>
+<li>500 000 уникальных пользователей/день → пиковые значения 1.5–3× → до 1–1.5M одновременных сессий.</li>
+<li>Сообщения/чат → сотни тысяч запросов/сек к API.</li>
+<li>ClickHouse: миллионы событий/минуту (лайки, свайпы, сообщения, сессии).</li>
+<li>MongoDB: сотни тысяч документов/сек на запись (сообщения, события, профили).</li>
+<li>CDN: десятки/сотни Гбит/с статики.</li>
+<li>Multi-country: пользователи из разных стран → latency, geo-routing, DDoS.</li>
+</ul>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- ═══════════════════ 2. VACANCY ═══════════════════ -->
+<section id="vacancy">
+<h2>2. Разбор вакансии: что реально хотят</h2>
+
+<h3>Задачи (перевод на язык ожиданий)</h3>
+<table>
+<tr><th>Формулировка</th><th>Что за ней стоит</th></tr>
+<tr><td>Поддерживать и развивать инфраструктуру на Linux</td><td>Ubuntu: ядро, systemd, сети, диски, тюнинг, безопасность, обновления</td></tr>
+<tr><td>Стабильная работа серверов, прокси и CDN</td><td>Nginx (конфиг, тюнинг, SSL, rate-limit), CDN (Cloudflare/StackPath/свой), uptime</td></tr>
+<tr><td>Доступность для пользователей из разных стран</td><td>Geo-DNS, multi-region, latency, DDoS protection, failover</td></tr>
+<tr><td>Автоматизация рутины + развитие CI/CD</td><td>GitHub Actions, скрипты (Bash/Python), Ansible, runbooks, elimination of manual ops</td></tr>
+<tr><td>Мониторинг + расследование инцидентов</td><td>Prometheus/Grafana, алерты, post-mortem, root cause analysis</td></tr>
+<tr><td>Внутренние инструменты</td><td>Написание утилит, дашбордов, автоматизаций, сервисов для команды</td></tr>
+</table>
+
+<h3>Требования → ваш статус</h3>
+<table>
+<tr><th>Требование</th><th>Ваш уровень</th></tr>
+<tr><td>Уверенное знание Linux</td><td><b>Сильный</b> — 20+ лет, начинал сисадмином Linux/Windows</td></tr>
+<tr><td>Сети: TCP/IP, DNS, HTTP(S), Proxy</td><td><b>Сильный</b> — сетевые основы из sysadmin-опыта + Nginx/CDN</td></tr>
+<tr><td>Эксплуатация production</td><td><b>Сильный</b> — 9 лет DevOps/SRE в энтерпрайзе, банк, финтех, крипто</td></tr>
+<tr><td>Nginx</td><td><b>Сильный</b> — reverse proxy, балансировка, SSL, тюнинг</td></tr>
+<tr><td>Автоматизация рутины</td><td><b>Сильный</b> — Ansible, скрипты, CI/CD, IaC</td></tr>
+<tr><td>Root cause analysis</td><td><b>Сильный</b> — SRE-практики, инцидент-менеджмент, post-mortem</td></tr>
+<tr><td>MongoDB / ClickHouse / Prometheus / Grafana</td><td><b>Есть база</b> — MongoDB в резюме, Grafana/Prometheus в DevOps-стеке, ClickHouse — изучу</td></tr>
+<tr><td>GitHub Actions</td><td><b>Аналог есть</b> — GitLab CI/CD; GitHub Actions — схожая концепция</td></tr>
+<tr><td>Docker</td><td><b>Сильный</b> — 9 лет контейнеризации</td></tr>
+<tr><td>Python / Bash</td><td><b>Есть</b> — скрипты, автоматизация, инструменты</td></tr>
+</table>
+
+<h3>Что они НЕ требуют (важно!)</h3>
+<ul>
+<li>❌ Kubernetes / OpenShift — <b>нет</b> в стеке.</li>
+<li>❌ Terraform / Ansible Tower — нет.</li>
+<li>❌ Формальный SRE / on-call 24/7 — не указано.</li>
+<li>❌ Управление командой — это <b>Engineer</b>, не Lead.</li>
+<li>❌ Deep ML / AI.</li>
+</ul>
+<div class="kp">Ваша позиция: «Я не K8s-инженер, который ищет работу. Я инженер-практик с 20-летним Linux-фундаментом, который умеет настроить сервер руками, автоматизировать процесс, выстроить мониторинг и расследовать инцидент. Мне близок этот стек именно потому, что он честный и инженерный».</div>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- ═══════════════════ 3. MATCH ═══════════════════ -->
+<section id="match">
+<h2>3. Почему я = match (карта соответствия)</h2>
+<div class="grid2">
+<div class="card"><h4>Сильные стороны</h4>
+<ul>
+<li>20+ лет в IT, начинал <b>инженером техподдержки и сисадмином</b> — Linux/Windows, сети, сервера «с нуля». Это их основной стек.</li>
+<li>9 лет DevOps/SRE — автоматизация, CI/CD, мониторинг, инциденты, production.</li>
+<li>Nginx, DNS, HTTP(S), proxy — из sysadmin-опыта и DevOps.</li>
+<li>MongoDB — указан в резюме (эксплуатация, бэкапы).</li>
+<li>Grafana/Prometheus — в стеке мониторинга.</li>
+<li>Python/Bash — скрипты, автоматизация, инструменты.</li>
+<li>Docker — 9 лет.</li>
+<li>GitLab CI / GitHub Actions — CI/CD пайплайны.</li>
+<li>Выделенные сервера, настройка с нуля — ваш исходный опыт.</li>
+<li>Международный опыт (ОАЭ) — multi-country, английский.</li>
+<li>ITSM/ITIL — процессы, runbooks, инциденты.</li>
+</ul>
+</div>
+<div class="card"><h4>Зоны роста → как закрываю</h4>
+<ul>
+<li><b>ClickHouse</b> — не эксплуатировал в проде, но понимаю концепцию columnar OLAP. Изучу быстро (база: PostgreSQL, MySQL, MongoDB).</li>
+<li><b>GitHub Actions</b> — основной опыт GitLab CI. Концепции идентичны (YAML, runners, secrets, caching). 2–3 дня на адаптацию.</li>
+<li><b>Игровая индустрия</b> — домен новый, но high-load/real-time — знаком (финтех, крипто, банк).</li>
+<li><b>«Deploy напрямую на сервер»</b> — это проще, чем K8s. Ваш sysadmin-опыт здесь = суперсила.</li>
+</ul>
+<div class="note">Важно: не выпендривайтесь K8s-опытом на этом интервью. Здесь ценят Linux-руки, Nginx, скрипты, сети. Показывайте «инженера-практика», а не «архитектора платформ».</div>
+</div>
+</div>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- ═══════════════════ 4. HR PITCH ═══════════════════ -->
+<section id="hr-pitch">
+<h2>4. Спич о себе — сценарий A (рекрутер / HR)</h2>
+<p><i>Цель: показать мотивацию, адекватность, лояльность, формат. Не грузить техдеталями.</i></p>
+
+<div class="pitch">Добрый день! Меня зовут Дмитрий. В IT я более 20 лет. Начинал как раз с того, что сейчас у вас в стеке: Linux-серверы, сети, настройка с нуля, эксплуатация, автоматизация рутины. Потом вырос в DevOps/SRE — строил CI/CD, мониторинг, выстраивал процессы в крупных production-системах.
+
+Меня зацепила эта вакансия именно тем, что это честная инженерная роль: Linux, Nginx, dedicated servers, прямой деплой, автоматизация, мониторинг, инциденты. Без лишней абстракции. Мне это близко и по опыту, и по мышлению. Плюс — продукт с DAU 500K, где твои решения реально влияют на сотни тысяч людей каждый день. Это мотивирует.
+
+Формат мне удобен любой — удалёнка или офис в Петербурге. Я гражданин РФ, готов к МСК/СПб-таймзоне. Мотивация — стабильный проект с многолетней историей, где я смогу влиять на инфраструктуру и развивать процессы. Не ищу «прыжок» — ищу место, где могу дать максимум и расти.</div>
+
+<h3>Ключевые тезисы для HR</h3>
+<ul>
+<li>«Это не прыжок с K8s — это возврат к инженерным корням + автоматизация».</li>
+<li>«Меня не надо учить Linux — я на нём 20 лет».</li>
+<li>«Мотивация: продукт, влияние, стабильность, команда».</li>
+<li>«Формат: гибкий, удалёнка или офис СПб — оба ок».</li>
+<li>«Не ищу Lead/Manager — ищу hands-on Engineer, где я приношу результат руками + головой».</li>
+</ul>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- ═══════════════════ 5. HR Q&A ═══════════════════ -->
+<section id="hr-qa">
+<h2>5. Вопросы HR / рекрутера + ответы</h2>
+
+<div class="qa pink" data-search>
+<div class="q">Почему вы хотите уйти с текущей позиции / почему эта вакансия?</div>
+<div class="a">Мне интересна роль, где я могу быть ближе к «металлу» и к продукту. Последние годы я был в руководящих/лидерских ролях, где 70% — это встречи, бэклог, координация. Мне не хватает hands-on инженерии. Здесь — Linux, Nginx, сервера, скрипты, инциденты, мониторинг. Это то, что я люблю делать руками. Плюс — продукт с реальной аудиторией, где ты видишь результат своих решений в реальном времени.</div>
+</div>
+
+<div class="qa" data-search>
+<div class="q">Почему игровая индустрия? У вас же финтех/банк/крипто.</div>
+<div class="a">Я не привязан к домену. Мне важна инженерная задача и продукт. High-load, real-time, multi-country, стабильность — это и в финтехе, и в играх. А в играх плюс: DAU 500K, миллионы пользователей, и ты видишь результат своих решений в реальном времени. Плюс — 2006 год, многолетняя история, стабильность.</div>
+</div>
+
+<div class="qa" data-search>
+<div class="q">Какие у вас ожидания по зарплате?</div>
+<div class="a">Я ориентируюсь на рынок для senior DevOps Engineer в СПб/удалёнке. Готов обсуждать в рамках вашего бюджета. Для меня важнее не верхняя граница, а: стабильность проекта, формат работы, ДМС, компенсация развития, и то, что роль даёт инженерный рост. Если вилка у вас 250–400K — я в диалоге. Если ниже 200K — честно скажу, что для моего уровня это low, но готов обсудить, если проект и условия компенсируют.</div>
+<div class="kp">Совет: не называйте цифру первым. Спросите: «Какой бюджет на позицию?» Если назовут — реагируйте. Если не назовут — дайте вилку 300–400K (для Engineer, не Lead).</div>
+</div>
+
+<div class="qa" data-search>
+<div class="q">Формат работы: офис, гибрид, удалёнка?</div>
+<div class="a">Мне удобен любой из трёх. Если нужен офис в СПб — я в СПб (или готов к переезду/коммутации). Если удалёнка — ок, работаю по МСК-таймзоне. Гибрид — тоже хорошо. Для меня главное — синхронность с командой и возможность быть на связи при инцидентах.</div>
+</div>
+
+<div class="qa" data-search>
+<div class="q">Готовы ли вы к дежурствам / on-call?</div>
+<div class="a">Да. У меня 9 лет SRE-опыта, инцидент-менеджмент, post-mortem, дежурства — это часть работы. Я понимаю, что для продукта с DAU 500K стабильность критична, и готов быть в контуре on-call при адекватной ротации и компенсации.</div>
+</div>
+
+<div class="qa" data-search>
+<div class="q">Почему не ищете Lead / Manager роль?</div>
+<div class="a">Я уже был в руководящих ролях (Team Lead, CIO). Сейчас мне хочется вернуться в инженерную практику — делать руками, решать задачи, а не координировать. Эта роль даёт мне и инженерную глубину, и влияние (новая роль, могу влиять на инфраструктуру), но без управленческой бюрократии. Это осознанный выбор.</div>
+</div>
+
+<div class="qa" data-search>
+<div class="q">Как быстро вы можете приступить?</div>
+<div class="a">Готов обсудить. Если нужно — 2–4 недели (отработка/передача). Могу раньше, если обстоятельства позволяют.</div>
+</div>
+
+<div class="qa" data-search>
+<div class="q">Есть ли у вас ограничения (виза, здоровье, семья)?</div>
+<div class="a">Нет. Гражданин РФ, готов к ТК РФ, офис/удалёнка, МСК-таймзона. Ограничений по поездкам/командировкам нет.</div>
+</div>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- ═══════════════════ 6. LOGISTICS ═══════════════════ -->
+<section id="hr-logistics">
+<h2>6. Зарплата / формат / логистика</h2>
+
+<h3>Рынок (СПб / удалёнка, 2026)</h3>
+<table>
+<tr><th>Уровень</th><th>Вилка (RUB, на руки)</th><th>Примечание</th></tr>
+<tr><td>Mid DevOps Engineer</td><td>180–280K</td><td>3–5 лет, без lead</td></tr>
+<tr><td>Senior DevOps Engineer</td><td>280–420K</td><td>5+ лет, самостоятельный</td></tr>
+<tr><td>Senior+ / Staff Engineer</td><td>400–550K</td><td>Архитектурное влияние, менторство</td></tr>
+</table>
+<p>Ваш профиль (20+ лет, 9 лет DevOps/SRE, leadership) — это <b>Senior+ / Staff</b>. Но роль называется «Engineer», не «Lead». Адекватная вилка для обсуждения: <b>300–450K на руки</b>. Если бюджет ниже 250K — это mismatch для вашего уровня, но можно торговаться за ДМС/развитие/стабильность.</p>
+
+<h3>Что уточнить у рекрутера</h3>
+<ul>
+<li>Бюджет на позицию (на руки или gross?).</li>
+<li>Есть ли премия / бонус?</li>
+<li>Испытательный срок (обычно 3 мес)?</li>
+<li>ДМС: со стоматологией — ок. Есть ли страхование жизни?</li>
+<li>Оборудование: что дают? Mac/PC? Мониторы?</li>
+<li>Компенсация развития: 100% — это до какой суммы?</li>
+<li>Английский: 100% компенсация — это курсы или экзамены?</li>
+<li>Непрофильное развитие 50% — спорт, хобби — лимит?</li>
+<li>Офис: где в СПб? Гибрид — сколько дней в неделю?</li>
+<li>On-call: есть ли ротация, доплата за дежурства?</li>
+</ul>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- ═══════════════════ 7. TECH PITCH ═══════════════════ -->
+<section id="tech-pitch">
+<h2>7. Спич о себе — сценарий B (техническое интервью)</h2>
+<p><i>Цель: показать инженерную глубину, hands-on, умение решать проблемы. Меньше «лидерства», больше «я делаю руками и думаю головой».</i></p>
+
+<div class="pitch">Добрый день, меня зовут Дмитрий. В IT более 20 лет. Начинал как инженер технической поддержки и системный администратор — ставил Linux-серверы с нуля, настраивал сети, DNS, прокси, бэкапы, восстанавливал после отказов. Это база, на которой всё остальное построено.
+
+Потом вырос в DevOps/SRE: строил CI/CD (GitLab, GitHub Actions), контейнеризацию (Docker, Kubernetes/OpenShift), мониторинг (Prometheus, Grafana, VictoriaMetrics, Zabbix), автоматизацию (Ansible, Python, Bash), управление секретами, бэкапы, disaster recovery. Работал в энтерпрайзе — банк, финтех, крипто — где production-стабильность не обсуждается.
+
+Что мне важно: я не просто «кручу гайки». Я умею расследовать инцидент от симптома до root cause, выстраивать процессы, чтобы инцидент не повторился, и автоматизировать рутину, чтобы команда не тонула в ручных операциях.
+
+По вашему стеку: Linux/Ubuntu — 20 лет. Nginx — reverse proxy, балансировка, SSL, rate-limit, тюнинг. Сети — TCP/IP, DNS, HTTP(S), proxy. MongoDB — эксплуатация, бэкапы, репликация. Docker — 9 лет. Python/Bash — скрипты, инструменты. CI/CD — GitLab CI, GitHub Actions. Grafana/Prometheus — мониторинг, алерты, дашборды.
+
+ClickHouse — не эксплуатировал в проде, но понимаю архитектуру columnar OLAP, и для меня это вопрос недели, а не месяцев. База: PostgreSQL, MySQL, MongoDB, Kafka.
+
+Я здесь не как «K8s-архитектор». Я как инженер, который может взять сервер, настроить его, поставить Nginx, написать скрипт, настроить мониторинг, расследовать инцидент в 3 часа ночи и автоматизировать решение. Это то, что вы описали.</div>
+
+<h3>Фразы-маркеры для тех. интервьюера</h3>
+<ul>
+<li>«Я ставил Ubuntu с нуля 20 лет назад и продолжаю ставить — просто теперь через Ansible».</li>
+<li>«Nginx для меня — не black box. Я знаю, что делает worker, upstream, location, proxy_pass, SSL handshake».</li>
+<li>«Инцидент — это не «перезагрузить и забыть». Это root cause, fix, prevention, runbook».</li>
+<li>«Автоматизация — не «написать скрипт». Это «убрать человека из цикла, где он ошибается».</li>
+<li>«DAU 500K — это не абстракция. Это ~100–300K rps на пике, latency budget &lt; 100ms, и один Nginx worker не справится».</li>
+</ul>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- ═══════════════════ 8. LINUX ═══════════════════ -->
+<section id="linux">
+<h2>8. Linux (Ubuntu) — глубокие технические вопросы</h2>
+
+<div class="qa green" data-search>
+<div class="q">Сервер Ubuntu: что вы делаете при первичной настройке нового dedicated сервера «с нуля»?</div>
+<div class="a">
+<ol>
+<li>SSH: ключи (не пароль), порт, <code>PermitRootLogin no</code>, <code>PubkeyAuthentication yes</code>.</li>
+<li>Firewall: <code>ufw</code> или <code>iptables/nftables</code> — только нужные порты (22, 80, 443, + внутренние).</li>
+<li>Обновления: <code>apt update && apt upgrade</code>, <code>unattended-upgrades</code>.</li>
+<li>Пользователи/группы, sudoers.</li>
+<li>Hostname, timezone (<code>timedatectl</code>), NTP/chrony.</li>
+<li>Диски: LVM/RAID, <code>fstab</code>, мониторинг места.</li>
+<li>Сеть: static IP или DHCP, DNS (<code>/etc/resolv.conf</code> или systemd-resolved), <code>/etc/hosts</code>.</li>
+<li>sysctl тюнинг: <code>net.core.somaxconn</code>, <code>net.ipv4.tcp_tw_reuse</code>, <code>vm.swappiness</code>, <code>fs.file-max</code>.</li>
+<li>Fail2ban / CrowdSec для SSH brute-force.</li>
+<li>Мониторинг: node_exporter, базовые алерты.</li>
+<li>Бэкап: cron + rsync / restic / borg для конфигов.</li>
+<li>Логи: <code>rsyslog</code> / <code>journalctl</code>, ротация (<code>logrotate</code>).</li>
+</ol>
+</div>
+</div>
+
+<div class="qa" data-search>
+<div class="q">Сервер «тормозит». Ваши действия?</div>
+<div class="a">
+<ol>
+<li><code>top</code> / <code>htop</code> — load average, CPU, memory.</li>
+<li><code>iostat -x 1</code> — I/O wait, disk utilization. Если %iowait &gt; 20% — диск bottleneck.</li>
+<li><code>vmstat 1</code> — swap in/out, CPU user/sys/idle.</li>
+<li><code>free -h</code> / <code>cat /proc/meminfo</code> — память, swap.</li>
+<li><code>df -h</code> / <code>du -sh /var/log</code> — место на диске.</li>
+<li><code>ss -s</code> / <code>netstat</code> — соединения, TIME_WAIT, SYN queue.</li>
+<li><code>dmesg</code> / <code>journalctl -p err</code> — ядро, ошибки.</li>
+<li><code>strace -p &lt;PID&gt;</code> — что делает конкретный процесс.</li>
+<li>Если Nginx: <code>nginx -t</code>, error_log, access_log, worker_connections, upstream timeouts.</li>
+<li>Если сеть: <code>ping</code>, <code>traceroute</code>, <code>mtr</code>, <code>tcpdump</code>.</li>
+</ol>
+</div>
+<div class="kp">«Я иду от симптома к root cause системно: CPU → RAM → Disk I/O → Network → App. Не угадываю — измеряю».</div>
+</div>
+
+<div class="qa" data-search>
+<div class="q">Что такое systemd? Чем отличается от SysVinit? Как работает unit?</div>
+<div class="a">
+<p>systemd — init-система и менеджер сервисов. Запускается как PID 1. Отличия от SysVinit: параллельный запуск (быстрее), декларативные unit-файлы (<code>/etc/systemd/system/</code>), зависимости через <code>After/Requires/Wants</code>, socket activation, journal (<code>journalctl</code>), cgroups для каждого сервиса.</p>
+<p>Unit-файл: <code>[Unit]</code> (описание, зависимости), <code>[Service]</code> (ExecStart, Restart, User, Environment), <code>[Install]</code> (WantedBy=multi-user.target). Команды: <code>systemctl start/stop/restart/status/enable/disable</code>, <code>systemctl daemon-reload</code> после правки.</p>
+</div>
+</div>
+
+<div class="qa" data-search>
+<div class="q">Как работает DNS на уровне Linux? Что делать, если «не резолвится»?</div>
+<div class="a">
+<p>Резолвинг: приложение → glibc (<code>/etc/nsswitch.conf</code>: files, dns) → <code>/etc/resolv.conf</code> (или systemd-resolved) → DNS-сервер. Кэш: <code>nscd</code> / <code>systemd-resolved</code> / <code>dnsmasq</code>.</p>
+<p>Диагностика: <code>dig @8.8.8.8 example.com</code>, <code>nslookup</code>, <code>host</code>, <code>cat /etc/resolv.conf</code>, <code>systemd-resolve --status</code>. Проверить: firewall (UDP 53), /etc/hosts, DNS-сервер доступен, TTL, round-robin.</p>
+</div>
+</div>
+
+<div class="qa red" data-search>
+<div class="q">Сервер не пускает по SSH. Ваши действия?</div>
+<div class="a">
+<ol>
+<li>IP пингуется? (<code>ping</code>) — если нет: сеть/фаервол/сервер down.</li>
+<li>Порт открыт? (<code>nc -zv host 22</code> или <code>nmap</code>) — если нет: sshd не запущен / firewall.</li>
+<li>Консоль через IPMI/iLO/Serial — проверить <code>systemctl status sshd</code>, <code>journalctl -u ssh</code>, <code>ss -tlnp | grep 22</code>.</li>
+<li>Firewall: <code>ufw status</code>, <code>iptables -L</code>, <code>nft list ruleset</code>.</li>
+<li>Fail2ban: бан IP? (<code>fail2ban-client status sshd</code>).</li>
+<li>Диск полный? (/var/log переполнен → sshd не пишет).</li>
+<li>SELinux/AppArmor: <code>aa-status</code>.</li>
+<li>Конфиг: <code>sshd -t</code> (валидация), <code>/etc/ssh/sshd_config</code>.</li>
+</ol>
+</div>
+</div>
+
+<div class="qa" data-search>
+<div class="q">Что такое inode? Что делать, если «No space left on device», но df показывает свободное место?</div>
+<div class="a">
+<p>inode — структура в файловой системе, хранящая метаданные файла (размер, права, блоки). Количество inode фиксировано при создании ФС. Если inode кончились — файлы не создаются, хотя байты есть.</p>
+<p>Диагностика: <code>df -i</code> (показать inode usage). Если 100% — найти: <code>find / -xdev -printf '%h\n' | sort | uniq -c | sort -rn | head -20</code> (много мелких файлов). Решение: удалить/архивировать мелкие файлы (логи, сессии, cache). Профилактика: logrotate, tmpreaper, monitoring inode usage в Prometheus.</p>
+</div>
+</div>
+
+<div class="qa" data-search>
+<div class="q">Как работает swap? Когда это проблема?</div>
+<div class="a">
+<p>Swap — расширение RAM на диске. Ядро вытесняет неактивные страницы в swap. Проблема: при активной swap-активности (si/so &gt; 0 в <code>vmstat</code>) — сервер деградирует, т.к. диск медленнее RAM в 100–1000×.</p>
+<p>Настройка: <code>vm.swappiness</code> (0–100, для серверов 10–20). Проверка: <code>free -h</code>, <code>vmstat 1</code>, <code>cat /proc/zoneinfo</code>. Для БД/кэша — часто <code>swappiness=1</code> или swap вообще отключают. Алерт: swap usage &gt; 50% → предупреждение.</p>
+</div>
+</div>
+
+<div class="qa" data-search>
+<div class="q">Что такое cgroups? Как они связаны с Docker и systemd?</div>
+<div class="a">
+<p>cgroups (control groups) — механизм ядра Linux для ограничения/изоляции ресурсов (CPU, memory, IO, network) для групп процессов. Docker использует cgroups для ограничения контейнеров. systemd использует cgroups для каждого сервиса (<code>MemoryMax</code>, <code>CPUQuota</code> в unit-файле).</p>
+<p>Практика: если сервис «жрёт» память → <code>systemctl edit service</code> → <code>MemoryMax=2G</code>. Если контейнер убивает хост → <code>docker run --memory=1g --cpus=2</code>. Диагностика: <code>cat /sys/fs/cgroup/memory/memory.usage_in_bytes</code>.</p>
+</div>
+</div>
+
+<div class="qa" data-search>
+<div class="q">Как настроить NTP/chrony? Зачем это критично для distributed-систем?</div>
+<div class="a">
+<p>Для синхронизации времени между серверами (логирование, репликация БД, distributed locks, certificates validity). chrony — современная замена ntpd, быстрее сходится, лучше для bursty-сетей.</p>
+<p>Настройка: <code>/etc/chrony/chrony.conf</code> → <code>server ntp1.google.com iburst</code> → <code>systemctl enable --now chrony</code>. Проверка: <code>chronyc tracking</code>, <code>chronyc sources</code>. Алерт: drift &gt; 100ms.</p>
+</div>
+</div>
+
+<div class="qa" data-search>
+<div class="q">Как работает файловая система ext4 vs xfs? Что выбрать для MongoDB/ClickHouse?</div>
+<div class="a">
+<p>ext4: зрелая, journaling, до 16TB. xfs: лучше для больших файлов и параллельного I/O, до 8EB. Для MongoDB: xfs предпочтительнее (лучше с большими files, no fragmentation). Для ClickHouse: xfs/ext4 ок, но критичен <code>noatime</code> mount option и правильный I/O scheduler (<code>deadline</code>/<code>none</code> для SSD). Для SSD: <code>discard</code> (TRIM).</p>
+</div>
+</div>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- ═══════════════════ 9. NGINX ═══════════════════ -->
+<section id="nginx">
+<h2>9. Nginx / Proxy / CDN</h2>
+
+<div class="qa green" data-search>
+<div class="q">Что такое upstream в Nginx? Как работает балансировка?</div>
+<div class="a">
+<pre>upstream backend {
+    server 10.0.1.10:8080 weight=3;
+    server 10.0.1.11:8080;
+    server 10.0.1.12:8080 backup;
+    least_conn;  # или round-robin (default), ip_hash, hash $request_uri
+    keepalive 64;
+    health_check interval=5s fails=3 passes=2;  # Nginx Plus
+}
+server {
+    location / {
+        proxy_pass http://backend;
+        proxy_http_version 1.1;
+        proxy_set_header Connection "";
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+}</pre>
+<p>Алгоритмы: round-robin (default), least_conn (для long-lived), ip_hash (sticky sessions), hash (по URI/header). Для WebSocket: <code>proxy_set_header Upgrade $http_upgrade; proxy_set_header Connection "upgrade";</code></p>
+</div>
+</div>
+
+<div class="qa" data-search>
+<div class="q">Как работает SSL termination в Nginx? Что такое OCSP stapling?</div>
+<div class="a">
+<p>Nginx принимает HTTPS, расшифровывает, отдаёт backend по HTTP. Конфиг: <code>ssl_certificate</code>, <code>ssl_certificate_key</code>, <code>ssl_protocols TLSv1.2 TLSv1.3</code>, <code>ssl_ciphers</code> (Mozilla intermediate), <code>ssl_session_cache shared:SSL:10m</code>.</p>
+<p>OCSP stapling: Nginx кэширует ответ CA о статусе сертификата и отдаёт клиенту — клиенту не надо ходить к CA. <code>ssl_stapling on; ssl_stapling_verify on; resolver 8.8.8.8;</code>. Это снижает latency и нагрузку на CA.</p>
+</div>
+</div>
+
+<div class="qa" data-search>
+<div class="q">Как Nginx отдаёт статику? Как настроить CDN?</div>
+<div class="a">
+<p>Статика: <code>location /static/ { root /var/www/app; expires 30d; add_header Cache-Control "public, immutable"; }</code>. Для CDN: Cloudflare/StackPath/свой — Nginx отдаёт origin, CDN кэширует. Настройка: <code>Cache-Control</code>, <code>ETag</code>, <code>Last-Modified</code>, <code>stale-while-revalidate</code>. Для картинок/аватарок: <code>proxy_cache</code> на edge-нодах или CDN pull.</p>
+</div>
+</div>
+
+<div class="qa red" data-search>
+<div class="q">DDoS на Nginx. Что делать?</div>
+<div class="a">
+<ol>
+<li><b>CDN/WAF</b> — первый рубеж (Cloudflare, Akamai). Трафик не доходит до origin.</li>
+<li><b>Rate limiting</b>: <code>limit_req zone=api burst=20 nodelay;</code> + <code>limit_conn</code>.</li>
+<li><b>Connection limiting</b>: <code>limit_conn perip 50;</code>.</li>
+<li><b>Timeouts</b>: <code>client_body_timeout 10s; client_header_timeout 10s; send_timeout 10s;</code> — убить slowloris.</li>
+<li><b>IP blocking</b>: fail2ban + iptables/nftables.</li>
+<li><b>Kernel</b>: <code>net.ipv4.tcp_syncookies=1</code>, <code>net.core.somaxconn</code>, <code>net.ipv4.tcp_max_syn_backlog</code>.</li>
+<li><b>Увеличить capacity</b>: scale workers, add servers.</li>
+<li><b>Мониторинг</b>: аномалии rps, 5xx rate, connection count.</li>
+</ol>
+</div>
+</div>
+
+<div class="qa" data-search>
+<div class="q">Что такое worker_processes, worker_connections, keepalive?</div>
+<div class="a">
+<p><code>worker_processes auto</code> = по числу CPU ядер. Каждый worker — single-threaded event loop (epoll). <code>worker_connections 4096</code> — max одновременных соединений на worker. Реальный max = workers × connections. <code>keepalive</code> в upstream — переиспользование TCP-соединений к backend (снижает latency, SYN-сторм).</p>
+<p>Для DAU 500K: 4–8 workers × 16K connections = 64–128K одновременных. Плюс <code>keepalive_timeout 65s</code> на клиентской стороне.</p>
+</div>
+</div>
+
+<div class="qa" data-search>
+<div class="q">Как работает proxy_pass vs redirect? Когда что?</div>
+<div class="a">
+<p><code>proxy_pass</code> — Nginx сам ходит на backend, клиент не видит backend (reverse proxy). <code>return 301/302</code> — клиент перенаправляется. <code>rewrite</code> — модификация URI. Для API/microservices — proxy_pass. Для SEO/старые URL → redirect. Для WebSocket — proxy_pass + upgrade headers.</p>
+</div>
+</div>
+
+<div class="qa" data-search>
+<div class="q">Как настроить Nginx для WebSocket (чат в приложении знакомств)?</div>
+<div class="a">
+<pre>location /ws/ {
+    proxy_pass http://ws_backend;
+    proxy_http_version 1.1;
+    proxy_set_header Upgrade $http_upgrade;
+    proxy_set_header Connection "upgrade";
+    proxy_read_timeout 3600s;
+    proxy_send_timeout 3600s;
+    proxy_buffering off;
+}</pre>
+<p>Критично: <code>proxy_read_timeout</code> &gt; heartbeat interval клиента, иначе Nginx закроет соединение. Для 500K DAU: много открытых WS-соединений → <code>worker_rlimit_nofile 65536</code>, ядро: <code>fs.file-max</code>, <code>net.core.somaxconn</code>.</p>
+</div>
+</div>
+
+<div class="qa" data-search>
+<div class="q">Что такое GeoDNS и как он связан с Nginx/CDN для multi-country?</div>
+<div class="a">
+<p>GeoDNS — DNS-сервер, который резолвит домен в IP ближайшего региона. Для «доступности из разных стран»: Cloudflare/Route53 GeoDNS направляет пользователя на ближайший edge. Nginx на origin получает <code>X-Forwarded-For</code> / <code>X-Real-IP</code> → можно routing по стране. Для latency-sensitive (чат): edge-ноды Nginx в нескольких регионах, origin — один/несколько. Бэкап: Anycast.</p>
+</div>
+</div>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- ═══════════════════ 10. NETWORKING ═══════════════════ -->
+<section id="networking">
+<h2>10. Сети: TCP/IP, DNS, HTTP(S), Proxy</h2>
+
+<div class="qa green" data-search>
+<div class="q">Опишите TCP handshake и почему это важно для Nginx.</div>
+<div class="a">
+<p>3-way handshake: SYN → SYN-ACK → ACK. Для high-connection (500K DAU): много SYN → <code>net.ipv4.tcp_syncookies=1</code> (защита от SYN flood), <code>net.core.somaxconn=65535</code>, <code>net.ipv4.tcp_max_syn_backlog=8192</code>. TIME_WAIT после закрытия — 60s: <code>tcp_tw_reuse=1</code>, <code>tcp_fin_timeout=30</code>. Keepalive между Nginx и backend — переиспользование соединений без handshake.</p>
+</div>
+</div>
+
+<div class="qa" data-search>
+<div class="q">Чем HTTP/1.1 отличается от HTTP/2? HTTP/3?</div>
+<div class="a">
+<table>
+<tr><th>Версия</th><th>Ключевое</th><th>Nginx</th></tr>
+<tr><td>HTTP/1.1</td><td>Keep-alive, pipeline (редко), 1 соединение = 1 запрос</td><td>Default</td></tr>
+<tr><td>HTTP/2</td><td>Multiplexing (1 соединение, много стримов), header compression (HPACK), server push</td><td><code>http2 on;</code> в listen</td></tr>
+<tr><td>HTTP/3</td><td>QUIC (UDP), нет head-of-line blocking, 0-RTT, fast reconnect</td><td>Nginx 1.25+ experimental</td></tr>
+</table>
+<p>Для чата/сообщений: HTTP/2 multiplexing критичен (много мелких запросов). HTTP/3 — будущее для mobile (переключение Wi-Fi/LTE без разрыва).</p>
+</div>
+</div>
+
+<div class="qa" data-search>
+<div class="q">Как работает DNS? Типы записей? TTL?</div>
+<div class="a">
+<p>Клиент → recursive resolver (ISP/Cloudflare 1.1.1.1) → root → TLD → authoritative NS → ответ. Записи: A (IPv4), AAAA (IPv6), CNAME (alias), MX (почта), TXT (SPF/DMARC), SRV (сервисы), NS (nameserver), PTR (reverse). TTL — время кэширования. Для failover: низкий TTL (60s) на A-записи. Для GeoDNS: разные A-записи по региону. Для CDN: CNAME на CDN-домен.</p>
+</div>
+</div>
+
+<div class="qa" data-search>
+<div class="q">Что такое reverse proxy vs forward proxy? Где Nginx?</div>
+<div class="a">
+<p><b>Reverse proxy</b> — стоит перед серверами, принимает трафик от клиентов, отдаёт на backend. Клиент не знает о backend. Nginx = reverse proxy. <b>Forward proxy</b> — стоит перед клиентами, пересылает их запросы наружу (корпоративный интернет, анонимность). В их стеке: Nginx = reverse proxy + load balancer + SSL terminator + static server.</p>
+</div>
+</div>
+
+<div class="qa" data-search>
+<div class="q">Как работает HTTPS handshake? Что такое TLS 1.3?</div>
+<div class="a">
+<p>TLS 1.2: ClientHello → ServerHello + Cert + KeyExchange → ClientVerify → Finished (2 RTT). TLS 1.3: ClientHello (с key share) → ServerHello + Cert + Finished → Client Finished (1 RTT). Убраны: RSA key exchange, CBC, SHA-1, renegotiation. 0-RTT (early data) — рискованно (replay).</p>
+<p>Nginx: <code>ssl_protocols TLSv1.2 TLSv1.3;</code>, <code>ssl_prefer_server_ciphers on;</code>. Для 500K DAU: session resumption (tickets), OCSP stapling, HSTS.</p>
+</div>
+</div>
+
+<div class="qa" data-search>
+<div class="q">Что такое MTU, fragmentation, PMTUD? Когда это проблема?</div>
+<div class="a">
+<p>MTU (Maximum Transmission Unit) — max размер пакета (обычно 1500 для Ethernet, 9000 для jumbo frames). Если пакет &gt; MTU → fragmentation (IPv4) или PMTUD (Path MTU Discovery, ICMP "need frag"). Проблема: если firewall блокирует ICMP → PMTUD не работает → «чёрная дыра» (большие пакеты теряются). Решение: <code>iptables -A FORWARD -p tcp --tcp-flags SYN,RST SYN -j TCPMSS --clamp-mss-to-pmtu</code>. Для VPN/tunnels: MTU &lt; 1500.</p>
+</div>
+</div>
+
+<div class="qa" data-search>
+<div class="q">Как работает CDN? Что кэширует? Как инвалидировать?</div>
+<div class="a">
+<p>CDN (Cloudflare, Fastly, StackPath) — edge-серверы в гео-точках. Кэширует статику (images, CSS, JS, avatars) по <code>Cache-Control</code>. Origin (Nginx) отдаёт + <code>Cache-Control: public, max-age=31536000, immutable</code> для версионированных файлов. Инвалидация: purge by URL / by tag / TTL expiry. Для dynamic (API): CDN не кэширует, но может оптимизировать routing (Argo, Tiered Cache). Для 500K DAU: CDN снимает 60–80% трафика статики с origin.</p>
+</div>
+</div>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- ═══════════════════ 11. MONGODB ═══════════════════ -->
+<section id="mongodb">
+<h2>11. MongoDB — эксплуатация</h2>
+
+<div class="qa green" data-search>
+<div class="q">Как устроена репликация в MongoDB? Replica Set?</div>
+<div class="a">
+<p>Replica Set: Primary (write) + Secondary (read, async replication) + Arbiter (vote, не хранит данные). Oplog — capped collection, лог операций. Secondary опрашивает Primary (pull, не push). Failover: election (majority vote), новый Primary за 10–20s. Write concern: <code>w:1</code> (Primary ack) vs <code>w:"majority"</code> (persisted на majority). Read preference: primary, secondary, nearest.</p>
+<p>Для DAU 500K: 3-node RS (Primary + 2 Secondary), write concern majority для критичных операций (платежи, сообщения), secondary reads для аналитики/профили.</p>
+</div>
+</div>
+
+<div class="qa" data-search>
+<div class="q">Как бэкапить MongoDB? Что такое oplog backup?</div>
+<div class="a">
+<p><code>mongodump</code> — logical backup (BSON). Для RS: <code>mongodump --host rs0/primary:27017 --oplog</code> — снимает consistent snapshot + oplog для point-in-time recovery. <code>mongorestore --oplogReplay</code>. Для больших объёмов: filesystem snapshot (LVM/XFS) + oplog tailing. Альтернатива: Percona Backup for MongoDB (PBM) — distributed, incremental. Для 500K DAU: daily full + hourly incremental + PITR.</p>
+</div>
+</div>
+
+<div class="qa" data-search>
+<div class="q">Что такое sharding? Когда нужен?</div>
+<div class="a">
+<p>Sharding — горизонтальное разбиение данных по ключу (shard key) на несколько шардов. Нужен, когда: объём данных &gt; RAM одного сервера, write throughput &gt; одного Primary, read latency критичен. Компоненты: mongos (router), config servers, shards (каждый — RS). Shard key: high-cardinality, не monotonically increasing (иначе hot shard). Для их проекта: shard key = <code>user_id</code> или <code>hash(user_id)</code>. Но для DAU 500K — скорее всего один RS хватает, sharding — на рост.</p>
+</div>
+</div>
+
+<div class="qa" data-search>
+<div class="q">Как диагностировать медленный запрос в MongoDB?</div>
+<div class="a">
+<ul>
+<li><code>db.currentOp()</code> — активные операции.</li>
+<li><code>.explain("executionStats")</code> — план, COLLSCAN vs IXSCAN, docsExamined vs nReturned.</li>
+<li>Profiler: <code>db.setProfilingLevel(1, {slowms: 100})</code> → <code>db.system.profile.find()</code>.</li>
+<li>Индексы: <code>db.collection.getIndexes()</code>, missing index → collection scan.</li>
+<li>Locks: <code>db.serverStatus().wiredTiger</code> — cache misses, dirty ratio.</li>
+<li>Операционные: <code>mongostat</code>, <code>mongotop</code>, Prometheus exporter.</li>
+</ul>
+<p>Частая проблема: нет индекса → COLLSCAN на 10M документов. Fix: compound index по query pattern.</p>
+</div>
+</div>
+
+<div class="qa" data-search>
+<div class="q">Что такое WiredTiger? Как настроить memory?</div>
+<div class="a">
+<p>WiredTiger — storage engine MongoDB (по умолчанию с 3.2). Cache: <code>storage.wiredTiger.engineConfig.cacheSizeGB</code> — default = 50% RAM - 1GB. Для dedicated: 60–70% RAM. Остальное — OS page cache. Journaling: <code>journal.enabled=true</code> (durability). Compression: snappy (default), zlib. Для 500K DAU: 32–64GB RAM на ноду, cache 20–40GB, SSD/NVMe для data + journal.</p>
+</div>
+</div>
+
+<div class="qa" data-search>
+<div class="q">Как обновить MongoDB в production без простоя?</div>
+<div class="a">
+<p>Rolling upgrade на RS: Secondary → Secondary → Primary (stepdown). Порядок: 1) upgrade all secondaries (one by one), 2) <code>rs.stepDown()</code> на Primary → election → upgrade old Primary (now Secondary). Write concern: на время upgrade — <code>w:1</code> (иначе блокировка). Feature compatibility: <code>db.adminCommand({setFeatureCompatibilityVersion: "7.0"})</code> — только после upgrade. Backup перед upgrade. Для 4.4→6.0→7.0: по одной мажорной версии.</p>
+</div>
+</div>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- ═══════════════════ 12. CLICKHOUSE ═══════════════════ -->
+<section id="clickhouse">
+<h2>12. ClickHouse — эксплуатация</h2>
+
+<div class="qa violet" data-search>
+<div class="q">Что такое ClickHouse и зачем он здесь (вместо PostgreSQL/MySQL для аналитики)?</div>
+<div class="a">
+<p>ClickHouse — columnar OLAP СУБД. Данные хранятся по колонкам → аналитические запросы (SUM, COUNT, GROUP BY по миллионам строк) в 100–1000× быстрее row-based (MySQL/PostgreSQL). В их проекте: аналитика событий (свайпы, сообщения, сессии, retention, funnel) — миллионы событий/минуту. ClickHouse идеален для «вставить 10M строк/сек и запросить агрегат за &lt; 1 сек».</p>
+<p>Отличие от MongoDB: Mongo = OLTP (транзакции, документы), ClickHouse = OLAP (аналитика, агрегаты). Они дополняют друг друга.</p>
+</div>
+</div>
+
+<div class="qa" data-search>
+<div class="q">Как работает MergeTree? Что такое partition key, order key?</div>
+<div class="a">
+<p>MergeTree — основной engine. Данные сортируются по <code>ORDER BY (event_date, user_id, event_type)</code> → для запросов с фильтром по этим колонкам — binary search. <code>PARTITION BY toYYYYMM(event_date)</code> — данные разбиты на части (для TTL, drop, parallel). <code>PRIMARY KEY</code> = первые колонки ORDER BY (sparse index). <code>index_granularity=8192</code> — марк every 8192 rows. Mutations (ALTER UPDATE/DELETE) — тяжёлые, async.</p>
+</div>
+</div>
+
+<div class="qa" data-search>
+<div class="q">Как вставить данные в ClickHouse на 500K DAU?</div>
+<div class="a">
+<p>Не INSERT по одной строке! Batch: <code>INSERT INTO events VALUES (...), (...), ...</code> — минимум 1000–10000 строк за batch. Идеал: Kafka → ClickHouse (Materialized Kafka engine) или через <code>clickhouse-client --max_insert_block_size</code>. Buffer: <code>Buffer</code> engine или <code>async_insert=1</code> (ClickHouse 23+). Для 500K DAU × 10 событий/user = 5M событий/день → 50–100K событий/сек на пике. ClickHouse справляется на одном сервере при правильном batch.</p>
+</div>
+</div>
+
+<div class="qa" data-search>
+<div class="q">Как настроить TTL и retention?</div>
+<div class="a">
+<pre>ALTER TABLE events
+MODIFY TTL event_date + INTERVAL 90 DAY DELETE
+WHERE event_type = 'click';
+
+-- Или на уровне таблицы:
+TTL event_date + INTERVAL 1 YEAR
+    TO VOLUME 'cold',
+    event_date + INTERVAL 3 YEAR DELETE</pre>
+<p>TTL удаляет/перемещает данные по расписанию. Для 500K DAU: hot data 90 дней (SSD), cold 1 год (HDD), delete 3 года. Partition key по дате → TTL drop partition = instant (не mutation).</p>
+</div>
+</div>
+
+<div class="qa" data-search>
+<div class="q">Как реплицировать ClickHouse? Cluster?</div>
+<div class="a">
+<p>ClickHouse: <code>ReplicatedMergeTree</code> engine + ZooKeeper (или ClickHouse Keeper) для координации. Каждый shard — 2+ replicas. <code>Distributed</code> table — view поверх shards для запросов. Cluster: <code>system.clusters</code>. Для их проекта: скорее всего 1–2 shard × 2 replica на dedicated servers. Бэкап: <code>clickhouse-backup</code> (S3/MinIO). Мониторинг: <code>system.metrics</code>, <code>system.asynchronous_metrics</code>, Prometheus exporter.</p>
+</div>
+</div>
+
+<div class="qa" data-search>
+<div class="q">Какие типичные ошибки при эксплуатации ClickHouse?</div>
+<div class="a">
+<ul>
+<li>INSERT по 1 строке → thousands of small parts → merge storm → server dies. Fix: batch.</li>
+<li>Нет ORDER BY / partition → full table scan. Fix: правильный ORDER BY по query pattern.</li>
+<li>SELECT * → columnar store не benefit. Fix: только нужные колонки.</li>
+<li>Too many mutations → background jobs queue. Fix: ре-проектировать.</li>
+<li>RAM overflow на GROUP BY → <code>max_memory_usage</code>. Fix: LIMIT, SAMPLE, или больше RAM.</li>
+<li>Нет monitoring disk/partition count → surprise. Fix: алерты на parts count, disk usage.</li>
+</ul>
+</div>
+</div>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- ═══════════════════ 13. CI/CD ═══════════════════ -->
+<section id="cicd">
+<h2>13. CI/CD (GitHub Actions)</h2>
+
+<div class="qa green" data-search>
+<div class="q">Как устроен CI/CD pipeline для «deploy напрямую на сервер» через GitHub Actions?</div>
+<div class="a">
+<pre># .github/workflows/deploy.yml
+name: Deploy
+on:
+  push:
+    branches: [main]
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm ci && npm test          # build + test
+      - run: npm run build               # artifact
+      - name: Deploy to server
+        uses: appleboy/ssh-action@v1
+        with:
+          host: ${{ secrets.SERVER_HOST }}
+          username: deploy
+          key: ${{ secrets.SSH_KEY }}
+          script: |
+            cd /opt/app
+            git pull origin main
+            systemctl restart app
+            nginx -t && systemctl reload nginx</pre>
+<p>Ключевые моменты: secrets (SSH key, host) — в GitHub Secrets. Runner: GitHub-hosted (ubuntu-latest) или self-hosted (на их сервере). Deployment protection: environments + approvals для prod. Rollback: git revert + redeploy, или <code>systemctl restart</code> на предыдущую версию.</p>
+</div>
+</div>
+
+<div class="qa" data-search>
+<div class="q">GitHub Actions vs GitLab CI — в чём разница?</div>
+<div class="a">
+<table>
+<tr><th>Параметр</th><th>GitHub Actions</th><th>GitLab CI</th></tr>
+<tr><td>Конфиг</td><td><code>.github/workflows/*.yml</code></td><td><code>.gitlab-ci.yml</code></td></tr>
+<tr><td>Runners</td><td>GitHub-hosted / self-hosted</td><td>GitLab-hosted / self-hosted</td></tr>
+<tr><td>Secrets</td><td>Repo/org/environment secrets</td><td>Project/group variables</td></tr>
+<tr><td>Matrix</td><td><code>strategy.matrix</code></td><td><code>parallel: matrix</code></td></tr>
+<tr><td>Cache</td><td><code>actions/cache</code></td><td><code>cache: key:paths</code></td></tr>
+<tr><td>Environments</td><td>Deployments + approvals</td><td>Environments + protected</td></tr>
+<tr><td>Marketplace</td><td>Actions marketplace (huge)</td><td>Less ecosystem</td></tr>
+</table>
+<p>Концепции идентичны: YAML, stages/jobs, runners, secrets, caching, artifacts. Переход с GitLab CI на GitHub Actions — 2–3 дня для опытного.</p>
+</div>
+</div>
+
+<div class="qa" data-search>
+<div class="q">Как обеспечить безопасный деплой на production?</div>
+<div class="a">
+<ul>
+<li><b>GitHub Environments</b>: <code>environment: production</code> + required reviewers (approval).</li>
+<li><b>Protected branches</b>: main — только через PR + review.</li>
+<li><b>Secrets scoping</b>: environment secrets (не repo-level).</li>
+<li><b>Self-hosted runner</b> на изолированной ноде (не на prod-сервере).</li>
+<li><b>Deploy user</b> на сервере: ограниченные права, sudo только на systemctl restart.</li>
+<li><b>Health check</b> после деплоя: curl /health → если fail → rollback.</li>
+<li><b>Blue-green / canary</b>: deploy на 1 сервер → test → deploy на все.</li>
+<li><b>Audit log</b>: кто, что, когда, результат.</li>
+</ul>
+</div>
+</div>
+
+<div class="qa" data-search>
+<div class="q">Как выстроить zero-downtime deploy без Kubernetes?</div>
+<div class="a">
+<p>Подход: Nginx upstream с 2+ серверами. Деплой: 1) deploy на server-B, 2) health check server-B, 3) Nginx: удалить server-A из upstream (graceful drain), 4) deploy на server-A, 5) health check, 6) вернуть server-A в upstream. Скрипт: Ansible playbook или Bash + SSH. Или: symlink approach — <code>/opt/app/current → /opt/app/releases/2024-01-15</code>, atomic symlink switch + restart. Для WebSocket: graceful shutdown + client reconnect.</p>
+</div>
+</div>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- ═══════════════════ 14. MONITORING ═══════════════════ -->
+<section id="monitoring">
+<h2>14. Monitoring (Prometheus / Grafana)</h2>
+
+<div class="qa green" data-search>
+<div class="q">Как выстроить мониторинг для проекта с DAU 500K на dedicated servers?</div>
+<div class="a">
+<p>Слои:</p>
+<ol>
+<li><b>Infrastructure</b>: node_exporter (CPU, RAM, disk, network) → Prometheus → Grafana.</li>
+<li><b>Nginx</b>: nginx-prometheus-exporter (active connections, requests/sec, 5xx rate, upstream latency).</li>
+<li><b>MongoDB</b>: mongodb_exporter (ops/sec, connections, cache, replication lag).</li>
+<li><b>ClickHouse</b>: clickhouse_exporter (queries/sec, insert rate, parts count, memory).</li>
+<li><b>Application</b>: custom metrics (rps, latency p50/p95/p99, error rate, queue depth) via /metrics endpoint.</li>
+<li><b>Logs</b>: rsyslog → Loki / ClickHouse → Grafana.</li>
+<li><b>Alerting</b>: Alertmanager → Telegram/Slack/PagerDuty. Rules: 5xx &gt; 1% for 5min, latency p99 &gt; 500ms, disk &gt; 85%, replication lag &gt; 30s.</li>
+<li><b>Synthetic</b>: Blackbox exporter (HTTP checks из разных регионов), uptime monitoring.</li>
+</ol>
+</div>
+</div>
+
+<div class="qa" data-search>
+<div class="q">Что такое PromQL? Примеры запросов.</div>
+<div class="a">
+<pre># HTTP 5xx rate
+rate(nginx_http_requests_total{status=~"5.."}[5m])
+
+# p99 latency
+histogram_quantile(0.99, rate(http_request_duration_seconds_bucket[5m]))
+
+# MongoDB replication lag
+mongodb_replset_oplog_lag_seconds
+
+# Disk usage
+100 * (1 - node_filesystem_avail_bytes{mountpoint="/"} / node_filesystem_size_bytes{mountpoint="/"})
+
+# ClickHouse parts count
+clickhouse_parts{table="events"}</pre>
+</div>
+</div>
+
+<div class="qa" data-search>
+<div class="q">Как настроить алерты, чтобы не было alert fatigue?</div>
+<div class="a">
+<ul>
+<li>Алерт = действие. Если никто не делает action — удалить алерт.</li>
+<li>Группировка: Alertmanager <code>group_by: [alertname, cluster]</code> → 1 notification на инцидент.</li>
+<li>Severity: critical (page, 24/7) vs warning (ticket, business hours).</li>
+<li>Rate limiting: не алертить на 1 error → алертить на rate &gt; threshold for 5min.</li>
+<li>Runbook link в каждом алерте.</li>
+<li>Регулярный review: «какие алерты сработали и никто не ответил?» → удалить/понизить.</li>
+</ul>
+</div>
+</div>
+
+<div class="qa" data-search>
+<div class="q">Grafana: что выведете на дашборд для команды?</div>
+<div class="a">
+<ul>
+<li><b>Overview</b>: rps, latency p50/p95/p99, error rate, DAU (live), active connections.</li>
+<li><b>Nginx</b>: upstream health, 5xx by service, SSL handshake time, cache hit ratio.</li>
+<li><b>MongoDB</b>: ops/sec, connections, cache hit, replication lag, slow queries.</li>
+<li><b>ClickHouse</b>: insert rate, query latency, parts count, disk usage.</li>
+<li><b>System</b>: CPU, RAM, disk, network per server.</li>
+<li><b>Business</b>: messages/sec, new users, DAU trend, conversion funnel.</li>
+</ul>
+</div>
+</div>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- ═══════════════════ 15. DOCKER ═══════════════════ -->
+<section id="docker">
+<h2>15. Docker</h2>
+
+<div class="qa" data-search>
+<div class="q">Зачем Docker, если деплой «напрямую на сервер»?</div>
+<div class="a">
+<p>В их стеке Docker — «большой плюс», не must. Где полезен: изоляция зависимостей (Python 3.11 vs 3.9), воспроизводимость dev/stage/prod, sidecar-контейнеры (log shipper, monitoring agent), internal tools. Но core-сервисы (Nginx, MongoDB, ClickHouse) скорее всего на хосте (dedicated server, max performance). Docker здесь — для вспомогательных сервисов и dev-окружения.</p>
+</div>
+</div>
+
+<div class="qa" data-search>
+<div class="q">Как оптимизировать Dockerfile для production?</div>
+<div class="a">
+<pre># Multi-stage build
+FROM node:20-alpine AS builder
+WORKDIR /app
+COPY package*.json ./
+RUN npm ci --only=production
+COPY . .
+RUN npm run build
+
+FROM node:20-alpine
+WORKDIR /app
+COPY --from=builder /app/dist ./dist
+COPY --from=builder /app/node_modules ./node_modules
+USER node
+EXPOSE 3000
+CMD ["node", "dist/main.js"]</pre>
+<ul>
+<li>Multi-stage: build deps не в final image.</li>
+<li>Alpine: маленький base.</li>
+<li><code>USER node</code>: не root.</li>
+<li>.dockerignore: не копировать tests, .git, node_modules.</li>
+<li>Layer caching: COPY package.json до COPY . .</li>
+<li>Health check: <code>HEALTHCHECK CMD curl -f http://localhost:3000/health || exit 1</code>.</li>
+</ul>
+</div>
+</div>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- ═══════════════════ 16. SCRIPTING ═══════════════════ -->
+<section id="scripting">
+<h2>16. Python / Bash / Ansible</h2>
+
+<div class="qa green" data-search>
+<div class="q">Напишите Bash-скрипт: проверка, что Nginx работает, и restart если нет.</div>
+<div class="a">
+<pre>#!/bin/bash
+if ! systemctl is-active --quiet nginx; then
+    logger -t nginx-monitor "Nginx is DOWN, attempting restart"
+    systemctl restart nginx
+    sleep 5
+    if ! systemctl is-active --quiet nginx; then
+        logger -t nginx-monitor "CRITICAL: Nginx restart failed"
+        curl -X POST https://alertmanager/api/v2/alerts \
+             -d '[{"labels":{"alertname":"NginxDown","severity":"critical"}}]'
+    fi
+fi</pre>
+</div>
+</div>
+
+<div class="qa" data-search>
+<div class="q">Напишите Python-скрипт: health check Nginx upstreams и логирование.</div>
+<div class="a">
+<pre>import requests, logging, time
+
+UPSTREAMS = ["http://10.0.1.10:8080/health", "http://10.0.1.11:8080/health"]
+logging.basicConfig(filename="/var/log/upstream_health.log", level=logging.INFO)
+
+while True:
+    for url in UPSTREAMS:
+        try:
+            r = requests.get(url, timeout=3)
+            status = "OK" if r.status_code == 200 else f"FAIL({r.status_code})"
+        except Exception as e:
+            status = f"ERROR({e})"
+        logging.info(f"{time.strftime('%Y-%m-%d %H:%M:%S')} {url} {status}")
+    time.sleep(10)</pre>
+</div>
+</div>
+
+<div class="qa" data-search>
+<div class="q">Как автоматизировать рутинные задачи? Примеры для их стека.</div>
+<div class="a">
+<ul>
+<li>Бэкап MongoDB: cron + <code>mongodump --oplog</code> + upload to S3/MinIO + retention cleanup.</li>
+<li>Log rotation: logrotate + compression + ship to ClickHouse/Loki.</li>
+<li>Disk cleanup: скрипт → найти старые логи/tmp → удалить → alert if &gt; 80%.</li>
+<li>SSL renewal: certbot + systemd timer + nginx reload.</li>
+<li>Nginx config validation: pre-commit hook + CI (<code>nginx -t</code>).</li>
+<li>Deploy: GitHub Actions → SSH → git pull → restart → health check.</li>
+<li>Monitoring bootstrap: Ansible playbook → install node_exporter, configure Prometheus.</li>
+</ul>
+</div>
+</div>
+
+<div class="qa" data-search>
+<div class="q">Ansible: как бы вы настроили 10 dedicated серверов одинаково?</div>
+<div class="a">
+<pre>---
+- hosts: app_servers
+  become: yes
+  roles:
+    - common          # users, ssh, firewall, updates
+    - nginx           # install, config, SSL
+    - node_exporter   # monitoring
+    - app             # deploy, systemd unit
+  tasks:
+    - name: Ensure nginx is running
+      systemd:
+        name: nginx
+        state: started
+        enabled: yes
+    - name: Copy nginx config
+      template:
+        src: nginx.conf.j2
+        dest: /etc/nginx/nginx.conf
+      notify: reload nginx
+  handlers:
+    - name: reload nginx
+      systemd:
+        name: nginx
+        state: reloaded</pre>
+<p>Inventory: <code>/etc/ansible/hosts</code> или YAML. Vault для secrets. CI: <code>ansible-lint</code> + <code>molecule</code> test. Для «напрямую на сервер» — Ansible через SSH, без агента.</p>
+</div>
+</div>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- ═══════════════════ 17. DEDICATED SERVERS ═══════════════════ -->
+<section id="servers">
+<h2>17. Dedicated Servers / Setup from Scratch</h2>
+
+<div class="qa green" data-search>
+<div class="q">Вы получили новый dedicated сервер. Что делаете в первый час?</div>
+<div class="a">
+<ol>
+<li>SSH: ключ, сменить порт, отключить root, fail2ban.</li>
+<li>Firewall: ufw/nftables — только нужные порты.</li>
+<li>Обновления: apt update/upgrade, unattended-upgrades.</li>
+<li>Диски: lsblk, RAID (mdadm), LVM, mount, fstab, noatime.</li>
+<li>Сеть: IP, gateway, DNS, hostname, /etc/hosts.</li>
+<li>sysctl: TCP tuning, file-max, somaxconn, swappiness.</li>
+<li>Time: chrony/NTP.</li>
+<li>Monitoring: node_exporter, basic Grafana dashboard.</li>
+<li>Logging: rsyslog → central, logrotate.</li>
+<li>Backup: cron для configs + data.</li>
+<li>App deploy: git clone, install deps, systemd unit, nginx config.</li>
+<li>Health check: curl localhost, verify 200.</li>
+<li>Documentation: runbook, IP, credentials, contacts.</li>
+</ol>
+</div>
+</div>
+
+<div class="qa" data-search>
+<div class="q">Что такое IPMI/iLO? Зачем?</div>
+<div class="a">
+<p>IPMI (Intelligent Platform Management Interface) / iLO (HP) / iDRAC (Dell) / Supermicro IPMI — out-of-band management. Даже если сервер «в кирпич» (OS dead, network down) — можно через IPMI: power on/off/reset, консоль (SOL — Serial Over LAN), BIOS setup, virtual media (монтировать ISO), sensors (temp, fan, voltage). Критично для dedicated servers в чужом ДЦ.</p>
+</div>
+</div>
+
+<div class="qa" data-search>
+<div class="q">Как настроить RAID? Что выбрать для MongoDB/ClickHouse?</div>
+<div class="a">
+<ul>
+<li><b>RAID 10</b> (mirror+stripe): для MongoDB data — баланс IOPS + redundancy. Минимум 4 диска.</li>
+<li><b>RAID 1</b> (mirror): для journal/OS — 2 диска.</li>
+<li><b>RAID 5/6</b>: для ClickHouse cold data — больше capacity, но write penalty. Не для hot OLTP.</li>
+<li><b>Software RAID</b> (mdadm) vs <b>Hardware RAID</b> (PERC/LSI): hardware быстрее, но vendor lock. Для SSD: software RAID + LVM ок.</li>
+<li>Для NVMe: часто без RAID (redundancy на уровне БД — replica set).</li>
+</ul>
+</div>
+</div>
+
+<div class="qa" data-search>
+<div class="q">Как обеспечить HA без Kubernetes и без облака?</div>
+<div class="a">
+<p>Подход: 2–3 dedicated servers + Keepalived (VRRP) + Nginx. Один «active» (VIP), второй «backup». Если active down → VIP migrирует → Nginx на backup принимает. Для MongoDB: Replica Set (3 nodes). Для ClickHouse: ReplicatedMergeTree. Для app: systemd + health check + auto-restart. Для DNS: GeoDNS + low TTL. Для CDN: Cloudflare (shield + cache). Это «классический HA» — не K8s, а Linux + Nginx + Keepalived + DB replication.</p>
+</div>
+</div>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- ═══════════════════ 18. INCIDENTS ═══════════════════ -->
+<section id="incidents">
+<h2>18. Инциденты / Root Cause Analysis</h2>
+
+<div class="qa red" data-search>
+<div class="q">Сценарий: в 3 часа ночи Grafana показывает 5xx rate 15% на Nginx. Ваши действия?</div>
+<div class="a">
+<ol>
+<li><b>Подтвердить</b>: не ложный алерт? Проверить: <code>tail -f /var/log/nginx/error.log</code>, <code>curl -I localhost/health</code>.</li>
+<li><b>Оценить impact</b>: все сервисы или один? Все пользователи или регион? <code>grep -c "502" error.log</code>, <code>grep "upstream" error.log | awk '{print $NF}' | sort | uniq -c</code>.</li>
+<li><b>Найти причину</b>:
+  <ul>
+    <li>Backend down? → <code>systemctl status app</code>, <code>journalctl -u app --since "5 min ago"</code>.</li>
+    <li>DB issue? → <code>mongostat</code>, <code>clickhouse-client --query "SELECT 1"</code>.</li>
+    <li>Disk full? → <code>df -h</code>.</li>
+    <li>Memory/OOM? → <code>dmesg | grep -i oom</code>, <code>free -h</code>.</li>
+    <li>Recent deploy? → <code>git log --oneline -5</code>, GitHub Actions run.</li>
+    <li>DDoS? → <code>ss -s</code>, <code>netstat -an | grep ESTABLISHED | wc -l</code>, traffic spike.</li>
+  </ul>
+</li>
+<li><b>Fix</b>: rollback deploy / restart service / add capacity / block IPs.</li>
+<li><b>Verify</b>: 5xx rate back to normal, health check OK, user reports.</li>
+<li><b>Post-mortem</b>: timeline, root cause, fix, prevention (alert, runbook, code fix).</li>
+</ol>
+</div>
+<div class="kp">«Я не паникую. Я иду по чек-листу: подтвердить → оценить → найти → починить → проверить → задокументировать. 9 лет SRE научили: паника = неправильное действие».</div>
+</div>
+
+<div class="qa" data-search>
+<div class="q">Сценарий: MongoDB Primary упал
+</div>
+
+</div></section>html>
