@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Team Lead (AI) · ИТ Контакт · Подготовка к интервью · Дмитрий Парамонов</title>
+<style>
+  :root{
+    --bg:#0b1120; --panel:#111a2e; --card:#16213a; --card2:#1b2742;
+    --text:#e6edf7; --muted:#94a3b8; --accent:#38bdf8; --green:#22c55e;
+    --amber:#f59e0b; --red:#ef4444; --violet:#a78bfa; --border:#2a3a5c;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+       background:var(--bg);color:var(--text);line-height:1.65}
+  header{background:linear-gradient(135deg,#0ea5e9,#6d28d9);color:#fff;padding:30px 22px;text-align:center;
+         position:sticky;top:0;z-index:200;box-shadow:0 6px 18px rgba(0,0,0,.4)}
+  header h1{margin:0 0 6px;font-size:1.7rem}
+  header p{margin:0;opacity:.92;font-size:.95rem}
+  .layout{max-width:1280px;margin:0 auto;padding:22px;display:flex;gap:22px}
+  nav.toc{width:300px;flex-shrink:0;background:var(--panel);border:1px solid var(--border);
+          border-radius:14px;padding:16px;position:sticky;top:110px;align-self:flex-start;
+          max-height:calc(100vh - 130px);overflow-y:auto}
+  nav.toc h2{margin:0 0 10px;color:var(--accent);font-size:1.05rem}
+  nav.toc ul{list-style:none;margin:0;padding:0}
+  nav.toc li{margin-bottom:3px}
+  nav.toc a{display:block;color:var(--muted);text-decoration:none;font-size:.88rem;
+            padding:6px 10px;border-radius:7px;transition:.15s}
+  nav.toc a:hover,nav.toc a.active{background:rgba(56,189,248,.12);color:var(--accent)}
+  nav.toc .grp{color:#cbd5e1;font-weight:700;font-size:.78rem;text-transform:uppercase;
+               letter-spacing:.04em;margin:14px 0 6px;padding-left:6px}
+  main{flex:1;min-width:0}
+  .searchbar{position:sticky;top:110px;z-index:50;background:var(--panel);border:1px solid var(--border);
+             border-radius:12px;padding:10px 14px;margin-bottom:18px;display:flex;gap:10px;align-items:center}
+  .searchbar input{flex:1;background:#0a1326;border:1px solid var(--border);color:var(--text);
+                   padding:9px 12px;border-radius:8px;font-size:.95rem;outline:none}
+  .searchbar input:focus{border-color:var(--accent)}
+  .searchbar .count{color:var(--muted);font-size:.85rem;white-space:nowrap}
+  section{background:var(--panel);border:1px solid var(--border);border-radius:14px;
+          padding:22px;margin-bottom:22px;scroll-margin-top:120px}
+  h2{margin:0 0 14px;color:var(--accent);border-bottom:1px solid var(--border);padding-bottom:10px;font-size:1.35rem}
+  h3{color:var(--green);margin:22px 0 8px;font-size:1.1rem}
+  h4{color:#f1f5f9;margin:16px 0 6px}
+  p{margin:8px 0}
+  ul,ol{padding-left:22px;margin:8px 0}
+  li{margin-bottom:5px}
+  code{background:#060d1f;color:#7dd3fc;padding:2px 6px;border-radius:5px;font-family:"Fira Code",monospace;font-size:.88em}
+  .qa{background:var(--card);border-left:4px solid var(--accent);border-radius:10px;padding:14px 16px;margin:12px 0}
+  .qa.red{border-left-color:var(--red)} .qa.amber{border-left-color:var(--amber)}
+  .qa.green{border-left-color:var(--green)} .qa.violet{border-left-color:var(--violet)}
+  .q{font-weight:700;color:#f8fafc;margin-bottom:6px}
+  .a{color:var(--text)}
+  .kp{background:rgba(34,197,94,.1);color:#bbf7d0;border:1px solid rgba(34,197,94,.25);
+      padding:9px 13px;border-radius:8px;font-style:italic;margin-top:8px;font-size:.94rem}
+  .tag{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.03em;text-transform:uppercase;
+       padding:2px 9px;border-radius:999px;margin:0 6px 6px 0}
+  .t-blue{background:rgba(56,189,248,.15);color:var(--accent)}
+  .t-green{background:rgba(34,197,94,.15);color:var(--green)}
+  .t-amber{background:rgba(245,158,11,.15);color:var(--amber)}
+  .t-red{background:rgba(239,68,68,.15);color:var(--red)}
+  .t-violet{background:rgba(167,139,250,.15);color:var(--violet)}
+  table{width:100%;border-collapse:collapse;margin:12px 0;font-size:.92rem}
+  th,td{border:1px solid var(--border);padding:9px 10px;vertical-align:top;text-align:left}
+  th{background:#0a1326;color:var(--accent)}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+  .card{background:var(--card2);border:1px solid var(--border);border-radius:10px;padding:14px}
+  .gloss dt{color:#f1f5f9;font-weight:700;margin-top:10px}
+  .gloss dd{margin:2px 0 0;color:var(--muted);font-size:.92rem}
+  .gloss dd b{color:#cbd5e1}
+  .pitch{background:#0a1326;border:1px dashed var(--accent);border-radius:10px;padding:14px 16px;
+         white-space:pre-wrap;font-size:.95rem;color:#dbeafe}
+  .toplink{display:inline-block;margin-top:10px;font-size:.82rem;color:var(--accent);text-decoration:none}
+  .toplink:hover{text-decoration:underline}
+  .note{background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.25);border-radius:8px;
+        padding:10px 13px;color:#fde68a;font-size:.92rem}
+  .hide{display:none !important}
+  @media(max-width:980px){
+    .layout{flex-direction:column}
+    nav.toc{width:100%;position:relative;top:0;max-height:none}
+    .searchbar{position:relative;top:0}
+    section{scroll-margin-top:20px}
+    .grid2,.grid3{grid-template-columns:1fr}
+    header{position:relative}
+  }
+</style>
+</head>
+<body id="top">
+
+<header>
+  <h1>Team Lead (AI) · ИТ Контакт — полная подготовка</h1>
+  <p>Дмитрий Парамонов · продуктовый финтех (ипотека/жильё) · AI‑агенты · LLMOps · governance · 152‑ФЗ · English</p>
+</header>
+
+<div class="layout">
+  <nav class="toc" id="toc">
+    <h2>Навигация</h2>
+    <div class="grp">Контекст</div>
+    <ul>
+      <li><a href="#company">1. Компания ИТ Контакт</a></li>
+      <li><a href="#vacancy">2. Разбор вакансии</a></li>
+      <li><a href="#match">3. Почему я = match</a></li>
+    </ul>
+    <div class="grp">Спич</div>
+    <ul>
+      <li><a href="#pitch">4. Рассказ о себе (3 версии)</a></li>
+      <li><a href="#bridge">5. Мост DevOps → AI</a></li>
+    </ul>
+    <div class="grp">Словарь AI</div>
+    <ul>
+      <li><a href="#glossary">6. AI/ML/LLM термины и инструменты</a></li>
+    </ul>
+    <div class="grp">Вопросы‑ответы</div>
+    <ul>
+      <li><a href="#q-ai">7. AI / ML / LLM (тех)</a></li>
+      <li><a href="#q-agents">8. AI‑агенты</a></li>
+      <li><a href="#q-ops">9. LLMOps / MLOps / платформа</a></li>
+      <li><a href="#q-sec">10. Безопасность / 152‑ФЗ / governance</a></li>
+      <li><a href="#q-biz">11. Бизнес‑внедрение / roadmap / ROI</a></li>
+      <li><a href="#q-mgmt">12. Управление / лидерство</a></li>
+      <li><a href="#q-cross">13. Кросс‑функц. / топ‑менеджмент / евангелист</a></li>
+      <li><a href="#q-behavior">14. Поведенческие</a></li>
+      <li><a href="#q-eng">15. English Q&A</a></li>
+    </ul>
+    <div class="grp">План и проект</div>
+    <ul>
+      <li><a href="#roadmap">16. План 30 / 60 / 90 дней</a></li>
+      <li><a href="#agent-project">17. Проект «AI‑агенты» — как вести</a></li>
+      <li><a href="#questions-ask">18. Вопросы работодателю</a></li>
+      <li><a href="#checklist">19. Чек‑лист перед встречей</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <div class="searchbar">
+      <input id="search" type="text" placeholder="Поиск по вопросам и терминам (напр.: RAG, 152-ФЗ, hallucination, roadmap)…" />
+      <span class="count" id="count"></span>
+    </div>
+
+    <!-- 1 COMPANY -->
+    <section id="company">
+      <h2>1. Компания ИТ Контакт (itcontact.ru)</h2>
+      <span class="tag t-blue">аккредитованная IT</span><span class="tag t-green">продуктовый финтех</span>
+      <span class="tag t-violet">700+ человек</span><span class="tag t-amber">международная команда</span>
+      <p><b>Кто они.</b> Динамично развивающаяся аккредитованная российская IT‑компания, с 2019 года строит цифровые платформы для сделок с жильём: упрощение процессов, снижение затрат, повышение безопасности ипотечных/жилищных сделок. Офис — центр Санкт‑Петербурга, график 5/2, мультикультурная команда, общение с коллегами и клиентами на иностранных языках.</p>
+      <h3>Продуктовые платформы (из их материалов)</h3>
+      <div class="grid3">
+        <div class="card">Онлайн‑сервисы для подачи заявок</div>
+        <div class="card">Кредитные калькуляторы</div>
+        <div class="card">Автоматизированные системы оценки заёмщиков (скоринг)</div>
+        <div class="card">Автоматизированное обслуживание выданных ипотечных кредитов (сервисинг)</div>
+        <div class="card">Системы электронного документооборота (ЭДО)</div>
+        <div class="card">Международные контуры / партнёры</div>
+      </div>
+      <h3>Что это значит для AI‑лида (доменные точки внедрения)</h3>
+      <ul>
+        <li><b>Документы:</b> заявки, паспорта, документы на объект, ЭДО → <b>Intelligent Document Processing (IDP)</b>, OCR + LLM‑извлечение, проверка полноты/согласованности, автозаполнение.</li>
+        <li><b>Скоринг/оценка заёмщика:</b> ML‑модели (градиентный бустинг: CatBoost/LightGBM/XGBoost), explainability, модельные риски, комплаенс ЦБ.</li>
+        <li><b>Сервисинг:</b> предиктивная аналитика (просрочки, дефолт), чат‑ассистент заёмщика, автоматизация обращений, RAG по регламентам.</li>
+        <li><b>Внутренний AI:</b> copilot для сотрудников (юристы, аналитики, поддержка, продажа), поиск по базе знаний, генерация отчётов, ассистент разработчика.</li>
+        <li><b>Риск/комплаенс:</b> детект аномалий/фрода, контроль ПДн, аудит решений.</li>
+      </ul>
+      <div class="note">На интервью покажите, что понимаете их домен: «AI в ипотечном финтехе — это прежде всего документы, скоринг, сервисинг и внутренний copilot, всё с жёсткими требованиями к приватности (152‑ФЗ) и объяснимости моделей».</div>
+      <a class="toplink" href="#top">↑ Наверх</a>
+    </section>
+
+    <!-- 2 VACANCY -->
+    <section id="vacancy">
+      <h2>2. Разбор вакансии: что они реально хотят</h2>
+      <p><b>Суть роли.</b> Возглавить <b>новую AI‑команду</b> и обеспечить <b>системное внедрение AI в компании</b>: от поиска бизнес‑возможностей и пилотов до устойчивой модели использования AI по департаментам. Это <b>лидерство внедрением</b>, а не «научная должность».</p>
+      <h3>Требования → как закрыть</h3>
+      <table>
+        <tr><th>Требование</th><th>Ваша опора</th></tr>
+        <tr><td>Управленческий опыт 2+ лет</td><td>Team Lead / CIO / руководство командами, найм, метрики, бэклог.</td></tr>
+        <tr><td>Понимание принципов AI/ML/LLM</td><td>Изучаете AI; понимаете LLM/RAG/агентов/оценку/безопасность на уровне архитектуры и продукта (см. глоссарий).</td></tr>
+        <tr><td>Roadmap и приоритизация</td><td>Опыт формирования целевой архитектуры и roadmap модернизации (DevOps‑платформы, ITSM/ITIL).</td></tr>
+        <tr><td>Кросс‑функциональные проекты</td><td>Взаимодействие Dev/ops/QA/ИБ/бизнес/заказчик, интеграция процессов.</td></tr>
+        <tr><td>Работа с топ‑менеджментом: снятие потребности, защита проектов</td><td>Говорите на языке бизнеса/рисков/ROI; опыт защиты решений и SLA в энтерпрайзе (ВТБ/финтех).</td></tr>
+        <tr><td>Английский Upper‑Intermediate</td><td>Международный опыт (ОАЭ/мультикультура), рабочий английский для коллег/клиентов.</td></tr>
+      </table>
+      <h3>Задачи → перевод в ваш язык</h3>
+      <ul>
+        <li>«Проект по AI‑агентам» → вы строите <b>агентную платформу</b> (LLM + инструменты + RAG + оркестрация + guardrails + HITL + наблюдаемость).</li>
+        <li>«Пилотные инициативы» → discovery → scoring use‑case'ов (impact/feasibility) → MVP → метрики → масштабирование.</li>
+        <li>«Стандарты, процессы, принципы работы с AI» → <b>AI governance + LLMOps + CI/CD + безопасность</b> — ваш конёк из DevOps/SRE/ITSM.</li>
+        <li>«Евангелист AI» → change management, AI‑литерacy, внутренний портал, обучение, комьюнити.</li>
+        <li>«Сформировать и возглавить AI‑функцию» → найм/матрица компетенций, CoE, роли (ML‑инженеры, prompt‑инженеры, аналитики данных, MLOps).</li>
+      </ul>
+      <div class="kp">Ключевая позиция: «Вам нужен не тот, кто обучает нейросети, а тот, кто делает так, чтобы AI реально работал в компании: в проде, безопасно, по процессам, с измеримым эффектом и без сопротивления людей. Это ровно то, чем я занимался в DevOps/SRE/ITSM — только теперь объект автоматизации — AI».</div>
+      <a class="toplink" href="#top">↑ Наверх</a>
+    </section>
+
+    <!-- 3 MATCH -->
+    <section id="match">
+      <h2>3. Почему я = match (карта соответствия)</h2>
+      <div class="grid2">
+        <div class="card"><h4>Сильные стороны</h4>
+          <ul>
+            <li>20+ лет в IT, инженерная база (ОС, сети, БД, инфраструктура) — понимаю, «как всё устроено».</li>
+            <li>9 лет DevOps / DevSecOps / SRE — платформа, CI/CD, мониторинг, надёжность.</li>
+            <li>Руководство: Team Lead, CIO, найм, бэклог, метрики, кросс‑функция.</li>
+            <li>ITSM/ITIL на базе GLPI — процессы, change/incident, регламенты (критично для governance AI).</li>
+            <li>Энтерпрайз/финтех (банк, международные проекты) — безопасность, комплаенс, SLA.</li>
+            <li>Международный опыт + английский — мультикультурная команда ИТ Контакт.</li>
+            <li>Фокус на AI сейчас: LLM, RAG, агенты, LLMOps, безопасность моделей.</li>
+          </ul>
+        </div>
+        <div class="card"><h4>Зоны роста → как закрываю</h4>
+          <ul>
+            <li>Нет PhD/исследовательского ML → привожу ML‑инженеров/аналитиков, сам отвечаю за платформу, продукт, внедрение, метрики.</li>
+            <li>Deep ML‑математика → говорю на уровне принципов и архитектуры (см. глоссарий), не претендую на роль учёного.</li>
+            <li>Специфика ипотечного скоринга → быстро погружаюсь с командой данных/риск‑аналитикой.</li>
+          </ul>
+          <div class="note">Честная подача «лидер внедрения, а не исследователь» — это плюс для данной роли, а не минус.</div>
+        </div>
+      </div>
+      <a class="toplink" href="#top">↑ Наверх</a>
+    </section>
+
+    <!-- 4 PITCH -->
+    <section id="pitch">
+      <h2>4. Рассказ о себе (готовый спич, 3 версии)</h2>
+
+      <h3>Версия A — 60 секунд (если времени мало)</h3>
+      <div class="pitch">Добрый день, меня зовут Дмитрий. В IT я больше 20 лет: прошёл путь от технической поддержки и системного администрирования до DevOps, DevSecOps и SRE, а последние годы — в роли технического лидера: руководил командами, выстраивал процессы и платформы, отвечал за надёжность и безопасность production‑систем в энтерпрайзе и финтехе, включая международные проекты.
+
+Сейчас мой фокус — системное внедрение AI. Я вижу AI не как «магию», а как инженерную дисциплину: модели и агенты должны работать в проде, быть безопасными, наблюдаемыми, воспроизводимыми и давать измеримый бизнес‑эффект. Именно этот навык — превращать технологию в устойчивую практику внутри компании — я и хочу применить здесь, возглавив AI‑команду и построив AI‑функцию ИТ Контакт.</div>
+
+      <h3>Версия B — 2–3 минуты (основной спич на интервью)</h3>
+      <div class="pitch">Добрый день, меня зовут Дмитрий Парамонов.
+
+В IT я более 20 лет. Начинал с инженером технической поддержки и администратором сайта, затем вырос в универсального системного администратора — Windows и Linux, — поэтому хорошо понимаю инфраструктуру «снизу»: сети, ОС, базы данных, резервное копирование, реальные инциденты и отказы.
+
+Последние 9 лет я занимаюсь DevOps, DevSecOps и SRE‑практиками. Я строил и развивал DevOps‑платформы, CI/CD, контейнерные платформы, мониторинг и observability, автоматизацию, управление секретами и конфигурациями, и делал это в условиях действующего production, где нельзя всё остановить и переделать — нужно модернизировать волнами, управляя рисками. Параллельно у меня руководящий опыт: я был Team Lead и CIO, нанимал и развивал команды, управлял бэклогом и сроками, внедрял ITSM/ITIL‑процессы на базе GLPI, то есть умею выстраивать не только технологии, но и процессы, регламенты и ответственность.
+
+Отдельно важны два момента для этой роли. Первый — я работал в энтерпрайзе и финтехе, включая международные проекты, поэтому понимаю безопасность, комплаенс, работу с топ‑менеджментом и заказчиком, и умею говорить с бизнесом на языке риска, стоимости и эффекта, а не только на языке технологий. Второй — у меня рабочий английский и опыт мультикультурных команд, что совпадает с вашим международным контуром.
+
+Сейчас я сознательно сместил фокус на AI. Я изучаю и применяю LLM, RAG, AI‑агентов, LLMOps и безопасность моделей — и делаю это как инженер‑лидер, а не как исследователь. Я вижу, что главный разрыв в компаниях сегодня — не «нет моделей», а «AI не доведён до устойчивого использования»: нет платформы, нет процессов, нет governance, нет доверия людей. Именно это я умею закрывать — потому что в DevOps/SRE/ITSM я делал ровно то же самое для другой технологии.
+
+Поэтому мне интересна роль Team Lead AI в ИТ Контакт: возглавить новую AI‑команду, запустить проект по AI‑агентам, выстроить стандарты и процессы работы с AI, сделать сотрудников и департаменты «AI‑готовыми» и превратить AI из пилотов в устойчивую бизнес‑практику в вашем домене — документах, скоринге, сервисинге и внутренних сервисах. Это задача, где мой опыт платформы, надёжности, процессов и лидерства ложится точно в цель.</div>
+
+      <h3>Версия C — «почему AI, если вы из DevOps?» (короткий мост)</h3>
+      <div class="pitch">Потому что внедрение AI в компании — это на 80% та же инженерия, что и DevOps: доставка, надёжность, безопасность, наблюдаемость, процессы и работа с людьми. Модели меняются, а дисциплина «довести технологию до устойчивого продакшена» — нет. Я уже делал это для контейнеров, CI/CD и мониторинга; теперь делаю то же самое для LLM и агентов. Плюс у меня есть то, чего обычно не хватает AI‑командам: управленческий опыт, ITSM‑процессы и умение защищать проект перед бизнесом.</div>
+
+      <h3>Речевые «крючки» (вставить в разговор)</h3>
+      <ul>
+        <li>«AI‑платформа как продукт для внутренних клиентов (департаментов)».</li>
+        <li>«Сначала ценность и риск, потом технология».</li>
+        <li>«Пилот без метрики и плана масштабирования — это хобби, а не проект».</li>
+        <li>«Безопасность и приватность ПДн (152‑ФЗ) — не afterthought, а требование архитектуры».</li>
+        <li>«Я не заменяю ML‑инженеров — я делаю так, чтобы их модели доезжали до проде и приносили деньги».</li>
+      </ul>
+      <a class="toplink" href="#top">↑ Наверх</a>
+    </section>
+
+    <!-- 5 BRIDGE -->
+    <section id="bridge">
+      <h2>5. Мост: как мой опыт конвертируется в AI‑лидерство</h2>
+      <table>
+        <tr><th>Было в DevOps/SRE/ITSM</th><th>Стало в AI‑внедрении</th></tr>
+        <tr><td>CI/CD для приложений</td><td>LLMOps/MLOps: пайплайны промптов, моделей, evaluation, canary‑деплои, rollback</td></tr>
+        <tr><td>Мониторинг/observability (VictoriaMetrics, Grafana, логи)</td><td>LLM‑observability: токены, latency, стоимость, качество ответов, дрейф, фидбек (LangFuse/LangSmith/Arize)</td></tr>
+        <tr><td>Управление секретами (Vault)</td><td>Управление ключами моделей/промптов, DLP, контроль доступа к LLM‑API, redaction ПДн</td></tr>
+        <tr><td>ITSM/ITIL, change management, GLPI</td><td>AI governance: реестр AI‑использований, approval‑процессы, политика использования, аудит решений</td></tr>
+        <tr><td>SLA/SLO, инциденты, post‑mortem</td><td>SLO для AI‑сервисов (качество, латентность, hallucination‑rate), разбор сбоев агентов</td></tr>
+        <tr><td>Работа с заказчиком/топом, roadmap</td><td>Снятие бизнес‑потребности, приоритизация use‑case'ов, защита AI‑проектов</td></tr>
+        <tr><td>Руководство командой, найм, метрики</td><td>Формирование AI‑функции, матрица компетенций, обучение, евангелизм</td></tr>
+        <tr><td>Безопасность (DevSecOps)</td><td>AI‑security: prompt injection, jailbreak, model access control, приватность (152‑ФЗ/GDPR)</td></tr>
+      </table>
+      <div class="kp">Формула для интервью: «Я приношу инженерную зрелость в AI‑внедрение. Компании часто запускают красивые пилоты, которые умирают без платформы, метрик и процессов. Я умею строить то, что не даёт им умереть».</div>
+      <a class="toplink" href="#top">↑ Наверх</a>
+    </section>
+
+    <!-- 6 GLOSSARY -->
+    <section id="glossary">
+      <h2>6. AI/ML/LLM: термины и инструменты (в контексте вакансии)</h2>
+
+      <h3>6.1. Базовые концепции LLM</h3>
+      <dl class="gloss">
+        <dt>LLM (Large Language Model)</dt><dd>Большая языковая модель на архитектуре <b>Transformer</b> (механизм <b>attention</b>); обучена предсказывать следующий <b>токен</b>. <b>Для ИТ Контакт:</b> ядро чат‑ассистентов, извлечения из документов, генерации текстов.</dd>
+        <dt>Context window / tokens</dt><dd>Объём текста, который модель «видит» за раз (в токенах). Влияет на стоимость и на то, сколько документов можно загрузить в RAG.</dd>
+        <dt>Temperature / top‑p</dt><dd>Параметры «креативности»/детерминированности. Для скоринга/документов — низкая (воспроизводимость), для генерации идей — выше.</dd>
+        <dt>Prompt engineering</dt><dd>Проектирование запросов: system‑prompt, few‑shot, chain‑of‑thought, structured output (JSON).</dd>
+        <dt>Hallucination</dt><dd>Уверенный, но неверный ответ. <b>Критично в финтехе</b> → боремся через RAG, grounding, верификацию, human‑in‑the‑loop.</dd>
+        <dt>Grounding</dt><dd>Привязка ответа к фактическим источникам (документам/БЗ) — основа доверия.</dd>
+        <dt>Fine‑tuning vs RAG vs Prompt</dt><dd>Три уровня адаптации модели: промпт (быстро, дёшево) → <b>RAG</b> (знания без переобучения, актуальность) → <b>fine‑tuning</b> (поведение/домен, дорого). Для внедрения в компании обычно сначала prompt+RAG.</dd>
+        <dt>LoRA / QLoRA / PEFT</dt><dd>Эффективный (частичный) дообуч больших моделей без полного переобучения.</dd>
+        <dt>Embeddings</dt><dd>Числовые векторы‑представления текста; основа семантического поиска и RAG.</dd>
+        <dt>Multimodal / Vision‑LLM</dt><dd>Модели, понимающие изображения+текст (сканы документов, фото паспорта).</dd>
+        <dt>Open‑source vs closed / on‑prem</dt><dd>Закрытые API (GPT/Claude/Gemini) vs открытые (Llama, Mistral, Qwen, DeepSeek, Gemma). <b>Для ПДн в РФ — локальный/on‑prem‑развёртывание часто обязательный выбор.</b></dd>
+        <dt>Российские модели</dt><dd>YandexGPT, GigaChat (Сбер) и др.; плюс open‑модели локально. Важно для комплаенса и импортозамещения.</dd>
+      </dl>
+
+      <h3>6.2. RAG (Retrieval‑Augmented Generation)</h3>
+      <dl class="gloss">
+        <dt>RAG</dt><dd>Модель + поиск по базе знаний: сначалаretrieve релевантные фрагменты, потом модель отвечает по ним. Снижает галлюцинации, даёт актуальность и ссылки на источники.</dd>
+        <dt>Chunking</dt><dd>Разбиение документов на фрагменты для индексации.</dd>
+        <dt>Hybrid search</dt><dd>BM25 (лексический) + векторный (семантический) поиск — точнее для юр. документов.</dd>
+        <dt>Reranking</dt><dd>Доп. модель‑«пересортировщик» для повышения точности релевантности.</dd>
+        <dt>Vector DB</dt><dd>Хранилище эмбеддингов: <b>Qdrant, Milvus, Weaviate, pgvector, Chroma, Pinecone</b>; в их стеке — <b>OpenSearch/Elastic kNN</b> (уже знакомы!).</dd>
+        <dt>GraphRAG</dt><dd>RAG поверх графа знаний — для связей «заёмщик‑объект‑кредит‑документ».</dd>
+        <dt>Инструменты RAG</dt><dd><b>LlamaIndex, LangChain</b>, парсинг/OCR (PaddleOCR, Tesseract, ABBYY), LayoutLM/документные модели.</dd>
+      </dl>
+
+      <h3>6.3. AI‑агенты (главный проект вакансии)</h3>
+      <dl class="gloss">
+        <dt>AI Agent</dt><dd>LLM + память + инструменты (function calling) + цикл «думай‑действуй‑наблюдай», способный выполнять многошаговые задачи автономно.</dd>
+        <dt>ReAct / Tool‑use / Function calling</dt><dd>Паттерны, где модель решает, какой инструмент вызвать (запрос к БД, API, калькулятору).</dd>
+        <dt>Multi‑agent</dt><dd>Несколько специализированных агентов (планировщик, исполнитель, критик) в оркестрации.</dd>
+        <dt>Human‑in‑the‑loop (HITL)</dt><dd>Человек подтверждает рискованные действия — must‑have в финтехе/скоринге.</dd>
+        <dt>Guardrails</dt><dd>Ограничения агента: что можно/нельзя, валидация вывода, лимиты, аудит.</dd>
+        <dt>Memory</dt><dd>Кратко‑ и долгосрочная память агента (история, профили, векторная память).</dd>
+        <dt>MCP (Model Context Protocol)</dt><dd>Открытый стандарт подключения LLM к данным/инструментам — упрощает интеграцию агентов с внутренними системами.</dd>
+        <dt>Фреймворки агентов</dt><dd><b>LangGraph, CrewAI, AutoGen, Semantic Kernel, LlamaIndex Agents</b>; low‑code оркестрация <b>n8n</b>; Assistants API.</dd>
+      </dl>
+
+      <h3>6.4. LLMOps / MLOps / платформа</h3>
+      <dl class="gloss">
+        <dt>LLMOps / MLOps</dt><dd>Инженерная дисциплина жизненного цикла моделей/промптов: версионирование, тесты, деплой, мониторинг, откат. <b>Ваша суперсила.</b></dd>
+        <dt>Model registry / tracking</dt><dd>MLflow, Kubeflow, Vertex AI, SageMaker.</dd>
+        <dt>Serving</dt><dd>BentoML, Seldon, vLLM, TGI (инференс‑серверы), Kubernetes (OpenShift/OKD).</dd>
+        <dt>Evaluation (evals)</dt><dd>Метрики качества ответов: точность, полезность, безопасность; фреймворки <b>RAGAS, DeepEval, promptfoo</b>; <b>LLM‑as‑judge</b> (аккуратно).</dd>
+        <dt>Observability для LLM</dt><dd>LangFuse, LangSmith, Arize Phoenix, OpenTelemetry — трассировка промптов/вызовов/стоимости/латентности.</dd>
+        <dt>CI/CD для AI</dt><dd>Автоматические прогоны evals при изменении промпта/модели/индекса; canary‑деплои; feature flags.</dd>
+        <dt>Cost / token‑ops</dt><dd>Контроль стоимости: кэш, выбор модели, лимиты, батчинг — ключевой KPI лида.</dd>
+      </dl>
+
+      <h3>6.5. Безопасность / приватность / governance</h3>
+      <dl class="gloss">
+        <dt>152‑ФЗ</dt><dd>Российский закон о персональных данных: локализация, обработка, согласие. <b>Для ипотечных ПДн — определяющий фактор архитектуры (on‑prem / отечественные модели / redaction).</b></dd>
+        <dt>GDPR</dt><dd>Европейский аналог — важен для международных контуров ИТ Контакт.</dd>
+        <dt>Prompt injection / jailbreak</dt><dd>Атаки, когда текст в данных заставляет модель нарушить правила. Защита: изоляция инструкций, валидация, guardrails, мин. привилегии инструментов.</dd>
+        <dt>DLP / PII redaction</dt><dd>Выявление и маскирование ПДн до/после обращения к модели.</dd>
+        <dt>Model risk management</dt><dd>Управление рисками моделей (валидация, explainability, мониторинг дрейфа) — стандарт в банковском/финтех‑регулировании (рекомендации ЦБ РФ).</dd>
+        <dt>Explainability (XAI)</dt><dd>SHAP, LIME, scorecard‑логика — нужно для объяснения отказа в кредите.</dd>
+        <dt>AI governance / CoE</dt><dd>Политика использования AI, реестр AI‑использований, approval, аудит, ответственность.</dd>
+      </dl>
+
+      <h3>6.6. Бизнес‑внедрение / adoption</h3>
+      <dl class="gloss">
+        <dt>Use‑case discovery</dt><dd>Поиск точек применения AI в процессах компании.</dd>
+        <dt>Impact/Feasibility scoring</dt><dd>Приоритизация: ценность × реализуемость × риск.</dd>
+        <dt>ROI / TCO</dt><dd>Экономика пилота и масштабирования (экономия времени, снижение затрат, скорость сделки).</dd>
+        <dt>Change management / AI literacy</dt><dd>Обучение, снятие сопротивления, «AI‑готовность» сотрудников.</dd>
+        <dt>Internal AI portal / copilot</dt><dd>Единая точка входа для сотрудников: готовые сценарии, шаблоны промптов, политики.</dd>
+        <dt>IPA / RPA+AI</dt><dd>Интеллектуальная автоматизация процессов (робот + LLM).</dd>
+        <dt>ML‑скоринг/фрод</dt><dd>Классический ML для оценки заёмщика и детекта аномалий (CatBoost/LightGBM/XGBoost, anomaly detection).</dd>
+      </dl>
+      <a class="toplink" href="#top">↑ Наверх</a>
+    </section>
+
+    <!-- 7 Q AI -->
+    <section id="q-ai">
+      <h2>7. Вопросы‑ответы: AI / ML / LLM (технические)</h2>
+
+      <div class="qa green" data-search>
+        <div class="q">Чем LLM принципиально отличается от «классического» ML в кредитном скоринге?</div>
+        <div class="a">Классический ML (градиентный бустинг, логистическая регрессия) обучается на структурированных признаках и даёт предсказание вероятности/класса — он интерпретируемый и дешёвый в проде. LLM работает с неструктурированным текстом/речью: понимает документы, отвечает на вопросы, генерирует текст. В ипотеке они дополняют друг друга: скоринг‑модель считает риск, LLM обрабатывает документы и объясняет/коммуницирует. Я бы не заменял скоринг LLM‑ом, а использовал LLM там, где текст и знания.</div>
+      </div>
+
+      <div class="qa" data-search>
+        <div class="q">Что такое RAG и почему он важнее fine‑tuning для корпоративного внедрения?</div>
+        <div class="a">RAG подтягивает в контекст актуальные фрагменты из корпоративной базы знаний и модель отвечает по ним, со ссылками на источники. Для компании это даёт: актуальность (документы меняются), объяснимость (видно, откуда ответ), контроль данных (можно on‑prem), отсутствие переобучения модели на каждый новый регламент. Fine‑tuning же меняет «характер» модели — полезен для стиля/формата, но дорог и не решает задачу актуальных знаний. Стратегия: prompt + RAG как база, fine‑tuning — точечно.</div>
+        <div class="kp">«RAG — это то, что превращает LLM из болтуна в корпоративного ассистента с источниками».</div>
+      </div>
+
+      <div class="qa red" data-search>
+        <div class="q">Как вы будете бороться с галлюцинациями в сервисе, который влияет на решение по кредиту?</div>
+        <div class="a">Комбинация: (1) RAG с grounding и ссылками на документы; (2) низкая temperature и строгие system‑промпты с правилом «отвечай только по контексту, иначе — 'недостаточно данных'»; (3) structured output и пост‑валидация (проверка полей, диапазонов, наличия ссылок); (4) reranking и гибридный поиск для точности retrieval; (5) human‑in‑the‑loop для решений с последствиями; (6) evals и мониторинг hallucination‑rate; (7) разделение: модель не принимает финальное решение сама, а готовит черновик/объяснение для человека. В финтехе автономное решение LLM без HITL — красный флаг.</div>
+      </div>
+
+      <div class="qa" data-search>
+        <div class="q">Open‑source vs облачные модели vs on‑prem — как выбрать?</div>
+        <div class="a">Критерии: приватность ПДн (152‑ФЗ/GDPR), стоимость при масштабе, латентность, качество, контроль, комплаенс, скорость выхода. Облачные API — быстро и качественно для пилотов и нечувствительных задач. On‑prem open‑модели (Llama/Mistral/Qwen/DeepSeek) или отечественные (YandexGPT/GigaChat) — когда данные чувствительные или нужен полный контроль. Практика: гибрид — облако для «безопасных» сценариев, локальные модели для ПДн/скоринга, единый gateway и политика маршрутизации.</div>
+      </div>
+
+      <div class="qa violet" data-search>
+        <div class="q">Как оценивать качество LLM‑решения? На что смотреть?</div>
+        <div class="a">Не «на глаз», а через evals: (1) задача‑специфичные метрики (accuracy извлечения полей, точность RAG — faithfulness/answer relevance, через RAGAS/DeepEval); (2) LLM‑as‑judge с калибровкой на человеческой разметке; (3) A/B и canary при смене промпта/модели; (4) продуктовые метрики (конверсия, время обработки, % ручных доработок, CSAT); (5) операционные (latency, стоимость/запрос, error‑rate). Я как SRE‑лид настаиваю: без метрики и baseline пилот не масштабируется.</div>
+      </div>
+
+      <div class="qa" data-search>
+        <div class="q">Что такое embeddings и зачем векторная база?</div>
+        <div class="a">Embedding — числовой вектор текста, где семантически близкие тексты близки в пространстве. Векторная база (Qdrant/Milvus/pgvector, или kNN в OpenSearch/Elastic) позволяет искать «по смыслу», а не по ключевым словам — это ядро RAG и поиска по базе знаний/документам. Для их стека плюс, что OpenSearch/Elastic уже есть.</div>
+      </div>
+
+      <div class="qa amber" data-search>
+        <div class="q">Контекстное окно ограничено — как работать с большими пакетами документов?</div>
+        <div class="a">Chunking + retrieval (в модель попадает только релевантное), map‑reduce/суммаризация по частям, reranking для отбора топ‑фрагментов, структурированное извлечение (по одному документу/полю за вызов), кэш общих префиксов. Плюс выбор модели с нужным контекстом и контроль стоимости токенов.</div>
+      </div>
+      <a class="toplink" href="#top">↑ Наверх</a>
+    </section>
+
+    <!-- 8 Q AGENTS -->
+    <section id="q-agents">
+      <h2>8. Вопросы‑ответы: AI‑агенты</h2>
+
+      <div class="qa green" data-search>
+        <div class="q">Что такое AI‑агент и чем он отличается от «просто чат‑бота с RAG»?</div>
+        <div class="a">Чат‑бот с RAG отвечает на вопрос по базе знаний. Агент же умеет <b>действовать</b>: планировать шаги, вызывать инструменты (API, БД, калькулятор, отправку письма), читать результат, корректировать план и выполнять многошаговую задачу (например: «проверь комплектность заявки и подскажи, чего не хватает»). Ядро: LLM‑мозг + память + инструменты (function calling) + оркестрация + guardrails + HITL.</div>
+      </div>
+
+      <div class="qa" data-search>
+        <div class="q">С каких агентных сценариев вы бы начали в ИТ Контакт?</div>
+        <div class="a">С тех, где есть боль и измеримый эффект: (1) <b>Агент обработки заявок/документов</b> — извлечение полей из сканов, проверка полноты, черновик заключения; (2) <b>Агент сервисинга</b> — ответы на типовые вопросы заёмщика по регламентам + статусы; (3) <b>Внутренний copilot‑агент</b> для юристов/аналитиков/поддержки (поиск+суммаризация+действие в CRM/ЭДО); (4) <b>Агент ассистента разработчика/ops</b>. Начинаю с 1–2 пилотов с чёткими метриками, HITL и on‑prem для ПДн.</div>
+      </div>
+
+      <div class="qa red" data-search>
+        <div class="q">Как обеспечить безопасность и контролируемость агента, который может «нажимать кнопки» в системах?</div>
+        <div class="a">Принцип минимальных привилегий: агент получает scoped‑токены только на нужные действия; whitelist инструментов; guardrails (что нельзя: удалять, переводить деньги, менять скоринг без подтверждения); HITL для необратимых/финансовых операций; полная трассировка и аудит каждого вызова; rate‑лимиты; защита от prompt injection (изоляция данных от инструкций, валидация входа/выхода); деградация в «read‑only» при аномалии. Это ровно DevSecOps‑мышление, перенесённое на агентов.</div>
+      </div>
+
+      <div class="qa violet" data-search>
+        <div class="q">Какой стек для агентов вы бы предложили и почему?</div>
+        <div class="a">Оркестрация: LangGraph (граф состояний, контроль) или CrewAI/AutoGen для мульти‑агентов; low‑code для быстрых пилотов — n8n; интеграция с инструментами через MCP/function‑calling. RAG — LlamaIndex + векторный слой (Qdrant/pgvector/OpenSearch). Serving/инференс — vLLM/TGI на Kubernetes (OKD/OpenShift — ваш профиль). Observability — LangFuse/Phoenix. Всё через CI/CD с evals. Я бы не привязывался к одному вендору: abstraction‑слой, чтобы менять модели.</div>
+      </div>
+
+      <div class="qa amber" data-search>
+        <div class="q">Мульти‑агентная система — когда нужна, а когда это оверинжиниринг?</div>
+        <div class="a">Когда задача реально распадается на специализированные роли с разными инструментами/контекстами (планировщик + исполнитель + валидатор). В большинстве корпоративных сценариев достаточно одного агента с набором инструментов и чётким workflow — мульти‑агент добавляет стоимость, латентность и непредсказуемость. Правило лида: сначала простой workflow с HITL, усложняем по данным, а не по моде.</div>
+      </div>
+
+      <div class="qa" data-search>
+        <div class="q">Как агенты должны встраиваться в существующие системы (ЭДО, CRM, скоринг)?</div>
+        <div class="a">Через API‑инструменты и события: агент не «владеет» системой, а вызывает её функции и пишет аудит‑лог; интеграция через шину/очереди (Kafka — уже в их стеке) для событий «заявка создана/документ загружен»; единый AI‑gateway для маршрутизации, лимитов и observability. Это интеграционный, а не «заменяющий» подход — снижает сопротивление и риск.</div>
+      </div>
+      <a class="toplink" href="#top">↑ Наверх</a>
+    </section>
+
+    <!-- 9 Q OPS -->
+    <section id="q-ops">
+      <h2>9. Вопросы‑ответы: LLMOps / MLOps / платформа</h2>
+
+      <div class="qa green" data-search>
+        <div class="q">Чем LLMOps отличается от MLOps и что важнее для компании без ML‑культуры?</div>
+        <div class="a">MLOps — жизненный цикл обученных моделей (данные, обучение, валидация, дрейф). LLMOps — жизненный цикл промптов, retrieval‑индексов, инструментов и агентов поверх готовых моделей (меньше обучения, больше конфигурации, evals, стоимости, безопасности). Для компании, которая только внедряет AI, важнее начать с LLMOps‑минимума: версионирование промптов, evals в CI, observability, контроль стоимости и доступа. Это дёшево и сразу даёт надёжность — моя зона экспертизы.</div>
+      </div>
+
+      <div class="qa" data-search>
+        <div class="q">Как вы организуете CI/CD для AI‑сервиса?</div>
+        <div class="a">Промпты/конфиги/индексы — в Git; при изменении — автоматический прогон evals на фиксированном наборе кейсов (regression), линтинг промптов, проверка на PII/безопасность; деплой как canary с флагами и автоткатом по метрикам качества/латентности; версионирование модели+промпта+индекса вместе (артефакт). Плюс feature flags и A/B. Это перенос моего GitLab‑CI/CD опыта на AI‑объекты.</div>
+      </div>
+
+      <div class="qa violet" data-search>
+        <div class="q">Какие метрики вы выведете на дашборд AI‑платформы в первый месяц?</div>
+        <div class="a">Три слоя: (1) продуктовые — время обработки заявки/документа, % авто‑обработки, CSAT/конверсия; (2) операционные — latency, throughput, error‑rate, стоимость/запрос, токен‑расход; (3) качества/риска — faithfulness/answer‑relevance, hallucination‑rate, доля эскалаций человеку, безопасность‑инциденты. Всё в Grafana + LLM‑observability (LangFuse/Phoenix). Без этих цифр AI‑команда «летит вслепую».</div>
+      </div>
+
+      <div class="qa amber" data-search>
+        <div class="q">Как контролировать и снижать стоимость LLM?</div>
+        <div class="a">Кэш (промпт/ответ), маршрутизация по сложности (дешёвая модель для простых задач, дорогая — для сложных), ограничение контекста/токенов, батчинг, выбор self‑hosted при масштабе, лимиты и бюджеты по департаментам, observability стоимости в реальном времени. Я ввожу «cost‑as‑a‑feature» в метрики с первого дня.</div>
+      </div>
+
+      <div class="qa" data-search>
+        <div class="q">Как вы будете разворачивать модели/агентов в проде — учтите ваш опыт с Kubernetes/OpenShift.</div>
+        <div class="a">Инференс‑серверы (vLLM/TGI) и агентные сервисы — контейнерами на Kubernetes/OKD/OpenShift (это мой профиль), с autoscaling, health‑checks, PDB, сетевыми политиками; секреты/ключи — из Vault; конфигурация — через GitOps; observability — через существующий стек (VictoriaMetrics/Grafana/логи). Плюс изолированный контур для ПДн (on‑prem). То есть AI‑нагрузка встраивается в их же production‑стандарты, а не живёт «на коленке».</div>
+      </div>
+      <a class="toplink" href="#top">↑ Наверх</a>
+    </section>
+
+    <!-- 10 Q SEC -->
+    <section id="q-sec">
+      <h2>10. Вопросы‑ответы: безопасность / 152‑ФЗ / governance</h2>
+
+      <div class="qa red" data-search>
+        <div class="q">Как внедрять AI, если данные — персональные (паспорт, доход, объект) и действует 152‑ФЗ?</div>
+        <div class="a">Архитектура с приватностью по умолчанию: чувствительные ПДн не отправляем в публичные облачные API без обезличивания/согласий и оценки; для ПДн‑контура — on‑prem/локальные или отечественные модели; DLP/PII‑redaction на границе; шифрование at rest/in transit; минимальные привилегии и аудит; реестр AI‑обработок и согласование с ИБ/DPO. Я как DevSecOps‑лид включаю ИБ в discovery, а не после пилота.</div>
+      </div>
+
+      <div class="qa" data-search>
+        <div class="q">Что такое prompt injection и как защитить агента?</div>
+        <div class="a">Атака, когда текст в данных (например, в загруженном документе) содержит «инструкцию», заставляющую модель нарушить правила (утечь данные, выполнить действие). Защита: строгое разделение системных инструкций и пользовательских данных, валидация/санитайз входа, whitelist инструментов и действий, guardrails, HITL для рискованных операций, мин. привилегии токенов, логирование и аномалии‑детект, red‑team‑тесты промптов. Это часть AI‑security‑политики, которую я введу как стандарт.</div>
+      </div>
+
+      <div class="qa violet" data-search>
+        <div class="q">Как вы выстроите AI governance без превращения в бюрократию?</div>
+        <div class="a">Лёгкий, но реальный каркас: политика использования AI (что можно/нельзя, где данные), реестр AI‑использований (use‑case, владелец, данные, модель, риск‑уровень), риск‑классификация (низкий — быстрый путь; высокий — валидация + HITL + approval), шаблоны оценки (privacy/security/quality), аудит‑логи. Для низкорисковых внутренних сценариев — self‑service и «fast lane», чтобы не душить инновации. Это ITIL‑подход, перенесённый на AI.</div>
+      </div>
+
+      <div class="qa amber" data-search>
+        <div class="q">Нужна ли explainability для скоринга и как её обеспечить?</div>
+        <div class="a">Да — и по регуляторике, и по доверию, и по качеству решений. Для классических ML‑моделей скоринга — SHAP, scorecard‑логика, feature importance, документированная валидация и мониторинг дрейфа (model risk management). LLM‑объяснения — только как «черновик» с ссылкой на факты и проверкой человеком; финальное кредитное решение не отдаём LLM. Я разделю: скоринг‑модель = риск‑число + объяснение; LLM = коммуникация/документы.</div>
+      </div>
+
+      <div class="qa" data-search>
+        <div class="q">Как вы будете работать с ИБ и юристами при запуске AI?</div>
+        <div class="a">Shift‑left: ИБ/DPO/юрисы участвуют на этапе выбора use‑case и архитектуры, а не на приёмке. Формат — короткий risk‑review по шаблону (данные, модель, доступ, хранение, аудит, согласие). Я приношу ITSM/ITIL‑процесс approvals и реестр, чтобы это было предсказуемо и аудируемо, а не «договорились в коридоре».</div>
+      </div>
+      <a class="toplink" href="#top">↑ Наверх</a>
+    </section>
+
+    <!-- 11 Q BIZ -->
+    <section id="q-biz">
+      <h2>11. Вопросы‑ответы: бизнес‑внедрение / roadmap / ROI</h2>
+
+      <div class="qa green" data-search>
+        <div class="q">Как вы находите и приоритизируете AI‑use‑case'ы по компании?</div>
+        <div class="a">Discovery: интервью с департаментами (кредит, сервисинг, поддержка, юристы, продажа, разработка) + разбор процессов и «узких мест». Каждый кандидат оцениваю по матрице <b>Impact (ценность/экономия) × Feasibility (данные/технология/зрелость) × Risk (данные/регуляторика)</b>. Беру 2–3 «быстрых побед» с измеримым эффектом для доверия + 1 стратегический. Приоритет — не «самое умное», а «самое ценное и реализуемое с контролируемым риском».</div>
+      </div>
+
+      <div class="qa" data-search>
+        <div class="q">Как запускать пилот, чтобы он не умер после демо?</div>
+        <div class="a">Пилот проектируется как будущий прод: с самого начала есть baseline‑метрика, целевой KPI, владелец‑из‑бизнеса, план масштабирования (данные, интеграция, безопасность, стоимость, обучение пользователей), критерии «go/no‑go». Демо без метрики и roadmap масштабирования я не считаю пилотом. Это мой принцип из DevOps: «сделано — это когда работает в проде у пользователя».</div>
+      </div>
+
+      <div class="qa violet" data-search>
+        <div class="q">Как вы будете защищать AI‑проект перед топ‑менеджментом?</div>
+        <div class="a">На языке бизнеса: проблема → эффект в деньгах/времени/риске → план → метрики → риски и как митигируем → что нужно (бюджет/данные/доступ). Один слайд «зачем», один «как», один «сколько стоит и что даём». Я умею снимать бизнес‑потребность и говорить с топ‑менеджментом — опыт энтерпрайза и CIO‑роль. Не продаю «AI», продаю «быстрее обработка заявок / меньше ручного труда / ниже риск».</div>
+      </div>
+
+      <div class="qa amber" data-search>
+        <div class="q">Как измерить ROI внедрения AI?</div>
+        <div class="a">Экономия времени (FTE‑часы × стоимость), ускорение сделки/конверсия, снижение ошибок/доработок, сокращение затрат на поддержку/аутсорс, снижение риска/потерь (фрод, просрочки), рост NPS/CSAT — минус TCO (инфраструктура, лицензии, токены, люди, интеграция). Считаю на baseline до/после и на пилот‑когорте. Для финтеха добавляю риск‑метрики (качество решений, комплаенс‑инциденты).</div>
+      </div>
+
+      <div class="qa" data-search>
+        <div class="q">Как сделать «устойчивую модель использования AI по департаментам», а не разовые пилоты?</div>
+        <div class="a">Три опоры: (1) <b>платформа</b> — единый AI‑gateway, готовые сценарии, портал, шаблоны промптов, метрики; (2) <b>процессы</b> — governance, реестр, approvals, обучение, поддержка; (3) <b>люди</b> — AI‑чемпионы в департаментах, обучение, комьюнити, «evangelism». Я строю AI как внутреннюю услугу (product‑mindset): департаменты «потребляют» готовые возможности, а не изобретают их заново.</div>
+      </div>
+      <a class="toplink" href="#top">↑ Наверх</a>
+    </section>
+
+    <!-- 12 Q MGMT -->
+    <section id="q-mgmt">
+      <h2>12. Вопросы‑ответы: управление / лидерство</h2>
+
+      <div class="qa red" data-search>
+        <div class="q">У вас нет глубокого ML‑бэкграунда. Как вы будете руководить ML‑инженерами?</div>
+        <div class="a">Честно: я не претендую на роль исследователя — я лидер внедрения. Я руковожу через: постановку бизнес‑задачи и критериев успеха, приоритизацию, снятие блокеров, платформу и процессы (CI/CD, evals, observability, безопасность), найм и развитие сильных ML‑инженеров и data‑учёных, и защиту их работы перед бизнесом. Я говорю с ними на одном языке на уровне архитектуры и принципов (RAG, evals, дрейф, serving), но глубину моделей оставляю специалистам. Это классическая роль технического лида: усиливать команду, а не заменять её.</div>
+      </div>
+
+      <div class="qa" data-search>
+        <div class="q">Как вы сформируете AI‑команду с нуля?</div>
+        <div class="a">Сначала — миссия и первые use‑case'ы, под них — роли: ML‑инженеры/инженеры данных, LLM/agent‑инженеры, MLOps/LLMOps (могу закрыть часть сам), аналитик данных/риска, product‑owner AI, при необходимости — юрист/DPO‑партнёр. Начинаю с ядра 3–5 человек + сеть AI‑чемпионов в департаментах, расширяю по мере роста портфеля. Матрица компетенций, онбординг, метрики команды, культура «безопасных экспериментов».</div>
+      </div>
+
+      <div class="qa violet" data-search>
+        <div class="q">Как вы управляете бэклогом AI‑команды при неопределённости?</div>
+        <div class="a">Гибридно: roadmap‑волны (discovery→pilot→scale) + короткие итерации + выделенная ёмкость под исследования/долг/инциденты. Приоритизация по impact/feasibility/risk, прозрачные критерии go/no‑go по пилотам, регулярные синхронизации с бизнес‑заказчиками. Я умею держать баланс «эксперимент vs доставка» — опыт управления DevOps‑бэклогом и модернизацией в проде.</div>
+      </div>
+
+      <div class="qa amber" data-search>
+        <div class="q">Как вы развиваете людей и удерживаете сильных специалистов?</div>
+        <div class="a">Ясные цели и влияние, сложные задачи, менторство/1‑на‑1, обучение (в т.ч. внешнее), признание, карьерные треки (IC vs lead), культура blameless и право на ошибку в экспериментах. Я нанимал и развивал команды, был buddy/наставником — это не разовая история.</div>
+      </div>
+      <a class="toplink" href="#top">↑ Наверх</a>
+    </section>
+
+    <!-- 13 Q CROSS -->
+    <section id="q-cross">
+      <h2>13. Вопросы‑ответы: кросс‑функционал / топ‑менеджмент / евангелизм</h2>
+
+      <div class="qa green" data-search>
+        <div class="q">Как вы будете «евангелизировать» AI, если люди боятся «AI заберёт работу»?</div>
+        <div class="a">Через пользу, а не страх: показываю AI как «ассистента, снимающего рутину», на реальных рабочих местах (быстрее собрать пакет документов, найти пункт в регламенте, черновик ответа клиенту). Обучение + шаблоны + быстрые победы + AI‑чемпионы внутри команд + открытые демо и внутренний портал. Я меняю не «людей под AI», а процессы вокруг людей — мой ITSM/изменения‑опыт здесь прямо применим.</div>
+      </div>
+
+      <div class="qa" data-search>
+        <div class="q">Как выстраивать работу с департаментами, у которых нет времени на «ещё один проект»?</div>
+        <div class="a">Иду к их метрике, а не к своей: «сколько часов/ошибок/секунд мы уберём из твоего процесса». Беру один их процесс, делаю быстрый пилот с измеримым эффектом, отдаю результат и обучение, дальше — self‑service. Кросс‑функциональность строится на ранней ценности и минимальном трении, а не на совещаниях ради совещаний.</div>
+      </div>
+
+      <div class="qa violet" data-search>
+        <div class="q">Как разрешать конфликт «скорость внедрения AI» vs «безопасность/комплаенс»?</div>
+        <div class="a">Не выбирать, а проектировать: risk‑based подход (низкий риск — fast lane, высокий — валидация+HITL+approval), shift‑left с ИБ/DPO, guardrails и аудит как часть платформы, а не как тормоз. Я в DevSecOps делал то же самое: безопасность встраивается в конвейер, и она ускоряет, а не блокирует. Это мой сильный аргумент.</div>
+      </div>
+
+      <div class="qa amber" data-search>
+        <div class="q">Что вы будете делать, если заказчик/топ хочет «AI‑агентов везде», а данных и процессов нет?</div>
+        <div class="a">Переведу с «везде» на «где ценность и где готовы». Покажу карту зрелости (данные, доступы, процессы, люди), предложу 2–3 пилота с быстрым эффектом и честный roadmap для остального. Управляю ожиданиями через прозрачность: не обещаю магию, обещаю измеримые шаги. Опыт защиты решений перед заказчиком и топ‑менеджментом есть.</div>
+      </div>
+      <a class="toplink" href="#top">↑ Наверх</a>
+    </section>
+
+    <!-- 14 Q BEHAVIOR -->
+    <section id="q-behavior">
+      <h2>14. Поведенческие вопросы (STAR)</h2>
+      <div class="qa" data-search>
+        <div class="q">Расскажите о проекте, который вы «продали» руководству.</div>
+        <div class="a">STAR: проблема (рутина/риск) → задача (внедрить процесс/платформу) → действие (обоснование, PoC, метрики, защита перед топ‑менеджментом, ITSM‑процесс) → результат (измеримый эффект, масштабирование). Подставьте реальный кейс из ВТБ/финтех/ITSM‑внедрения GLPI.</div>
+      </div>
+      <div class="qa" data-search>
+        <div class="q">Расскажите о провале/неудаче и что вынесли.</div>
+        <div class="a">Blameless post‑mortem‑подход: что пошло не так, корневая причина, что изменили в процессе/системе, как предотвратили повтор. Покажите зрелость и обучение.</div>
+      </div>
+      <div class="qa" data-search>
+        <div class="q">Как вы действуете при нехватке информации и внешних блокерах?</div>
+        <div class="a">Проактивно: сужаю гипотезу, делаю маленький проверяемый шаг/PoC, эскалирую с конкретным вопросом и вариантами, а не с проблемой. Самостоятельность — прямо из требований вакансии.</div>
+      </div>
+      <a class="toplink" href="#top">↑ Наверх</a>
+    </section>
+
+    <!-- 15 Q ENG -->
+    <section id="q-eng">
+      <h2>15. English Q&A (Upper‑Intermediate)</h2>
+      <div class="note">Компания мультикультурная, английский — требование. Говорите спокойно, структурно (Point → Reason → Example → Link), не гонитесь за идеальной грамматикой.</div>
+
+      <div class="qa" data-search>
+        <div class="q">Tell me about yourself.</div>
+        <div class="a">I have over 20 years in IT, starting as a support engineer and system administrator, then growing into DevOps, DevSecOps and SRE, and more recently into technical leadership. I build and run reliable production platforms, I lead teams, and I turn processes into working systems. Right now my focus is AI adoption: I see AI as an engineering and change‑management discipline — models and agents must be safe, observable, reproducible and valuable in production. That is exactly the gap I want to close here, as the leader of a new AI team.</div>
+      </div>
+
+      <div class="qa" data-search>
+        <div class="q">Why do you want this role?</div>
+        <div class="a">Because it combines my strengths: technology, leadership and business impact. I like building something from zero — a new AI function — and making AI actually work across departments, not just in pilots. Your domain, fintech for housing, gives clear, high‑value use cases: documents, scoring, servicing and internal copilots, with real privacy requirements. I want to apply my platform and process experience to that.</div>
+      </div>
+
+      <div class="qa" data-search>
+        <div class="q">What is RAG, in simple terms?</div>
+        <div class="a">RAG means Retrieval‑Augmented Generation. Instead of asking the model to answer from memory, we first retrieve relevant company documents, then the model answers using that context, with references. It reduces hallucinations, keeps answers up‑to‑date and gives control over data — which is critical for personal data in fintech.</div>
+      </div>
+
+      <div class="qa" data-search>
+        <div class="q">How would you handle a pilot that business leaders want but data is not ready?</div>
+        <div class="a">I would not promise magic. I would assess data readiness and risk, pick a narrow high‑value use case, run a small pilot with clear success metrics and a human‑in‑the‑loop, then scale only when the metrics and the platform are ready. I manage expectations through transparency, not optimism.</div>
+      </div>
+
+      <div class="qa" data-search>
+        <div class="q">How do you measure the success of an AI project?</div>
+        <div class="a">On three levels: business impact (time saved, conversion, error reduction), operations (latency, cost per request, reliability) and quality/risk (answer faithfulness, hallucination rate, security incidents). Without a baseline and a metric, a pilot is just a demo.</div>
+      </div>
+      <a class="toplink" href="#top">↑ Наверх</a>
+    </section>
+
+    <!-- 16 ROADMAP -->
+    <section id="roadmap">
+      <h2>16. План 30 / 60 / 90 дней (AI‑внедрение)</h2>
+      <div class="grid3">
+        <div class="card"><h4>0–30 дней: аудит и доверие</h4>
+          <ul><li>знакомство с департаментами, ИБ/DPO, топ‑менеджментом;</li><li>карта процессов и «болей»; инвентарь данных и доступов;</li><li>оценка зрелости (данные, инфраструктура, люди);</li><li>выбор 2–3 быстрых пилотов + 1 стратегического;</li><li>первые «быстрые победы» (например, внутренний copilot по базе знаний).</li></ul>
+        </div>
+        <div class="card"><h4>31–60 дней: платформа и стандарты</h4>
+          <ul><li>целевая AI‑архитектура (gateway, RAG, агенты, on‑prem для ПДн);</li><li>LLMOps‑минимум: версионирование промптов, evals, observability, cost‑контроль;</li><li>AI governance: политика, реестр, риск‑классификация, approvals;</li><li>запуск пилотов с метриками и go/no‑go;</li><li>найм ядра AI‑команды.</li></ul>
+        </div>
+        <div class="card"><h4>61–90 дней: масштаб и культура</h4>
+          <ul><li>первый пилот → прод; вторая волна use‑case'ов;</li><li>AI‑портал/шаблоны для сотрудников; обучение + AI‑чемпионы;</li><li>дашборд метрик AI‑платформы;</li><li>roadmap на 6–12 мес, согласованный с топом;</li><li>старт проекта «AI‑агенты» в проде (с HITL).</li></ul>
+        </div>
+      </div>
+      <div class="kp">Принцип: «доверие → платформа → стандарты → масштаб → культура». Пилоты без платформы и метрик я не масштабирую.</div>
+      <a class="toplink" href="#top">↑ Наверх</a>
+    </section>
+
+    <!-- 17 AGENT PROJECT -->
+    <section id="agent-project">
+      <h2>17. Проект «AI‑агенты» — как я его поведу</h2>
+      <h3>Архитектура (целевая)</h3>
+      <ul>
+        <li><b>LLM‑ядро</b> (on‑prem/отечественное для ПДн; облачное — для низкорисковых задач) + <b>AI‑gateway</b> (маршрутизация, лимиты, аудит, стоимость).</li>
+        <li><b>RAG‑слой</b> над базой знаний/документами (OpenSearch/Elastic kNN или Qdrant/pgvector).</li>
+        <li><b>Инструменты</b> через function calling/MCP: ЭДО, CRM, скоринг‑API, калькуляторы, БД — с scoped‑токенами.</li>
+        <li><b>Оркестрация</b>: LangGraph/CrewAI/n8n; память; планирование.</li>
+        <li><b>Guardrails + HITL</b> для необратимых/финансовых действий.</li>
+        <li><b>Observability + evals + CI/CD</b> (мой профиль).</li>
+        <li><b>Безопасность</b>: prompt‑injection‑защита, DLP/PII‑redaction, аудит.</li>
+      </ul>
+      <h3>Первые агентные сценарии (кандидаты)</h3>
+      <table>
+        <tr><th>Агент</th><th>Ценность</th><th>Риск/HITL</th></tr>
+        <tr><td>Документ‑агент (заявки/сканы)</td><td>быстрее сбор пакета, меньше ошибок</td><td>средний — проверка человеком</td></tr>
+        <tr><td>Сервисинг‑агент (вопросы заёмщика)</td><td>разгрузка поддержки</td><td>низкий — RAG+ссылки, эскалация</td></tr>
+        <tr><td>Внутренний copilot (юристы/аналитики)</td><td>поиск+суммаризация+черновики</td><td>низкий</td></tr>
+        <tr><td>Ops/dev‑агент (инфраструктура)</td><td>автоматизация рутины</td><td>средний — guardrails</td></tr>
+      </table>
+      <h3>Как не «наломать дров»</h3>
+      <ul>
+        <li>Начинаю с read‑only/assist‑режима, потом — действия с HITL, потом — частичная автономия по метрикам.</li>
+        <li>Каждый агент = owner из бизнеса + метрика + критерии отката.</li>
+        <li>Red‑team‑тесты и eval‑набор до прода.</li>
+        <li>Реестр AI‑использований и аудит вызовов с первого дня.</li>
+      </ul>
+      <div class="kp">Формула: «Агент = LLM + инструменты + память + guardrails + человек‑в‑контуре + наблюдаемость. Без последних двух в финтехе агенту нельзя доверить действия».</div>
+      <a class="toplink" href="#top">↑ Наверх</a>
+    </section>
+
+    <!-- 18 QUESTIONS TO ASK -->
+    <section id="questions-ask">
+      <h2>18. Вопросы работодателю (покажите стратегическое мышление)</h2>
+      <div class="grid2">
+        <div class="card"><h4>Стратегия</h4><ul>
+          <li>Какие 2–3 процесса вы хотите ускорить/дешевить через AI в первую очередь?</li>
+          <li>Есть ли уже одобренный бюджет/мандат на AI‑функцию или её предстоит «продать»?</li>
+          <li>Как вы относитесь к on‑prem/локальным моделям из‑за 152‑ФЗ?</li>
+          <li>Какие метрики успеха AI‑команды на горизонте 6–12 мес?</li>
+        </ul></div>
+        <div class="card"><h4>Данные и ИБ</h4><ul>
+          <li>Где живут данные (ЭДО, скоринг, CRM), есть ли доступы/качество?</li>
+          <li>Как выстроено взаимодействие с ИБ/DPO по новым инструментам?</li>
+          <li>Есть ли ограничения по облачным API для ПДн?</li>
+        </ul></div>
+        <div class="card"><h4>Команда</h4><ul>
+          <li>Кого уже нанимаете/есть ли ML‑инженеры, аналитики данных?</li>
+          <li>Как AI‑команда будет связана с продуктовыми и инфраструктурными командами?</li>
+          <li>Какой бюджет на обучение/инфраструктуру/лицензии?</li>
+        </ul></div>
+        <div class="card"><h4>Формат</h4><ul>
+          <li>Офис СПб / гибрид? Ожидания по присутствию?</li>
+          <li>Как устроен кросс‑граничный/англоязычный контур в работе?</li>
+          <li>Почему открыта роль сейчас (рост/новая функция)?</li>
+        </ul></div>
+      </div>
+      <a class="toplink" href="#top">↑ Наверх</a>
+    </section>
+
+    <!-- 19 CHECKLIST -->
+    <section id="checklist">
+      <h2>19. Чек‑лист перед встречей</h2>
+      <div class="card"><ul>
+        <li>Я могу за 1–3 мин рассказать спич с мостом «DevOps/SRE → AI‑лидерство».</li>
+        <li>Я понимаю и могу объяснить: LLM, RAG, embeddings, агенты, guardrails, HITL, LLMOps, evals, hallucination, fine‑tuning vs RAG.</li>
+        <li>Я знаю доменные точки AI в их продуктах: документы, скоринг, сервисинг, ЭДО, внутренний copilot.</li>
+        <li>Я готов сказать про 152‑ФЗ/GDPR, on‑prem для ПДн, prompt injection, model risk, explainability.</li>
+        <li>У меня есть план 30/60/90 и подход к проекту «AI‑агенты».</li>
+        <li>Я готов честно: «лидер внедрения, а не исследователь» — и объяснить, почему это плюс.</li>
+        <li>Я готов к английскому блоку (5 вопросов выше).</li>
+        <li>У меня 5–8 сильных вопросов работодателю.</li>
+        <li>Я говорю на языке бизнеса: ценность, риск, метрика, ROI.</li>
+      </ul></div>
+      <div class="note">Главный посыл интервью: «Я не продаю AI‑хайп. Я приношу инженерную зрелость, процессы, безопасность и лидерство — и делаю так, чтобы AI в ИТ Контакт работал в проде, по стандартам и с измеримым эффектом».</div>
+      <a class="toplink" href="#top">↑ Наверх</a>
+    </section>
+
+  </main>
+</div>
+
+<script>
+  // Поиск по вопросам и терминам
+  const input=document.getElementById('search');
+  const count=document.getElementById('count');
+  const items=[...document.querySelectorAll('[data-search]')];
+  function applyFilter(){
+    const q=input.value.trim().toLowerCase();
+    let visible=0;
+    items.forEach(el=>{
+      const hit=!q||el.textContent.toLowerCase().includes(q);
+      el.classList.toggle('hide',!hit);
+      if(hit)visible++;
+    });
+    count.textContent=q?`совпадений: ${visible}`:'';
+  }
+  input.addEventListener('input',applyFilter);
+
+  // Подсветка активного пункта навигации
+  const links=[...document.querySelectorAll('nav.toc a')];
+  const map=new Map(links.map(l=>[l.getAttribute('href').slice(1),l]));
+  const obs=new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        links.forEach(l=>l.classList.remove('active'));
+        const l=map.get(e.target.id); if(l)l.classList.add('active');
+      }
+    });
+  },{rootMargin:'-40% 0px -55% 0px'});
+  document.querySelectorAll('section').forEach(s=>obs.observe(s));
+</script>
+</body>
+</html>
