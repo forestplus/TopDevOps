@@ -154,7 +154,7 @@
 <table>
 <tr><th>Компонент</th><th>Зачем в их стеке</th></tr>
 <tr><td><b>MongoDB</b></td><td>Профили пользователей, сообщения, события — гибкие документы, быстрая запись/чтение</td></tr>
-<tr><td><b>ClickHouse</b></td><td>Аналитика событий (аналитика действий пользователей, метрики вовлечённости, retention) — миллионы событий/сек</td></tr>
+<tr><td><b>ClickHouse</b></td><td>Аналитика событий (действия пользователей, метрики вовлечённости, retention) — миллионы событий/сек</td></tr>
 <tr><td><b>Nginx</b></td><td>Reverse proxy, балансировка, SSL termination, static assets, rate limiting</td></tr>
 <tr><td><b>CDN</b></td><td>Раздача статики (аватарки, изображения, ресурсы) по всему миру, снижение latency</td></tr>
 <tr><td><b>Grafana + Prometheus</b></td><td>Метрики, алерты, дашборды для SRE/ops</td></tr>
@@ -1103,7 +1103,7 @@ while True:
 <div class="qa" data-search>
 <div class="q">Как обеспечить HA без Kubernetes и без облака?</div>
 <div class="a">
-<p>Подход: 2–3 dedicated servers + Keepalived (VRRP) + Nginx. Один «active» (VIP), второй «backup». Если active down → VIP migrирует → Nginx на backup принимает. Для MongoDB: Replica Set (3 nodes). Для ClickHouse: ReplicatedMergeTree. Для app: systemd + health check + auto-restart. Для DNS: GeoDNS + low TTL. Для CDN: Cloudflare (shield + cache). Это «классический HA» — не K8s, а Linux + Nginx + Keepalived + DB replication.</p>
+<p>Подход: 2–3 dedicated servers + Keepalived (VRRP) + Nginx. Один «active» (VIP), второй «backup». Если active down → VIP мигрирует → Nginx на backup принимает. Для MongoDB: Replica Set (3 nodes). Для ClickHouse: ReplicatedMergeTree. Для app: systemd + health check + auto-restart. Для DNS: GeoDNS + low TTL. Для CDN: Cloudflare (shield + cache). Это «классический HA» — не K8s, а Linux + Nginx + Keepalived + DB replication.</p>
 </div>
 </div>
 <a class="toplink" href="#top">↑ Наверх</a>
@@ -1129,7 +1129,8 @@ while True:
     <li>DDoS? → <code>ss -s</code>, <code>netstat -an | grep ESTABLISHED | wc -l</code>, traffic spike.</li>
   </ul>
 </li>
-<li><b>Fix</b>: rollback deploy / restart service / add capacity / block IPs.</li>
+<li><b>Fix</b>: rollback deploy / restart service / add capacity / b
+ervice / add capacity / block IPs.</li>
 <li><b>Verify</b>: 5xx rate back to normal, health check OK, user reports.</li>
 <li><b>Post-mortem</b>: timeline, root cause, fix, prevention (alert, runbook, code fix).</li>
 </ol>
@@ -1138,7 +1139,201 @@ while True:
 </div>
 
 <div class="qa" data-search>
-<div class="q">Сценарий: MongoDB Primary упал
+<div class="q">Сценарий: MongoDB Primary упал. Что происходит и что делать?</div>
+<div class="a">
+<p>Автоматически: Secondary → election (majority vote) → новый Primary за 10–20s. Приложение: connection timeout → retry → reconnect к новому Primary. Если RS не может выбрать Primary (loss of quorum, 1 node down из 3) — read-only или down. Действия: проверить <code>rs.status()</code>, <code>rs.conf()</code>, логи mongod. Если quorum lost — восстановить ноду или <code>rs.reconfig</code> (force). Профилактика: monitoring replication lag, alert on RS state, backup before maintenance.</p>
+</div>
 </div>
 
-</div></section>html>
+<div class="qa" data-search>
+<div class="q">Сценарий: ClickHouse «завис» на запросе. Что делать?</div>
+<div class="a">
+<p>Диагностика: <code>SELECT * FROM system.processes</code> — найти query, <code>KILL QUERY WHERE query_id='...'</code>. Причина: bad query (full scan, huge GROUP BY, no LIMIT). Fix: kill → analyze → add index/rewrite. Профилактика: <code>max_execution_time=60</code>, <code>max_memory_usage=10G</code>, query monitoring, slow query log, Grafana panel для top queries.</p>
+</div>
+</div>
+
+<div class="qa" data-search>
+<div class="q">Что такое post-mortem? Как вы его ведёте?</div>
+<div class="a">
+<p>Blameless. Структура: Impact (что, когда, кого затронуло) → Timeline (минута за минутой) → Root Cause (5 whys) → Contributing Factors → Action Items (owner, deadline) → Lessons. Не «кто виноват», а «что в системе позволило». Хранится в wiki/Confluence. Review на weekly ops meeting. Action items — в backlog, не «в заметки».</p>
+</div>
+</div>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- ═══════════════════ 19. ARCHITECTURE ═══════════════════ -->
+<section id="architecture">
+<h2>19. Архитектура для DAU 500K (multi-country)</h2>
+
+<div class="qa violet" data-search>
+<div class="q">Как бы вы спроектировали инфраструктуру для этого проекта с нуля?</div>
+<div class="a">
+<p>Целевая архитектура (dedicated servers, без K8s):</p>
+<pre>
+                     ┌─── Cloudflare CDN (static, images, DDoS) ───┐
+                     │                                              │
+                     ▼                                              ▼
+               ┌──────────┐                                  ┌──────────┐
+               │  Nginx   │                                  │  Nginx   │
+               │  EU-1    │                                  │  US-1    │
+               │ (origin) │◄─── GeoDNS (Route53/Cloudflare) ──►│ (origin) │
+               └────┬─────┘                                  └────┬─────┘
+                    │                                              │
+                    ▼                                              ▼
+            ┌───────────────┐                              ┌───────────────┐
+            │  App servers  │                              │  App servers  │
+            │  (Node/Go)    │                              │  (Node/Go)    │
+            └───────┬───────┘                              └───────┬───────┘
+                    │                                              │
+                    ▼                                              ▼
+          ┌──────────────────┐                           ┌──────────────────┐
+          │  MongoDB RS-1    │◄─── Replica Set ──────────►│  MongoDB RS-2    │
+          │  (Primary EU)    │   (async, для DR)         │  (Secondary US)  │
+          └──────────────────┘                           └──────────────────┘
+                    │                                              │
+                    ▼                                              ▼
+          ┌──────────────────┐                           ┌──────────────────┐
+          │  ClickHouse      │◄─── ReplicatedMergeTree ──►│  ClickHouse      │
+          │  (2 replicas EU) │                            │  (2 replicas US) │
+          └──────────────────┘                           └──────────────────┘
+</pre>
+<p>Ключевые решения:</p>
+<ul>
+<li><b>CDN</b> снимает 60–80% статики с origin.</li>
+<li><b>GeoDNS</b> направляет пользователя на ближайший регион (EU/US/Asia).</li>
+<li><b>Nginx</b> — reverse proxy + SSL termination + rate limiting + WebSocket для чата.</li>
+<li><b>App servers</b> — stateless, можно масштабировать горизонтально.</li>
+<li><b>MongoDB</b> — Replica Set в каждом регионе, async replication между регионами для DR.</li>
+<li><b>ClickHouse</b> — ReplicatedMergeTree в каждом регионе, Distributed table для глобальных запросов.</li>
+<li><b>Бэкап</b>: MongoDB (PBM + S3), ClickHouse (clickhouse-backup + S3), daily + PITR.</li>
+<li><b>Мониторинг</b>: Prometheus + Grafana + Alertmanager, централизованные дашборды.</li>
+<li><b>CI/CD</b>: GitHub Actions → self-hosted runner → Ansible deploy → health check → rollback.</li>
+</ul>
+</div>
+</div>
+
+<div class="qa" data-search>
+<div class="q">Как масштабировать при росте DAU с 500K до 2M?</div>
+<div class="a">
+<p>Вертикально (scale up): больше CPU/RAM на серверах, NVMe диски, 10G network. Горизонтально (scale out): больше app servers за Nginx, больше MongoDB shards, больше ClickHouse shards. Кэширование: Redis/Memcached для сессий и hot data. CDN: больше edge locations. БД: sharding по user_id, read replicas. Для чата: отдельный кластер WebSocket-серверов, sticky sessions через ip_hash.</p>
+</div>
+</div>
+
+<div class="qa" data-search>
+<div class="q">Как обеспечить безопасность инфраструктуры?</div>
+<div class="a">
+<ul>
+<li><b>Сеть</b>: firewall (nftables), только нужные порты, VPN для admin access.</li>
+<li><b>SSH</b>: ключи, не root, fail2ban, port change.</li>
+<li><b>SSL</b>: Let's Encrypt / certbot, auto-renew, HSTS, OCSP stapling.</li>
+<li><b>БД</b>: не публичный IP, только app servers имеют доступ, шифрование at rest (LUKS), in transit (TLS).</li>
+<li><b>Secrets</b>: не в Git, использовать Vault или environment variables с ограниченным доступом.</li>
+<li><b>Бэкап</b>: encrypted, off-site, test restore regularly.</li>
+<li><b>Мониторинг</b>: алерты на аномалии (brute force, unusual traffic, disk full).</li>
+<li><b>Обновления</b>: unattended-upgrades для security patches, регулярный apt upgrade.</li>
+<li><b>Audit</b>: логи SSH, sudo, access logs → central logging.</li>
+</ul>
+</div>
+</div>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- ═══════════════════ 20. QUESTIONS TO ASK ═══════════════════ -->
+<section id="questions-ask">
+<h2>20. Вопросы работодателю (покажите стратегическое мышление)</h2>
+
+<div class="grid2">
+<div class="card"><h4>Технические</h4><ul>
+  <li>Сколько сейчас dedicated серверов и в каких ДЦ?</li>
+  <li>Какой сейчас uptime SLA и какие были последние инциденты?</li>
+  <li>Как устроен деплой сейчас — полностью ручной или есть автоматизация?</li>
+  <li>Какая версия MongoDB и ClickHouse? Есть ли план миграции?</li>
+  <li>Используется ли CDN? Какой провайдер?</li>
+  <li>Есть ли on-call ротация и как компенсируются дежурства?</li>
+  <li>Какой объём данных в MongoDB и ClickHouse? Сколько событий/сек?</li>
+</ul></div>
+
+<div class="card"><h4>Организационные</h4><ul>
+  <li>Почему открыта новая роль — рост нагрузки или расширение команды?</li>
+  <li>Сколько человек в команде DevOps/ops сейчас?</li>
+  <li>Как устроено взаимодействие с разработкой?</li>
+  <li>Есть ли product owner / tech lead, с кем будете работать?</li>
+  <li>Какие ожидания на испытательный срок (3 мес)?</li>
+  <li>Какой бюджет на инфраструктуру и есть ли план роста?</li>
+</ul></div>
+
+<div class="card"><h4>Продуктовые</h4><ul>
+  <li>Какие регионы самые большие по трафику?</li>
+  <li>Есть ли планы по выходу на новые рынки?</li>
+  <li>Какие метрики бизнеса важны (DAU, retention, конверсия)?</li>
+  <li>Как часто происходят релизы (daily, weekly)?</li>
+</ul></div>
+
+<div class="card"><h4>Развитие</h4><ul>
+  <li>Какие технологии планируете внедрять в ближайший год?</li>
+  <li>Есть ли план перехода на Kubernetes или остаётесь на dedicated?</li>
+  <li>Как компания поддерживает обучение (конференции, курсы)?</li>
+  <li>Какие возможности роста внутри компании?</li>
+</ul></div>
+</div>
+
+<div class="kp">Вопросы показывают, что вы думаете не только о «настроить сервер», но и о бизнесе, масштабе, развитии. Это отличает senior от mid.</div>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- ═══════════════════ 21. CHECKLIST ═══════════════════ -->
+<section id="checklist">
+<h2>21. Чек-лист перед интервью</h2>
+
+<div class="card"><ul>
+  <li>✅ Я могу за 2–3 мин рассказать спич с мостом «sysadmin → DevOps/SRE → Engineer».</li>
+  <li>✅ Я понимаю и могу объяснить: Nginx upstream, SSL, WebSocket, rate limiting.</li>
+  <li>✅ Я знаю Linux глубоко: systemd, cgroups, networking, filesystem, troubleshooting.</li>
+  <li>✅ Я готов к вопросам по MongoDB (RS, sharding, backup, WiredTiger).</li>
+  <li>✅ Я понимаю ClickHouse (MergeTree, batch insert, TTL, replication).</li>
+  <li>✅ Я могу написать Bash/Python-скрипт для автоматизации.</li>
+  <li>✅ Я знаю GitHub Actions (или могу объяснить переход с GitLab CI).</li>
+  <li>✅ Я могу спроектировать архитектуру для DAU 500K multi-country.</li>
+  <li>✅ Я готов к сценариям инцидентов (5xx, MongoDB down, ClickHouse hang).</li>
+  <li>✅ У меня есть 5–10 сильных вопросов работодателю.</li>
+  <li>✅ Я говорю на языке бизнеса: uptime, latency, DAU, стоимость, надёжность.</li>
+  <li>✅ Я не выпендриваюсь K8s — показываю «инженера-практика».</li>
+</ul></div>
+
+<div class="note"><b>Главный посыл интервью:</b> «Я не K8s-архитектор, который ищет работу. Я инженер-практик с 20-летним Linux-фундаментом, который умеет настроить сервер руками, автоматизировать процесс, выстроить мониторинг и расследовать инцидент. Мне близок этот стек именно потому, что он честный и инженерный».</div>
+
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+</main>
+</div>
+
+<script>
+  const input=document.getElementById('search');
+  const count=document.getElementById('count');
+  const items=[...document.querySelectorAll('[data-search]')];
+  function applyFilter(){
+    const q=input.value.trim().toLowerCase();
+    let visible=0;
+    items.forEach(el=>{
+      const hit=!q||el.textContent.toLowerCase().includes(q);
+      el.classList.toggle('hide',!hit);
+      if(hit)visible++;
+    });
+    count.textContent=q?`совпадений: ${visible}`:'';
+  }
+  input.addEventListener('input',applyFilter);
+  const links=[...document.querySelectorAll('nav.toc a')];
+  const map=new Map(links.map(l=>[l.getAttribute('href').slice(1),l]));
+  const obs=new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        links.forEach(l=>l.classList.remove('active'));
+        const l=map.get(e.target.id); if(l)l.classList.add('active');
+      }
+    });
+  },{rootMargin:'-40% 0px -55% 0px'});
+  document.querySelectorAll('section').forEach(s=>obs.observe(s));
+</script>
+</body>
+</html>
