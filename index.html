@@ -830,6 +830,14 @@
             color: var(--text-muted); letter-spacing: 0.04em;
             position: relative;
             z-index: 1;
+            white-space: nowrap;
+        }
+        @media (max-width: 640px) {
+            .about-photo-caption {
+                font-size: clamp(0.58rem, 2.8vw, 0.7rem);
+                letter-spacing: 0.02em;
+                white-space: nowrap;
+            }
         }
         @media (max-width: 720px) {
             .about-layout { grid-template-columns: 1fr; justify-items: center; text-align: center; }
