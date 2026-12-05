@@ -1,59 +1,22 @@
-name: Restore full index
+name: Assemble index (DISABLED)
+# Permanently disabled: this workflow was overwriting the full modern index.html
+# with an outdated short version and destroying PDF carousel, animations, tiles.
 on:
   workflow_dispatch:
-  push:
-    paths:
-      - '.github/workflows/assemble-index.yml'
-      - 'scripts/patch_index.py'
+    inputs:
+      confirm:
+        description: 'Type ENABLE to run (default disabled)'
+        required: true
+        default: 'DISABLED'
 jobs:
-  restore:
+  noop:
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
     steps:
-      - uses: actions/checkout@v4
-
-      - name: Patch index.html
-        run: python3 scripts/patch_index.py
-
-      - name: Build circular avatar from existing photo
-        continue-on-error: true
+      - name: Refuse unless explicitly enabled
         run: |
-          python3 -m pip install --quiet pillow
-          python3 << 'PY'
-          from pathlib import Path
-          from PIL import Image, ImageDraw, ImageFilter
-
-          candidates = list(Path('.').glob('IMG_*.jpeg')) + list(Path('.').glob('IMG_*.jpg')) + list(Path('.').glob('IMG_*.png'))
-          if not candidates:
-              print('No source photo found, skip')
-              raise SystemExit(0)
-          src_path = candidates[0]
-          print('source', src_path)
-
-          print('SKIP avatar regen — photo-avatar-240.png is locked'); raise SystemExit(0)
-          im = Image.open(src_path).convert('RGBA')
-          w, h = im.size
-          side = min(w, h)
-          left = (w - side) // 2
-          top = max(0, (h - side) // 2 - int(side * 0.05))
-          im = im.crop((left, top, left + side, top + side)).resize((240, 240), Image.LANCZOS)
-          mask = Image.new('L', (240, 240), 0)
-          ImageDraw.Draw(mask).ellipse((0, 0, 239, 239), fill=255)
-          mask = mask.filter(ImageFilter.GaussianBlur(1))
-          out = Image.new('RGBA', (240, 240), (0, 0, 0, 0))
-          out.paste(im, (0, 0))
-          out.putalpha(mask)
-          out.save('photo-avatar-240.png', optimize=True)
-          print('avatar written', Path('photo-avatar-240.png').stat().st_size)
-          PY
-
-      - name: Commit and push
-        run: |
-          git config user.name "TopDevOps Bot"
-          git config user.email "forestplus@ya.ru"
-          git add index.html
-          # avatar is locked — do not regenerate or commit photo-avatar-240.png
-          git diff --staged --quiet && echo "No changes" && exit 0
-          git commit -m "feat: full homepage — notes search, profile photo, OG cache-buster"
-          git push
+          if [ "${{ github.event.inputs.confirm }}" != "ENABLE" ]; then
+            echo "Workflow is permanently disabled to protect index.html"
+            exit 0
+          fi
+          echo "Refusing to assemble — use manual edits only"
+          exit 1
