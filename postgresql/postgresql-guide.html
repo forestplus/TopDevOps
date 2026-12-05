@@ -51,7 +51,7 @@
 <link rel="stylesheet" href="../assets/notes.css">
 <meta name="theme-color" content="#050508">
 </head>
-<body>
+<body class="notes-article">
 <nav class="notes-topnav" aria-label="Site">
   <a href="https://t.me/TopDevOps" class="brand brand-tg" target="_blank" rel="noopener noreferrer" aria-label="Telegram @TopDevOps"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" width="18" height="18"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.15 1.568-.769 5.36-1.087 7.11-.134.78-.397 1.043-.66 1.07-.569.063-1.001-.375-1.552-.735-.864-.563-1.353-.912-2.192-1.46-1.027-.67-.361-1.038.225-1.64.153-.159 2.812-2.577 2.865-2.798.006-.027.013-.125-.047-.177-.06-.052-.148-.034-.212-.02-.091.024-1.532.972-4.324 2.857-.409.28-.778.418-1.108.411-.364-.009-1.064-.206-1.585-.375-.638-.208-1.145-.318-1.101-.674.023-.185.283-.374.778-.567 3.043-1.323 5.074-2.194 6.093-2.616 2.91-1.207 3.513-1.417 3.905-1.425z"/></svg>@TopDevOps</a>
   <div class="notes-topnav-links">
@@ -69,7 +69,27 @@
 <h1>PostgreSQL: команды, лайфхаки и администрирование</h1>
 <p class="lead">Основные команды psql, SQL и администрирование, резервное копирование, роли, производительность и полезные приёмы на одной странице</p>
 
-<h2>Подключение</h2>
+<div class="toc sticky-toc">
+  <h2>Содержание</h2>
+  <ol>
+    <li><a href="#подключение">Подключение</a></li>
+    <li><a href="#метакоманды-psql">Метакоманды psql</a></li>
+    <li><a href="#базы-данных-и-схема">Базы данных и схема</a></li>
+    <li><a href="#индексы">Индексы</a></li>
+    <li><a href="#данные-выборки-изменения-транзакции">Данные: выборки, изменения, транзакции</a></li>
+    <li><a href="#роли-и-права">Роли и права</a></li>
+    <li><a href="#резервное-копирование-и-восстановление">Резервное копирование и восстановление</a></li>
+    <li><a href="#производительность-и-диагностика">Производительность и диагностика</a></li>
+    <li><a href="#настройки-сервера">Настройки сервера</a></li>
+    <li><a href="#полезные-параметры">Полезные параметры</a></li>
+    <li><a href="#лайфхаки">Лайфхаки</a></li>
+    <li><a href="#работа-с-json">Работа с JSON</a></li>
+    <li><a href="#типичные-задачи-одной-командой">Типичные задачи одной командой</a></li>
+  </ol>
+</div>
+
+
+<h2 id="подключение">Подключение</h2>
 <table>
   <thead><tr><th>Команда</th><th>Вариант</th><th>Что делает</th></tr></thead>
   <tbody>
@@ -85,7 +105,7 @@
   </tbody>
 </table>
 
-<h2>Метакоманды psql</h2>
+<h2 id="метакоманды-psql">Метакоманды psql</h2>
 <p>Команды, начинающиеся с обратной косой черты, работают только в psql, а не в SQL.</p>
 <table>
   <thead><tr><th>Команда</th><th>Вариант</th><th>Что делает</th></tr></thead>
@@ -120,7 +140,7 @@
   </tbody>
 </table>
 
-<h2>Базы данных и схема</h2>
+<h2 id="базы-данных-и-схема">Базы данных и схема</h2>
 <table>
   <thead><tr><th>Команда</th><th>Вариант</th><th>Что делает</th></tr></thead>
   <tbody>
@@ -136,7 +156,7 @@
   </tbody>
 </table>
 
-<h2>Индексы</h2>
+<h2 id="индексы">Индексы</h2>
 <table>
   <thead><tr><th>Команда</th><th>Вариант</th><th>Что делает</th></tr></thead>
   <tbody>
@@ -150,7 +170,7 @@
   </tbody>
 </table>
 
-<h2>Данные: выборки, изменения, транзакции</h2>
+<h2 id="данные-выборки-изменения-транзакции">Данные: выборки, изменения, транзакции</h2>
 <table>
   <thead><tr><th>Команда</th><th>Вариант</th><th>Что делает</th></tr></thead>
   <tbody>
@@ -169,7 +189,7 @@
   </tbody>
 </table>
 
-<h2>Роли и права</h2>
+<h2 id="роли-и-права">Роли и права</h2>
 <table>
   <thead><tr><th>Команда</th><th>Вариант</th><th>Что делает</th></tr></thead>
   <tbody>
@@ -188,7 +208,7 @@
   </tbody>
 </table>
 
-<h2>Резервное копирование и восстановление</h2>
+<h2 id="резервное-копирование-и-восстановление">Резервное копирование и восстановление</h2>
 <table>
   <thead><tr><th>Команда</th><th>Вариант</th><th>Что делает</th></tr></thead>
   <tbody>
@@ -215,7 +235,7 @@ pg_restore -d appdb_check -j 4 appdb.dump
 psql -d appdb_check -At -c "SELECT count(*) FROM orders;"
 dropdb appdb_check</pre>
 
-<h2>Производительность и диагностика</h2>
+<h2 id="производительность-и-диагностика">Производительность и диагностика</h2>
 <table>
   <thead><tr><th>Задача</th><th>SQL</th></tr></thead>
   <tbody>
@@ -234,7 +254,7 @@ dropdb appdb_check</pre>
 </table>
 <p>Для последнего запроса нужно расширение <code>pg_stat_statements</code>: добавьте его в <code>shared_preload_libraries</code>, перезапустите сервер и выполните <code>CREATE EXTENSION pg_stat_statements;</code>.</p>
 
-<h2>Настройки сервера</h2>
+<h2 id="настройки-сервера">Настройки сервера</h2>
 <table>
   <thead><tr><th>Команда</th><th>Вариант</th><th>Что делает</th></tr></thead>
   <tbody>
@@ -249,7 +269,7 @@ dropdb appdb_check</pre>
   </tbody>
 </table>
 
-<h2>Полезные параметры</h2>
+<h2 id="полезные-параметры">Полезные параметры</h2>
 <table>
   <thead><tr><th>Параметр</th><th>Для чего</th></tr></thead>
   <tbody>
@@ -263,7 +283,7 @@ dropdb appdb_check</pre>
   </tbody>
 </table>
 
-<h2>Лайфхаки</h2>
+<h2 id="лайфхаки">Лайфхаки</h2>
 <ol class="tricks">
   <li><strong>Пароль без истории.</strong> Вместо <code>PGPASSWORD</code> в команде используйте файл <code>~/.pgpass</code> в формате <code>host:port:db:user:password</code> с правами <code>chmod 600</code>.</li>
   <li><strong>Проверить миграцию в транзакции.</strong> Оберните скрипт в <code>BEGIN;</code> и в конце выполните <code>ROLLBACK;</code>, пока не убедитесь, что всё работает. Или используйте <code>psql -1</code>.</li>
@@ -281,7 +301,7 @@ dropdb appdb_check</pre>
   <li><strong>Округление времени.</strong> <code>date_trunc('day', created_at)</code> группирует по суткам, <code>date_trunc('hour', ...)</code> по часам.</li>
 </ol>
 
-<h2>Работа с JSON</h2>
+<h2 id="работа-с-json">Работа с JSON</h2>
 <pre>-- Значение по ключу как текст
 SELECT payload-&gt;&gt;'email' FROM events;
 
@@ -294,7 +314,7 @@ SELECT * FROM events WHERE payload @&gt; '{"type": "signup"}';
 -- Развернуть массив в строки
 SELECT jsonb_array_elements_text(tags) FROM posts;</pre>
 
-<h2>Типичные задачи одной командой</h2>
+<h2 id="типичные-задачи-одной-командой">Типичные задачи одной командой</h2>
 <pre># Создать пользователя и базу для приложения
 psql -U postgres -c "CREATE ROLE app LOGIN PASSWORD 'secret';"
 psql -U postgres -c "CREATE DATABASE appdb OWNER app;"

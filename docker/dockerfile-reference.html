@@ -51,7 +51,7 @@
 <link rel="stylesheet" href="../assets/notes.css">
 <meta name="theme-color" content="#050508">
 </head>
-<body>
+<body class="notes-article">
 <nav class="notes-topnav" aria-label="Site">
   <a href="https://t.me/TopDevOps" class="brand brand-tg" target="_blank" rel="noopener noreferrer" aria-label="Telegram @TopDevOps"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" width="18" height="18"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.15 1.568-.769 5.36-1.087 7.11-.134.78-.397 1.043-.66 1.07-.569.063-1.001-.375-1.552-.735-.864-.563-1.353-.912-2.192-1.46-1.027-.67-.361-1.038.225-1.64.153-.159 2.812-2.577 2.865-2.798.006-.027.013-.125-.047-.177-.06-.052-.148-.034-.212-.02-.091.024-1.532.972-4.324 2.857-.409.28-.778.418-1.108.411-.364-.009-1.064-.206-1.585-.375-.638-.208-1.145-.318-1.101-.674.023-.185.283-.374.778-.567 3.043-1.323 5.074-2.194 6.093-2.616 2.91-1.207 3.513-1.417 3.905-1.425z"/></svg>@TopDevOps</a>
   <div class="notes-topnav-links">
@@ -69,7 +69,22 @@
 <h1>Dockerfile: справочник инструкций и значений</h1>
 <p class="lead">Что означает каждая инструкция, какие у неё значения и флаги, и как писать Dockerfile правильно</p>
 
-<h2>Общие правила</h2>
+<div class="toc sticky-toc">
+  <h2>Содержание</h2>
+  <ol>
+    <li><a href="#общие-правила">Общие правила</a></li>
+    <li><a href="#инструкции">Инструкции</a></li>
+    <li><a href="#формы-записи-exec-и-shell">Формы записи: exec и shell</a></li>
+    <li><a href="#флаги-инструкций">Флаги инструкций</a></li>
+    <li><a href="#значения-для-healthcheck">Значения для HEALTHCHECK</a></li>
+    <li><a href="#многоэтапная-сборка">Многоэтапная сборка</a></li>
+    <li><a href="#пример-хорошего-dockerfile-для-python">Пример хорошего Dockerfile для Python</a></li>
+    <li><a href="#dockerignore">.dockerignore</a></li>
+  </ol>
+</div>
+
+
+<h2 id="общие-правила">Общие правила</h2>
 <ul>
   <li>Инструкции пишутся в верхнем регистре по соглашению (<code>FROM</code>, <code>RUN</code>), но Docker их принимает в любом регистре.</li>
   <li>Каждая инструкция создаёт новый слой. Объединяйте связанные команды через <code>&amp;&amp;</code>, чтобы образ был меньше.</li>
@@ -77,7 +92,7 @@
   <li>Строка, начинающаяся с <code>#</code>, — комментарий. Длинную инструкцию можно переносить символом <code>\</code>.</li>
 </ul>
 
-<h2>Инструкции</h2>
+<h2 id="инструкции">Инструкции</h2>
 <table>
   <thead><tr><th>Инструкция</th><th>Назначение</th><th>Пример</th></tr></thead>
   <tbody>
@@ -102,14 +117,14 @@
   </tbody>
 </table>
 
-<h2>Формы записи: exec и shell</h2>
+<h2 id="формы-записи-exec-и-shell">Формы записи: exec и shell</h2>
 <p>У CMD, ENTRYPOINT и RUN есть два способа записи, и разница важна.</p>
 <ul>
   <li><strong>Exec-форма</strong> в виде JSON-массива: <code>CMD ["node", "server.js"]</code>. Процесс запускается напрямую, без оболочки, и получает сигналы остановки (SIGTERM) сам. Рекомендуемая форма.</li>
   <li><strong>Shell-форма</strong> без кавычек и скобок: <code>CMD node server.js</code>. Команда запускается через <code>/bin/sh -c</code>, и сигналы может получить оболочка, а не приложение. Подстановка переменных (<code>$HOME</code>) работает только в ней.</li>
 </ul>
 
-<h2>Флаги инструкций</h2>
+<h2 id="флаги-инструкций">Флаги инструкций</h2>
 <table>
   <thead><tr><th>Флаг</th><th>Где используется</th><th>Что делает</th></tr></thead>
   <tbody>
@@ -126,13 +141,13 @@
   </tbody>
 </table>
 
-<h2>Значения для HEALTHCHECK</h2>
+<h2 id="значения-для-healthcheck">Значения для HEALTHCHECK</h2>
 <p>Проверка выполняет команду, и её код возврата решает судьбу контейнера: <code>0</code> означает «здоров», <code>1</code> — «нездоров». Статусы видны в <code>docker ps</code> как <code>healthy</code>, <code>unhealthy</code> или <code>starting</code>.</p>
 <pre>HEALTHCHECK --interval=30s --timeout=3s --start-period=10s --retries=3 \
   CMD curl -f http://localhost:8080/health || exit 1</pre>
 <p>Если базовый образ не содержит curl, используйте wget или проверку через свой код.</p>
 
-<h2>Многоэтапная сборка</h2>
+<h2 id="многоэтапная-сборка">Многоэтапная сборка</h2>
 <p>Сборка в несколько этапов позволяет компилировать код с инструментами, а в итоговый образ копировать только результат. Образ становится меньше и безопаснее, потому что компиляторов в нём нет.</p>
 <pre>FROM golang:1.23 AS build
 WORKDIR /src
@@ -146,7 +161,7 @@ COPY --from=build /out/app /app
 USER nonroot:nonroot
 ENTRYPOINT ["/app"]</pre>
 
-<h2>Пример хорошего Dockerfile для Python</h2>
+<h2 id="пример-хорошего-dockerfile-для-python">Пример хорошего Dockerfile для Python</h2>
 <pre>FROM python:3.12-slim
 
 WORKDIR /app
@@ -164,7 +179,7 @@ USER 10001
 EXPOSE 8000
 CMD ["python", "-m", "uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]</pre>
 
-<h2>.dockerignore</h2>
+<h2 id="dockerignore">.dockerignore</h2>
 <p>Файл <code>.dockerignore</code> в корне контекста исключает ненужные файлы из сборки. Это ускоряет сборку и не даёт попасть в образ секретам и служебным папкам.</p>
 <pre>.git
 node_modules

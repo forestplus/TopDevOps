@@ -51,7 +51,7 @@
 <link rel="stylesheet" href="../assets/notes.css">
 <meta name="theme-color" content="#050508">
 </head>
-<body>
+<body class="notes-article">
 <nav class="notes-topnav" aria-label="Site">
   <a href="https://t.me/TopDevOps" class="brand brand-tg" target="_blank" rel="noopener noreferrer" aria-label="Telegram @TopDevOps"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" width="18" height="18"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.15 1.568-.769 5.36-1.087 7.11-.134.78-.397 1.043-.66 1.07-.569.063-1.001-.375-1.552-.735-.864-.563-1.353-.912-2.192-1.46-1.027-.67-.361-1.038.225-1.64.153-.159 2.812-2.577 2.865-2.798.006-.027.013-.125-.047-.177-.06-.052-.148-.034-.212-.02-.091.024-1.532.972-4.324 2.857-.409.28-.778.418-1.108.411-.364-.009-1.064-.206-1.585-.375-.638-.208-1.145-.318-1.101-.674.023-.185.283-.374.778-.567 3.043-1.323 5.074-2.194 6.093-2.616 2.91-1.207 3.513-1.417 3.905-1.425z"/></svg>@TopDevOps</a>
   <div class="notes-topnav-links">
@@ -65,13 +65,27 @@
 </nav>
 
 
+
+<div class="wrap">
 <h1>2. Kubernetes: диагностика сети, сервисов и хранилища</h1>
 <p class="subtitle">(Шпаргалка по типовым проблемам Service, DNS, Ingress и PVC)</p>
+
+<div class="toc sticky-toc">
+  <h2>Содержание</h2>
+  <ol>
+    <li><a href="#1-порядок-диагностики-сетевой-проблемы">1. Порядок диагностики сетевой проблемы</a></li>
+    <li><a href="#2-полезные-команды">2. Полезные команды</a></li>
+    <li><a href="#3-топ-типовых-проблем-сети-и-хранилища">3. Топ типовых проблем сети и хранилища</a></li>
+    <li><a href="#4-пример-корректная-readiness-probe">4. Пример: корректная readiness probe</a></li>
+    <li><a href="#5-лучшие-практики">5. Лучшие практики</a></li>
+  </ol>
+</div>
+
 
 <div class="grid">
 
   <div class="card">
-    <h2>1. Порядок диагностики сетевой проблемы</h2>
+    <h2 id="1-порядок-диагностики-сетевой-проблемы">1. Порядок диагностики сетевой проблемы</h2>
     <ul class="flow">
       <li><span class="step">Проверить Service</span> <span class="cmt"><code>kubectl get svc -n &lt;ns&gt;</code></span></li>
       <li><span class="step">Проверить Endpoints</span> <span class="cmt"><code>kubectl get endpoints &lt;svc&gt; -n &lt;ns&gt;</code></span></li>
@@ -83,7 +97,7 @@
   </div>
 
   <div class="card">
-    <h2>2. Полезные команды</h2>
+    <h2 id="2-полезные-команды">2. Полезные команды</h2>
     <ul class="cmds">
       <li><code>kubectl describe svc &lt;svc&gt; -n &lt;ns&gt;</code><br><span class="cmt">порты, selector и связанные endpoints</span></li>
       <li><code>kubectl get endpointslices -l kubernetes.io/service-name=&lt;svc&gt;</code><br><span class="cmt">реальные IP подов за сервисом</span></li>
@@ -97,7 +111,7 @@
   </div>
 
   <div class="card wide">
-    <h2>3. Топ типовых проблем сети и хранилища</h2>
+    <h2 id="3-топ-типовых-проблем-сети-и-хранилища">3. Топ типовых проблем сети и хранилища</h2>
     <table>
       <thead>
         <tr><th>Симптом</th><th>Возможные причины</th><th>Как проверить</th><th>Исправление</th></tr>
@@ -156,7 +170,7 @@
   </div>
 
   <div class="card">
-    <h2>4. Пример: корректная readiness probe</h2>
+    <h2 id="4-пример-корректная-readiness-probe">4. Пример: корректная readiness probe</h2>
     <pre class="code"><span class="k">readinessProbe:</span>
   <span class="k">httpGet:</span>
     <span class="k">path:</span> /healthz
@@ -168,7 +182,7 @@
   </div>
 
   <div class="card">
-    <h2>5. Лучшие практики</h2>
+    <h2 id="5-лучшие-практики">5. Лучшие практики</h2>
     <ul class="best">
       <li>Всегда задавайте readiness probe, иначе трафик пойдёт на неготовые поды</li>
       <li>Используйте единые labels и проверяйте их в selector сервиса</li>
@@ -178,6 +192,7 @@
     </ul>
   </div>
 
+</div>
 </div>
 <div class="notes-footer">
   <a href="/#notes">← Все заметки</a> ·

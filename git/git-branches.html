@@ -51,7 +51,7 @@
 <link rel="stylesheet" href="../assets/notes.css">
 <meta name="theme-color" content="#050508">
 </head>
-<body>
+<body class="notes-article">
 <nav class="notes-topnav" aria-label="Site">
   <a href="https://t.me/TopDevOps" class="brand brand-tg" target="_blank" rel="noopener noreferrer" aria-label="Telegram @TopDevOps"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" width="18" height="18"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.15 1.568-.769 5.36-1.087 7.11-.134.78-.397 1.043-.66 1.07-.569.063-1.001-.375-1.552-.735-.864-.563-1.353-.912-2.192-1.46-1.027-.67-.361-1.038.225-1.64.153-.159 2.812-2.577 2.865-2.798.006-.027.013-.125-.047-.177-.06-.052-.148-.034-.212-.02-.091.024-1.532.972-4.324 2.857-.409.28-.778.418-1.108.411-.364-.009-1.064-.206-1.585-.375-.638-.208-1.145-.318-1.101-.674.023-.185.283-.374.778-.567 3.043-1.323 5.074-2.194 6.093-2.616 2.91-1.207 3.513-1.417 3.905-1.425z"/></svg>@TopDevOps</a>
   <div class="notes-topnav-links">
@@ -69,7 +69,21 @@
 <h1>Git: ветки, слияние, rebase и stash</h1>
 <p class="lead">Вторая часть гида: работа с ветками, объединение изменений, конфликты, перенос коммитов и временное хранение правок</p>
 
-<h2>Ветки</h2>
+<div class="toc sticky-toc">
+  <h2>Содержание</h2>
+  <ol>
+    <li><a href="#ветки">Ветки</a></li>
+    <li><a href="#слияние-merge">Слияние: merge</a></li>
+    <li><a href="#перенос-изменений-rebase">Перенос изменений: rebase</a></li>
+    <li><a href="#перенос-отдельных-коммитов-cherry-pick">Перенос отдельных коммитов: cherry-pick</a></li>
+    <li><a href="#временное-хранение-stash">Временное хранение: stash</a></li>
+    <li><a href="#теги">Теги</a></li>
+    <li><a href="#типичный-рабочий-цикл">Типичный рабочий цикл</a></li>
+  </ol>
+</div>
+
+
+<h2 id="ветки">Ветки</h2>
 <table>
   <thead><tr><th>Команда</th><th>Вариант</th><th>Что делает</th></tr></thead>
   <tbody>
@@ -95,7 +109,7 @@
   </tbody>
 </table>
 
-<h2>Слияние: merge</h2>
+<h2 id="слияние-merge">Слияние: merge</h2>
 <table>
   <thead><tr><th>Команда</th><th>Вариант</th><th>Что делает</th></tr></thead>
   <tbody>
@@ -135,7 +149,7 @@ git checkout --ours app.py      # наша
 git checkout --theirs app.py    # их</pre>
 <p>Инструменты для сложных конфликтов: <code>git mergetool</code> откроет настроенную программу слияния. Для настройки используйте <code>git config --global merge.tool vimdiff</code> или другой редактор.</p>
 
-<h2>Перенос изменений: rebase</h2>
+<h2 id="перенос-изменений-rebase">Перенос изменений: rebase</h2>
 <table>
   <thead><tr><th>Команда</th><th>Вариант</th><th>Что делает</th></tr></thead>
   <tbody>
@@ -168,7 +182,7 @@ git checkout --theirs app.py    # их</pre>
   Rebase переписывает историю: коммиты получают новые хэши. Не делайте rebase веток, которые уже опубликованы и с которыми работают другие люди. Для общей ветки используйте merge. После rebase опубликованной ветки потребуется <code>git push --force-with-lease</code>, и коллеги должны будут синхронизироваться заново.
 </div>
 
-<h2>Перенос отдельных коммитов: cherry-pick</h2>
+<h2 id="перенос-отдельных-коммитов-cherry-pick">Перенос отдельных коммитов: cherry-pick</h2>
 <table>
   <thead><tr><th>Команда</th><th>Вариант</th><th>Что делает</th></tr></thead>
   <tbody>
@@ -181,7 +195,7 @@ git checkout --theirs app.py    # их</pre>
   </tbody>
 </table>
 
-<h2>Временное хранение: stash</h2>
+<h2 id="временное-хранение-stash">Временное хранение: stash</h2>
 <table>
   <thead><tr><th>Команда</th><th>Вариант</th><th>Что делает</th></tr></thead>
   <tbody>
@@ -199,7 +213,7 @@ git checkout --theirs app.py    # их</pre>
   </tbody>
 </table>
 
-<h2>Теги</h2>
+<h2 id="теги">Теги</h2>
 <table>
   <thead><tr><th>Команда</th><th>Вариант</th><th>Что делает</th></tr></thead>
   <tbody>
@@ -213,7 +227,7 @@ git checkout --theirs app.py    # их</pre>
   </tbody>
 </table>
 
-<h2>Типичный рабочий цикл</h2>
+<h2 id="типичный-рабочий-цикл">Типичный рабочий цикл</h2>
 <pre># Новая фича от актуальной main
 git switch main
 git pull --rebase origin main

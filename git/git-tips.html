@@ -51,7 +51,7 @@
 <link rel="stylesheet" href="../assets/notes.css">
 <meta name="theme-color" content="#050508">
 </head>
-<body>
+<body class="notes-article">
 <nav class="notes-topnav" aria-label="Site">
   <a href="https://t.me/TopDevOps" class="brand brand-tg" target="_blank" rel="noopener noreferrer" aria-label="Telegram @TopDevOps"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" width="18" height="18"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.15 1.568-.769 5.36-1.087 7.11-.134.78-.397 1.043-.66 1.07-.569.063-1.001-.375-1.552-.735-.864-.563-1.353-.912-2.192-1.46-1.027-.67-.361-1.038.225-1.64.153-.159 2.812-2.577 2.865-2.798.006-.027.013-.125-.047-.177-.06-.052-.148-.034-.212-.02-.091.024-1.532.972-4.324 2.857-.409.28-.778.418-1.108.411-.364-.009-1.064-.206-1.585-.375-.638-.208-1.145-.318-1.101-.674.023-.185.283-.374.778-.567 3.043-1.323 5.074-2.194 6.093-2.616 2.91-1.207 3.513-1.417 3.905-1.425z"/></svg>@TopDevOps</a>
   <div class="notes-topnav-links">
@@ -69,7 +69,22 @@
 <h1>Git: полезные настройки, алиасы и типичные проблемы</h1>
 <p class="lead">Пятая часть гида: ускорение работы, лайфхаки, инструменты и разбор ситуаций, с которыми сталкиваются почти все</p>
 
-<h2>Полезные настройки</h2>
+<div class="toc sticky-toc">
+  <h2>Содержание</h2>
+  <ol>
+    <li><a href="#полезные-настройки">Полезные настройки</a></li>
+    <li><a href="#алиасы-короткие-команды">Алиасы: короткие команды</a></li>
+    <li><a href="#вывод-истории-форматы">Вывод истории: форматы</a></li>
+    <li><a href="#worktree-несколько-рабочих-папок-одного-репозитория">Worktree: несколько рабочих папок одного репозитория</a></li>
+    <li><a href="#хуки">Хуки</a></li>
+    <li><a href="#gitignore">.gitignore</a></li>
+    <li><a href="#решение-типичных-проблем">Решение типичных проблем</a></li>
+    <li><a href="#чек-лист-перед-коммитом-и-пушем">Чек-лист перед коммитом и пушем</a></li>
+  </ol>
+</div>
+
+
+<h2 id="полезные-настройки">Полезные настройки</h2>
 <pre># Цвета и удобный вид
 git config --global color.ui auto
 git config --global core.pager "less -FRX"
@@ -98,7 +113,7 @@ git config --global init.defaultBranch main
 git config --global user.signingkey ВАШ_КЛЮЧ
 git config --global commit.gpgsign true</pre>
 
-<h2>Алиасы: короткие команды</h2>
+<h2 id="алиасы-короткие-команды">Алиасы: короткие команды</h2>
 <pre>git config --global alias.st "status -sb"
 git config --global alias.co "switch"
 git config --global alias.br "branch -vv"
@@ -110,7 +125,7 @@ git config --global alias.amend "commit --amend --no-edit"
 git config --global alias.wip "!git add -A &amp;&amp; git commit -m 'WIP'"</pre>
 <p>После этого <code>git st</code>, <code>git lg</code> и <code>git undo</code> работают как обычные команды. Восклицательный знак в начале делает алиас запуском внешней команды через оболочку.</p>
 
-<h2>Вывод истории: форматы</h2>
+<h2 id="вывод-истории-форматы">Вывод истории: форматы</h2>
 <table>
   <thead><tr><th>Команда</th><th>Вариант</th><th>Что делает</th></tr></thead>
   <tbody>
@@ -126,7 +141,7 @@ git config --global alias.wip "!git add -A &amp;&amp; git commit -m 'WIP'"</pre>
   </tbody>
 </table>
 
-<h2>Worktree: несколько рабочих папок одного репозитория</h2>
+<h2 id="worktree-несколько-рабочих-папок-одного-репозитория">Worktree: несколько рабочих папок одного репозитория</h2>
 <p>Если нужно срочно поправить ветку, не сохраняя текущую работу, создайте отдельную рабочую папку.</p>
 <pre>git worktree add ../hotfix hotfix/login       # новая папка на существующей ветке
 git worktree add -b feat/new ../feat-new main # новая ветка в новой папке
@@ -134,7 +149,7 @@ git worktree list                             # все рабочие папки
 git worktree remove ../hotfix                 # удалить папку (ветка остаётся)
 git worktree prune                            # очистить записи о пропавших папках</pre>
 
-<h2>Хуки</h2>
+<h2 id="хуки">Хуки</h2>
 <p>Хуки — скрипты в папке <code>.git/hooks/</code>, которые Git запускает на разных этапах. Для совместной работы их лучше хранить в репозитории и подключать через <code>core.hooksPath</code>.</p>
 <table>
   <thead><tr><th>Хук</th><th>Когда запускается</th></tr></thead>
@@ -157,7 +172,7 @@ EOF
 chmod +x .githooks/pre-commit
 git config core.hooksPath .githooks</pre>
 
-<h2>.gitignore</h2>
+<h2 id="gitignore">.gitignore</h2>
 <pre># Игнорировать сборочные артефакты
 build/
 dist/
@@ -185,7 +200,7 @@ secrets/
   </tbody>
 </table>
 
-<h2>Решение типичных проблем</h2>
+<h2 id="решение-типичных-проблем">Решение типичных проблем</h2>
 
 <h3>1. Случайно закоммитил пароль или ключ</h3>
 <pre># Если не отправлял: убрать из последнего коммита
@@ -235,7 +250,7 @@ git clone --filter=blob:none URL      # частичный клон</pre>
 <h3>8. Файлы не добавляются в индекс, хотя не в .gitignore</h3>
 <p>Проверьте, не попадают ли они под правило в глобальном <code>core.excludesFile</code>: <code>git config --get core.excludesFile</code> и <code>git check-ignore -v путь</code>.</p>
 
-<h2>Чек-лист перед коммитом и пушем</h2>
+<h2 id="чек-лист-перед-коммитом-и-пушем">Чек-лист перед коммитом и пушем</h2>
 <pre>git status -sb                 # что изменено и куда отстаём
 git diff --staged             # что войдёт в коммит
 git log --oneline -3          # последние коммиты для контекста

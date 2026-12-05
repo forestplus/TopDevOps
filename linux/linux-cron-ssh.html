@@ -51,7 +51,7 @@
 <link rel="stylesheet" href="../assets/notes.css">
 <meta name="theme-color" content="#050508">
 </head>
-<body>
+<body class="notes-article">
 <nav class="notes-topnav" aria-label="Site">
   <a href="https://t.me/TopDevOps" class="brand brand-tg" target="_blank" rel="noopener noreferrer" aria-label="Telegram @TopDevOps"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" width="18" height="18"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.15 1.568-.769 5.36-1.087 7.11-.134.78-.397 1.043-.66 1.07-.569.063-1.001-.375-1.552-.735-.864-.563-1.353-.912-2.192-1.46-1.027-.67-.361-1.038.225-1.64.153-.159 2.812-2.577 2.865-2.798.006-.027.013-.125-.047-.177-.06-.052-.148-.034-.212-.02-.091.024-1.532.972-4.324 2.857-.409.28-.778.418-1.108.411-.364-.009-1.064-.206-1.585-.375-.638-.208-1.145-.318-1.101-.674.023-.185.283-.374.778-.567 3.043-1.323 5.074-2.194 6.093-2.616 2.91-1.207 3.513-1.417 3.905-1.425z"/></svg>@TopDevOps</a>
   <div class="notes-topnav-links">
@@ -69,7 +69,23 @@
 <h1>Linux: расписание задач и SSH</h1>
 <p class="lead">Cron, at и systemd-таймеры, а также ключи, конфигурация, туннели и удалённое выполнение команд по SSH</p>
 
-<h2>Cron: синтаксис расписания</h2>
+<div class="toc sticky-toc">
+  <h2>Содержание</h2>
+  <ol>
+    <li><a href="#cron-синтаксис-расписания">Cron: синтаксис расписания</a></li>
+    <li><a href="#управление-crontab">Управление crontab</a></li>
+    <li><a href="#at-и-systemd-таймеры">at и systemd-таймеры</a></li>
+    <li><a href="#ssh-ключи">SSH: ключи</a></li>
+    <li><a href="#ssh-подключение-и-команды">SSH: подключение и команды</a></li>
+    <li><a href="#ssh-туннели">SSH: туннели</a></li>
+    <li><a href="#конфигурация-sshconfig">Конфигурация ~/.ssh/config</a></li>
+    <li><a href="#права-и-безопасность">Права и безопасность</a></li>
+    <li><a href="#пример-защищённый-туннель-к-базе-через-bastion">Пример: защищённый туннель к базе через bastion</a></li>
+  </ol>
+</div>
+
+
+<h2 id="cron-синтаксис-расписания">Cron: синтаксис расписания</h2>
 <pre># минута(0-59)  час(0-23)  день(1-31)  месяц(1-12)  день_недели(0-7, 0 и 7 — воскресенье)
   *             *           *           *            *        команда</pre>
 <table>
@@ -88,7 +104,7 @@
   </tbody>
 </table>
 
-<h2>Управление crontab</h2>
+<h2 id="управление-crontab">Управление crontab</h2>
 <table>
   <thead><tr><th>Команда</th><th>Вариант</th><th>Что делает</th></tr></thead>
   <tbody>
@@ -121,7 +137,7 @@ MAILTO=""</pre>
   В cron окружение почти пустое: нет вашего PATH и переменных из ~/.bashrc. Указывайте полные пути к программам (например, <code>/usr/bin/python3</code>) и перенаправляйте вывод в файл, иначе ошибки уйдут на почту или потеряются.
 </div>
 
-<h2>at и systemd-таймеры</h2>
+<h2 id="at-и-systemd-таймеры">at и systemd-таймеры</h2>
 <table>
   <thead><tr><th>Команда</th><th>Вариант</th><th>Что делает</th></tr></thead>
   <tbody>
@@ -135,7 +151,7 @@ MAILTO=""</pre>
   </tbody>
 </table>
 
-<h2>SSH: ключи</h2>
+<h2 id="ssh-ключи">SSH: ключи</h2>
 <table>
   <thead><tr><th>Команда</th><th>Вариант</th><th>Что делает</th></tr></thead>
   <tbody>
@@ -154,7 +170,7 @@ MAILTO=""</pre>
   </tbody>
 </table>
 
-<h2>SSH: подключение и команды</h2>
+<h2 id="ssh-подключение-и-команды">SSH: подключение и команды</h2>
 <table>
   <thead><tr><th>Команда</th><th>Вариант</th><th>Что делает</th></tr></thead>
   <tbody>
@@ -173,7 +189,7 @@ MAILTO=""</pre>
   </tbody>
 </table>
 
-<h2>SSH: туннели</h2>
+<h2 id="ssh-туннели">SSH: туннели</h2>
 <table>
   <thead><tr><th>Команда</th><th>Вариант</th><th>Что делает</th></tr></thead>
   <tbody>
@@ -184,7 +200,7 @@ MAILTO=""</pre>
   </tbody>
 </table>
 
-<h2>Конфигурация ~/.ssh/config</h2>
+<h2 id="конфигурация-sshconfig">Конфигурация ~/.ssh/config</h2>
 <pre>Host web
     HostName 10.0.0.12
     User deploy
@@ -204,7 +220,7 @@ Host bastion
     ServerAliveCountMax 3</pre>
 <p>После этого достаточно <code>ssh web</code> или <code>ssh db</code>, а <code>scp file db:/tmp/</code> тоже работает через ProxyJump.</p>
 
-<h2>Права и безопасность</h2>
+<h2 id="права-и-безопасность">Права и безопасность</h2>
 <table>
   <thead><tr><th>Команда</th><th>Вариант</th><th>Что делает</th></tr></thead>
   <tbody>
@@ -219,7 +235,7 @@ Host bastion
   </tbody>
 </table>
 
-<h2>Пример: защищённый туннель к базе через bastion</h2>
+<h2 id="пример-защищённый-туннель-к-базе-через-bastion">Пример: защищённый туннель к базе через bastion</h2>
 <pre># Поднять туннель в фоне: локальный порт 15432 ведёт на базу
 ssh -f -N -L 15432:10.0.1.5:5432 ivan@bastion.example.com
 
