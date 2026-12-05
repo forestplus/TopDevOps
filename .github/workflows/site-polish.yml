@@ -50,6 +50,7 @@ jobs:
           out = Image.new('RGBA', (240, 240), (0, 0, 0, 0))
           out.paste(av, (0, 0))
           out.putalpha(mask)
+          print('SKIP locked avatar'); raise SystemExit(0)
           out.save('photo-avatar-240.png', optimize=True)
 
           face.convert('RGB').resize((200, 200), Image.LANCZOS).save(
@@ -177,7 +178,8 @@ jobs:
           git config user.email "forestplus@ya.ru"
           git add assets/notes.css scripts/unify_notes.py || true
           git add $(find . -name '*.html' -not -path './new/*' -not -path './archive/*' -not -path './backups/*' -not -path './.git/*' | head -80) || true
-          git add photo-avatar-240.png photo-resume.jpg resume.pdf resume_en.pdf 2>/dev/null || true
+          # do not commit locked avatar
+          git add photo-resume.jpg resume.pdf resume_en.pdf 2>/dev/null || true
           git status --short | head -50
           git diff --staged --quiet && echo "No changes" && exit 0
           git commit -m "feat: unified notes theme, avatar, resumes with photo"

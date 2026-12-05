@@ -1,0 +1,4 @@
+photo-avatar-240.png and photo-avatar.png are LOCKED.
+Source of truth: photo-full.jpg (studio portrait).
+Do NOT regenerate or overwrite these files in CI workflows.
+Regenerate only manually from photo-full.jpg when the user explicitly asks.
