@@ -48,9 +48,9 @@
   "image": "https://topdevops.pro/og-image.png"
 }
 </script>
-<link rel="stylesheet" href="../assets/notes.css?v=20261206b">
+<link rel="stylesheet" href="../assets/notes.css?v=20261206c">
 <meta name="theme-color" content="#050508">
-<script defer src="../assets/notes.js?v=20261206b"></script>
+<script defer src="../assets/notes.js?v=20261206c"></script>
 </head>
 <body class="notes-article">
 <nav class="notes-topnav" aria-label="Site">
@@ -66,24 +66,9 @@
 </nav>
 
 <div class="wrap">
-
-<h1>Linux: диски, разделы, файловые системы и монтирование</h1>
-<p class="lead">Просмотр дисков, создание разделов и файловых систем, монтирование, fstab, место на диске и swap</p>
-
-<div class="toc sticky-toc">
-  <h2>Содержание</h2>
-  <ol>
-    <li><a href="#просмотр-устройств">Просмотр устройств</a></li>
-    <li><a href="#разделы-и-файловые-системы">Разделы и файловые системы</a></li>
-    <li><a href="#монтирование">Монтирование</a></li>
-    <li><a href="#etcfstab">/etc/fstab</a></li>
-    <li><a href="#место-на-диске">Место на диске</a></li>
-    <li><a href="#swap-и-память">Swap и память</a></li>
-    <li><a href="#lvm">LVM</a></li>
-    <li><a href="#пример-новый-диск-под-данные">Пример: новый диск под данные</a></li>
-  </ol>
-</div>
-
+  <div class="notes-main">
+    <h1>Linux: диски, разделы, файловые системы и монтирование</h1>
+    <p class="lead">Просмотр дисков, создание разделов и файловых систем, монтирование, fstab, место на диске и swap</p>
 
 <h2 id="просмотр-устройств">Просмотр устройств</h2>
 <table>
@@ -222,14 +207,26 @@ sudo mount -a && df -hT /data</pre>
 
 <div class="tip">
   Для дисков с данными добавляйте в fstab опцию <code>nofail</code>: если диск не подключён, система всё равно загрузится. А для SSD полезна опция <code>noatime</code>, которая снижает лишние записи.
-</div>
+  </div>
 
+  <div class="toc sticky-toc">
+  <h2>Содержание</h2>
+  <ol>
+    <li><a href="#просмотр-устройств">Просмотр устройств</a></li>
+    <li><a href="#разделы-и-файловые-системы">Разделы и файловые системы</a></li>
+    <li><a href="#монтирование">Монтирование</a></li>
+    <li><a href="#etcfstab">/etc/fstab</a></li>
+    <li><a href="#место-на-диске">Место на диске</a></li>
+    <li><a href="#swap-и-память">Swap и память</a></li>
+    <li><a href="#lvm">LVM</a></li>
+    <li><a href="#пример-новый-диск-под-данные">Пример: новый диск под данные</a></li>
+  </ol>
+</div>
 </div>
 <div class="notes-footer">
   <a href="/#notes">← Все заметки</a> ·
   <a href="/">topdevops.pro</a> ·
   Дмитрий Парамонов
 </div>
-
 </body>
 </html>

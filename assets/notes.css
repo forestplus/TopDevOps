@@ -342,7 +342,7 @@ body.notes-article .toc.sticky-toc a.is-active {
   border-radius: 0 6px 6px 0;
 }
 
-/* Desktop: content + sticky right status TOC */
+/* Desktop: main column + sticky right TOC status */
 @media (min-width: 960px) {
   body.notes-article .wrap {
     max-width: 1180px;
@@ -354,13 +354,18 @@ body.notes-article .toc.sticky-toc a.is-active {
     padding-left: 1.25rem;
     padding-right: 1.25rem;
   }
-  body.notes-article .wrap > :not(.toc) {
+  body.notes-article .wrap > .notes-main {
+    grid-column: 1;
+    min-width: 0;
+  }
+  /* fallback if page has no notes-main wrapper yet */
+  body.notes-article .wrap > :not(.toc):not(.notes-main) {
     grid-column: 1;
     min-width: 0;
   }
   body.notes-article .wrap > .toc.sticky-toc {
     grid-column: 2 !important;
-    grid-row: 1 / span 200 !important;
+    grid-row: 1 !important;
     position: sticky !important;
     top: 4.25rem;
     align-self: start;

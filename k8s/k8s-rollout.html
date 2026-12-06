@@ -48,9 +48,9 @@
   "image": "https://topdevops.pro/og-image.png"
 }
 </script>
-<link rel="stylesheet" href="../assets/notes.css?v=20261206b">
+<link rel="stylesheet" href="../assets/notes.css?v=20261206c">
 <meta name="theme-color" content="#050508">
-<script defer src="../assets/notes.js?v=20261206b"></script>
+<script defer src="../assets/notes.js?v=20261206c"></script>
 </head>
 <body class="notes-article">
 <nav class="notes-topnav" aria-label="Site">
@@ -67,19 +67,11 @@
 
 <div class="wrap">
 
+<div class="notes-main">
 <h1>Kubernetes: обновление, масштабирование и откат Deployment</h1>
 <p class="lead">Как выкатить новую версию, посмотреть историю и быстро откатиться</p>
 
-<div class="toc sticky-toc">
-  <h2>Содержание</h2>
-  <ol>
-    <li><a href="#как-работает-обновление">Как работает обновление</a></li>
-    <li><a href="#основные-команды">Основные команды</a></li>
-    <li><a href="#пошаговый-сценарий-выкатки">Пошаговый сценарий выкатки</a></li>
-    <li><a href="#типичные-проблемы">Типичные проблемы</a></li>
-    <li><a href="#рекомендации">Рекомендации</a></li>
-  </ol>
-</div>
+
 
 
 <h2 id="как-работает-обновление">Как работает обновление</h2>
@@ -146,7 +138,18 @@
   <li>Для критичных сервисов ставьте <code>maxUnavailable: 0</code> и проверяйте <code>rollout status</code> в CI/CD.</li>
   <li>Выставляйте <code>revisionHistoryLimit</code>, чтобы не копить сотни старых ReplicaSet.</li>
 </ul>
+</div>
 
+<div class="toc sticky-toc">
+  <h2>Содержание</h2>
+  <ol>
+    <li><a href="#как-работает-обновление">Как работает обновление</a></li>
+    <li><a href="#основные-команды">Основные команды</a></li>
+    <li><a href="#пошаговый-сценарий-выкатки">Пошаговый сценарий выкатки</a></li>
+    <li><a href="#типичные-проблемы">Типичные проблемы</a></li>
+    <li><a href="#рекомендации">Рекомендации</a></li>
+  </ol>
+</div>
 </div>
 <div class="notes-footer">
   <a href="/#notes">← Все заметки</a> ·

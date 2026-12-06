@@ -48,9 +48,9 @@
   "image": "https://topdevops.pro/og-image.png"
 }
 </script>
-<link rel="stylesheet" href="../assets/notes.css?v=20261206b">
+<link rel="stylesheet" href="../assets/notes.css?v=20261206c">
 <meta name="theme-color" content="#050508">
-<script defer src="../assets/notes.js?v=20261206b"></script>
+<script defer src="../assets/notes.js?v=20261206c"></script>
 </head>
 <body class="notes-article">
 <nav class="notes-topnav" aria-label="Site">
@@ -66,25 +66,9 @@
 </nav>
 
 <div class="wrap">
-
-<h1>Linux: пользователи, группы и sudo</h1>
-<p class="lead">Создание, изменение и удаление учётных записей и групп, права администратора и контроль сессий</p>
-
-<div class="toc sticky-toc">
-  <h2>Содержание</h2>
-  <ol>
-    <li><a href="#создание-пользователя">Создание пользователя</a></li>
-    <li><a href="#пароли-и-блокировка">Пароли и блокировка</a></li>
-    <li><a href="#изменение-пользователя">Изменение пользователя</a></li>
-    <li><a href="#удаление-пользователя">Удаление пользователя</a></li>
-    <li><a href="#группы">Группы</a></li>
-    <li><a href="#просмотр-и-поиск">Просмотр и поиск</a></li>
-    <li><a href="#переключение-пользователя-и-sudo">Переключение пользователя и sudo</a></li>
-    <li><a href="#сессии-и-журналы-входа">Сессии и журналы входа</a></li>
-    <li><a href="#где-хранятся-данные">Где хранятся данные</a></li>
-  </ol>
-</div>
-
+  <div class="notes-main">
+    <h1>Linux: пользователи, группы и sudo</h1>
+    <p class="lead">Создание, изменение и удаление учётных записей и групп, права администратора и контроль сессий</p>
 
 <h2 id="создание-пользователя">Создание пользователя</h2>
 <table>
@@ -234,14 +218,27 @@ ivan ALL=(root) NOPASSWD: /usr/bin/systemctl restart nginx
 
 <div class="tip">
   Для доступа к сервисам удобнее создавать группы по ролям (например, <code>www-data</code>, <code>deploy</code>) и добавлять в них пользователей, а не выдавать права каждому файлу отдельно.
-</div>
+  </div>
 
+  <div class="toc sticky-toc">
+  <h2>Содержание</h2>
+  <ol>
+    <li><a href="#создание-пользователя">Создание пользователя</a></li>
+    <li><a href="#пароли-и-блокировка">Пароли и блокировка</a></li>
+    <li><a href="#изменение-пользователя">Изменение пользователя</a></li>
+    <li><a href="#удаление-пользователя">Удаление пользователя</a></li>
+    <li><a href="#группы">Группы</a></li>
+    <li><a href="#просмотр-и-поиск">Просмотр и поиск</a></li>
+    <li><a href="#переключение-пользователя-и-sudo">Переключение пользователя и sudo</a></li>
+    <li><a href="#сессии-и-журналы-входа">Сессии и журналы входа</a></li>
+    <li><a href="#где-хранятся-данные">Где хранятся данные</a></li>
+  </ol>
+</div>
 </div>
 <div class="notes-footer">
   <a href="/#notes">← Все заметки</a> ·
   <a href="/">topdevops.pro</a> ·
   Дмитрий Парамонов
 </div>
-
 </body>
 </html>

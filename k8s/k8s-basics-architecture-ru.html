@@ -48,9 +48,9 @@
   "image": "https://topdevops.pro/og-image.png"
 }
 </script>
-<link rel="stylesheet" href="../assets/notes.css?v=20261206b">
+<link rel="stylesheet" href="../assets/notes.css?v=20261206c">
 <meta name="theme-color" content="#050508">
-<script defer src="../assets/notes.js?v=20261206b"></script>
+<script defer src="../assets/notes.js?v=20261206c"></script>
 </head>
 <body class="notes-article">
 <nav class="notes-topnav" aria-label="Site">
@@ -67,30 +67,11 @@
 
 <div class="wrap">
 
+<div class="notes-main">
 <h1 id="top">K8s: основы, архитектура и компоненты</h1>
 <p class="lead">Что такое Kubernetes, из чего он состоит и как его установить</p>
 
-<div class="toc sticky-toc">
-  <h2 id="содержание">Содержание</h2>
-  <ol>
-    <li><a href="#s1">Что такое Kubernetes простыми словами</a></li>
-    <li><a href="#s2">Зачем он нужен: проблема без него</a></li>
-    <li><a href="#s3">Базовые понятия</a></li>
-    <li><a href="#s4">Архитектура: из чего состоит кластер</a></li>
-    <li><a href="#s5">Компоненты control plane</a></li>
-    <li><a href="#s6">Компоненты рабочего узла</a></li>
-    <li><a href="#s7">Вспомогательные части: DNS, сеть, метрики</a></li>
-    <li><a href="#s8">Что происходит, когда вы пишете kubectl apply</a></li>
-    <li><a href="#s9">Основные объекты Kubernetes</a></li>
-    <li><a href="#s10">Способы установки: обзор</a></li>
-    <li><a href="#s11">kubeadm: установка «по-взрослому» вручную</a></li>
-    <li><a href="#s12">Kubespray: установка через Ansible</a></li>
-    <li><a href="#s13">Лёгкие варианты для обучения и тестов</a></li>
-    <li><a href="#s14">Управляемые сервисы в облаке</a></li>
-    <li><a href="#s15">Как выбрать способ установки</a></li>
-    <li><a href="#s16">Полезные ссылки</a></li>
-  </ol>
-</div>
+
 
 <h2 id="s1">1. Что такое Kubernetes простыми словами</h2>
 <p>Представьте большой порт, где сотни контейнеров с грузами нужно раскладывать по кораблям, следить, чтобы ни один груз не потерялся, а если корабль сломался, перенести груз на другой. Kubernetes (его часто называют K8s, «кубер») — это такой диспетчер для контейнеров. Вы говорите ему: «Мне нужны три копии моего приложения», — а он сам решает, на каких серверах их запустить, следит за ними и поднимает заново, если что-то упало.</p>
@@ -329,7 +310,29 @@ kind create cluster --name test</code></pre>
 </ul>
 
 <p class="top"><a href="#top">↑ Наверх</a></p>
+</div>
 
+<div class="toc sticky-toc">
+  <h2 id="содержание">Содержание</h2>
+  <ol>
+    <li><a href="#s1">Что такое Kubernetes простыми словами</a></li>
+    <li><a href="#s2">Зачем он нужен: проблема без него</a></li>
+    <li><a href="#s3">Базовые понятия</a></li>
+    <li><a href="#s4">Архитектура: из чего состоит кластер</a></li>
+    <li><a href="#s5">Компоненты control plane</a></li>
+    <li><a href="#s6">Компоненты рабочего узла</a></li>
+    <li><a href="#s7">Вспомогательные части: DNS, сеть, метрики</a></li>
+    <li><a href="#s8">Что происходит, когда вы пишете kubectl apply</a></li>
+    <li><a href="#s9">Основные объекты Kubernetes</a></li>
+    <li><a href="#s10">Способы установки: обзор</a></li>
+    <li><a href="#s11">kubeadm: установка «по-взрослому» вручную</a></li>
+    <li><a href="#s12">Kubespray: установка через Ansible</a></li>
+    <li><a href="#s13">Лёгкие варианты для обучения и тестов</a></li>
+    <li><a href="#s14">Управляемые сервисы в облаке</a></li>
+    <li><a href="#s15">Как выбрать способ установки</a></li>
+    <li><a href="#s16">Полезные ссылки</a></li>
+  </ol>
+</div>
 </div>
 <div class="notes-footer">
   <a href="/#notes">← Все заметки</a> ·

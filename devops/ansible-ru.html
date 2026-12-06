@@ -48,9 +48,9 @@
   "image": "https://topdevops.pro/og-image.png"
 }
 </script>
-<link rel="stylesheet" href="../assets/notes.css?v=20261206b">
+<link rel="stylesheet" href="../assets/notes.css?v=20261206c">
 <meta name="theme-color" content="#050508">
-<script defer src="../assets/notes.js?v=20261206b"></script>
+<script defer src="../assets/notes.js?v=20261206c"></script>
 </head>
 <body class="notes-article">
 <nav class="notes-topnav" aria-label="Site">
@@ -67,28 +67,11 @@
 
 <div class="wrap">
 
+<div class="notes-main">
 <h1 id="top">Ansible: простой путь к автоматизации</h1>
 <p class="lead">Как настраивать десятки серверов одной командой, без ручной работы и без агентов</p>
 
-<div class="toc sticky-toc">
-  <h2 id="содержание">Содержание</h2>
-  <ol>
-    <li><a href="#s1">Что такое Ansible и зачем он нужен</a></li>
-    <li><a href="#s2">Как устроен Ansible: главные понятия</a></li>
-    <li><a href="#s3">Установка</a></li>
-    <li><a href="#s4">Инвентарь (inventory): список ваших серверов</a></li>
-    <li><a href="#s5">Ad-hoc команды: быстрые действия в одну строку</a></li>
-    <li><a href="#s6">Модули: «кирпичики» Ansible</a></li>
-    <li><a href="#s7">Плейбуки: сценарии автоматизации</a></li>
-    <li><a href="#s8">Переменные, условия, циклы и handlers</a></li>
-    <li><a href="#s9">Шаблоны Jinja2</a></li>
-    <li><a href="#s10">Роли: порядок в большом проекте</a></li>
-    <li><a href="#s11">Секреты: ansible-vault</a></li>
-    <li><a href="#s12">Лайфхаки</a></li>
-    <li><a href="#s13">Частые ошибки и как их избежать</a></li>
-    <li><a href="#s14">Шпаргалка команд</a></li>
-  </ol>
-</div>
+
 
 <h2 id="s1">1. Что такое Ansible и зачем он нужен</h2>
 <p>Представьте, что у вас 20 серверов, и на каждом нужно установить nginx, поменять один конфиг и перезапустить сервис. Зайти на каждый сервер вручную по SSH и набрать команды — это долго, и легко где-то ошибиться. Ansible делает это за вас: вы описываете, <b>каким должен быть сервер</b>, а Ansible сам подключается и приводит его к этому виду.</p>
@@ -493,7 +476,27 @@ pipelining = True</code></pre>
 </table>
 
 <p class="top"><a href="#top">↑ Наверх</a></p>
+</div>
 
+<div class="toc sticky-toc">
+  <h2 id="содержание">Содержание</h2>
+  <ol>
+    <li><a href="#s1">Что такое Ansible и зачем он нужен</a></li>
+    <li><a href="#s2">Как устроен Ansible: главные понятия</a></li>
+    <li><a href="#s3">Установка</a></li>
+    <li><a href="#s4">Инвентарь (inventory): список ваших серверов</a></li>
+    <li><a href="#s5">Ad-hoc команды: быстрые действия в одну строку</a></li>
+    <li><a href="#s6">Модули: «кирпичики» Ansible</a></li>
+    <li><a href="#s7">Плейбуки: сценарии автоматизации</a></li>
+    <li><a href="#s8">Переменные, условия, циклы и handlers</a></li>
+    <li><a href="#s9">Шаблоны Jinja2</a></li>
+    <li><a href="#s10">Роли: порядок в большом проекте</a></li>
+    <li><a href="#s11">Секреты: ansible-vault</a></li>
+    <li><a href="#s12">Лайфхаки</a></li>
+    <li><a href="#s13">Частые ошибки и как их избежать</a></li>
+    <li><a href="#s14">Шпаргалка команд</a></li>
+  </ol>
+</div>
 </div>
 <div class="notes-footer">
   <a href="/#notes">← Все заметки</a> ·

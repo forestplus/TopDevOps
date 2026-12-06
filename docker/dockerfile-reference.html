@@ -48,9 +48,9 @@
   "image": "https://topdevops.pro/og-image.png"
 }
 </script>
-<link rel="stylesheet" href="../assets/notes.css?v=20261206b">
+<link rel="stylesheet" href="../assets/notes.css?v=20261206c">
 <meta name="theme-color" content="#050508">
-<script defer src="../assets/notes.js?v=20261206b"></script>
+<script defer src="../assets/notes.js?v=20261206c"></script>
 </head>
 <body class="notes-article">
 <nav class="notes-topnav" aria-label="Site">
@@ -66,24 +66,9 @@
 </nav>
 
 <div class="wrap">
-
-<h1>Dockerfile: справочник инструкций и значений</h1>
-<p class="lead">Что означает каждая инструкция, какие у неё значения и флаги, и как писать Dockerfile правильно</p>
-
-<div class="toc sticky-toc">
-  <h2>Содержание</h2>
-  <ol>
-    <li><a href="#общие-правила">Общие правила</a></li>
-    <li><a href="#инструкции">Инструкции</a></li>
-    <li><a href="#формы-записи-exec-и-shell">Формы записи: exec и shell</a></li>
-    <li><a href="#флаги-инструкций">Флаги инструкций</a></li>
-    <li><a href="#значения-для-healthcheck">Значения для HEALTHCHECK</a></li>
-    <li><a href="#многоэтапная-сборка">Многоэтапная сборка</a></li>
-    <li><a href="#пример-хорошего-dockerfile-для-python">Пример хорошего Dockerfile для Python</a></li>
-    <li><a href="#dockerignore">.dockerignore</a></li>
-  </ol>
-</div>
-
+  <div class="notes-main">
+    <h1>Dockerfile: справочник инструкций и значений</h1>
+    <p class="lead">Что означает каждая инструкция, какие у неё значения и флаги, и как писать Dockerfile правильно</p>
 
 <h2 id="общие-правила">Общие правила</h2>
 <ul>
@@ -194,14 +179,26 @@ __pycache__</pre>
 
 <div class="tip">
   Запускайте приложение не от root (инструкция USER), используйте конкретные теги базовых образов и держите итоговый образ минимальным. Проверить, что получилось, поможет <code>docker history myapp</code>, который покажет размер каждого слоя.
-</div>
+  </div>
 
+  <div class="toc sticky-toc">
+  <h2>Содержание</h2>
+  <ol>
+    <li><a href="#общие-правила">Общие правила</a></li>
+    <li><a href="#инструкции">Инструкции</a></li>
+    <li><a href="#формы-записи-exec-и-shell">Формы записи: exec и shell</a></li>
+    <li><a href="#флаги-инструкций">Флаги инструкций</a></li>
+    <li><a href="#значения-для-healthcheck">Значения для HEALTHCHECK</a></li>
+    <li><a href="#многоэтапная-сборка">Многоэтапная сборка</a></li>
+    <li><a href="#пример-хорошего-dockerfile-для-python">Пример хорошего Dockerfile для Python</a></li>
+    <li><a href="#dockerignore">.dockerignore</a></li>
+  </ol>
+</div>
 </div>
 <div class="notes-footer">
   <a href="/#notes">← Все заметки</a> ·
   <a href="/">topdevops.pro</a> ·
   Дмитрий Парамонов
 </div>
-
 </body>
 </html>

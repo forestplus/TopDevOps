@@ -48,9 +48,9 @@
   "image": "https://topdevops.pro/og-image.png"
 }
 </script>
-<link rel="stylesheet" href="../assets/notes.css?v=20261206b">
+<link rel="stylesheet" href="../assets/notes.css?v=20261206c">
 <meta name="theme-color" content="#050508">
-<script defer src="../assets/notes.js?v=20261206b"></script>
+<script defer src="../assets/notes.js?v=20261206c"></script>
 </head>
 <body class="notes-article">
 <nav class="notes-topnav" aria-label="Site">
@@ -67,23 +67,11 @@
 
 <div class="wrap">
 
+<div class="notes-main">
 <h1>Helm: зависимости чартов и каталог charts/</h1>
 <p class="lead">Как один чарт использует другие чарты: что лежит в charts/, как объявлять зависимости, как управлять ими и передавать значения</p>
 
-<div class="toc sticky-toc">
-  <h2>Содержание</h2>
-  <ol>
-    <li><a href="#зачем-нужны-зависимости">Зачем нужны зависимости</a></li>
-    <li><a href="#структура-каталога-charts">Структура каталога charts/</a></li>
-    <li><a href="#объявление-зависимостей-в-chartyaml">Объявление зависимостей в Chart.yaml</a></li>
-    <li><a href="#команды-управления-зависимостями">Команды управления зависимостями</a></li>
-    <li><a href="#значения-для-зависимостей">Значения для зависимостей</a></li>
-    <li><a href="#включение-и-отключение-зависимостей">Включение и отключение зависимостей</a></li>
-    <li><a href="#отладка-зависимостей">Отладка зависимостей</a></li>
-    <li><a href="#локальные-зависимости">Локальные зависимости</a></li>
-    <li><a href="#пример-полный-цикл">Пример: полный цикл</a></li>
-  </ol>
-</div>
+
 
 
 <h2 id="зачем-нужны-зависимости">Зачем нужны зависимости</h2>
@@ -246,7 +234,22 @@ helm template shop ./shop -f values-prod.yaml | less
 # 4. Собираем архив и устанавливаем
 helm package ./shop
 helm upgrade --install shop ./shop -n shop --create-namespace --atomic</pre>
+</div>
 
+<div class="toc sticky-toc">
+  <h2>Содержание</h2>
+  <ol>
+    <li><a href="#зачем-нужны-зависимости">Зачем нужны зависимости</a></li>
+    <li><a href="#структура-каталога-charts">Структура каталога charts/</a></li>
+    <li><a href="#объявление-зависимостей-в-chartyaml">Объявление зависимостей в Chart.yaml</a></li>
+    <li><a href="#команды-управления-зависимостями">Команды управления зависимостями</a></li>
+    <li><a href="#значения-для-зависимостей">Значения для зависимостей</a></li>
+    <li><a href="#включение-и-отключение-зависимостей">Включение и отключение зависимостей</a></li>
+    <li><a href="#отладка-зависимостей">Отладка зависимостей</a></li>
+    <li><a href="#локальные-зависимости">Локальные зависимости</a></li>
+    <li><a href="#пример-полный-цикл">Пример: полный цикл</a></li>
+  </ol>
+</div>
 </div>
 <div class="notes-footer">
   <a href="/#notes">← Все заметки</a> ·

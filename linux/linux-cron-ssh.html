@@ -48,9 +48,9 @@
   "image": "https://topdevops.pro/og-image.png"
 }
 </script>
-<link rel="stylesheet" href="../assets/notes.css?v=20261206b">
+<link rel="stylesheet" href="../assets/notes.css?v=20261206c">
 <meta name="theme-color" content="#050508">
-<script defer src="../assets/notes.js?v=20261206b"></script>
+<script defer src="../assets/notes.js?v=20261206c"></script>
 </head>
 <body class="notes-article">
 <nav class="notes-topnav" aria-label="Site">
@@ -66,25 +66,9 @@
 </nav>
 
 <div class="wrap">
-
-<h1>Linux: расписание задач и SSH</h1>
-<p class="lead">Cron, at и systemd-таймеры, а также ключи, конфигурация, туннели и удалённое выполнение команд по SSH</p>
-
-<div class="toc sticky-toc">
-  <h2>Содержание</h2>
-  <ol>
-    <li><a href="#cron-синтаксис-расписания">Cron: синтаксис расписания</a></li>
-    <li><a href="#управление-crontab">Управление crontab</a></li>
-    <li><a href="#at-и-systemd-таймеры">at и systemd-таймеры</a></li>
-    <li><a href="#ssh-ключи">SSH: ключи</a></li>
-    <li><a href="#ssh-подключение-и-команды">SSH: подключение и команды</a></li>
-    <li><a href="#ssh-туннели">SSH: туннели</a></li>
-    <li><a href="#конфигурация-sshconfig">Конфигурация ~/.ssh/config</a></li>
-    <li><a href="#права-и-безопасность">Права и безопасность</a></li>
-    <li><a href="#пример-защищённый-туннель-к-базе-через-bastion">Пример: защищённый туннель к базе через bastion</a></li>
-  </ol>
-</div>
-
+  <div class="notes-main">
+    <h1>Linux: расписание задач и SSH</h1>
+    <p class="lead">Cron, at и systemd-таймеры, а также ключи, конфигурация, туннели и удалённое выполнение команд по SSH</p>
 
 <h2 id="cron-синтаксис-расписания">Cron: синтаксис расписания</h2>
 <pre># минута(0-59)  час(0-23)  день(1-31)  месяц(1-12)  день_недели(0-7, 0 и 7 — воскресенье)
@@ -253,14 +237,27 @@ pkill -f "ssh -f -N -L 15432"</pre>
 
 <div class="tip">
   Чтобы не потерять доступ при изменении sshd_config, не закрывайте текущую сессию, пока не проверите вход второй. И сначала запускайте <code>sshd -t</code>: ошибка в конфиге может не дать подключиться после перезапуска.
-</div>
+  </div>
 
+  <div class="toc sticky-toc">
+  <h2>Содержание</h2>
+  <ol>
+    <li><a href="#cron-синтаксис-расписания">Cron: синтаксис расписания</a></li>
+    <li><a href="#управление-crontab">Управление crontab</a></li>
+    <li><a href="#at-и-systemd-таймеры">at и systemd-таймеры</a></li>
+    <li><a href="#ssh-ключи">SSH: ключи</a></li>
+    <li><a href="#ssh-подключение-и-команды">SSH: подключение и команды</a></li>
+    <li><a href="#ssh-туннели">SSH: туннели</a></li>
+    <li><a href="#конфигурация-sshconfig">Конфигурация ~/.ssh/config</a></li>
+    <li><a href="#права-и-безопасность">Права и безопасность</a></li>
+    <li><a href="#пример-защищённый-туннель-к-базе-через-bastion">Пример: защищённый туннель к базе через bastion</a></li>
+  </ol>
+</div>
 </div>
 <div class="notes-footer">
   <a href="/#notes">← Все заметки</a> ·
   <a href="/">topdevops.pro</a> ·
   Дмитрий Парамонов
 </div>
-
 </body>
 </html>

@@ -48,9 +48,9 @@
   "image": "https://topdevops.pro/og-image.png"
 }
 </script>
-<link rel="stylesheet" href="../assets/notes.css?v=20261206b">
+<link rel="stylesheet" href="../assets/notes.css?v=20261206c">
 <meta name="theme-color" content="#050508">
-<script defer src="../assets/notes.js?v=20261206b"></script>
+<script defer src="../assets/notes.js?v=20261206c"></script>
 </head>
 <body class="notes-article">
 <nav class="notes-topnav" aria-label="Site">
@@ -66,21 +66,9 @@
 </nav>
 
 <div class="wrap">
-
-<h1>Docker: основные команды и полезные приёмы</h1>
-<p class="lead">Шпаргалка для повседневной работы с образами, контейнерами, томами и сетями</p>
-
-<div class="toc sticky-toc">
-  <h2>Содержание</h2>
-  <ol>
-    <li><a href="#образы">Образы</a></li>
-    <li><a href="#контейнеры">Контейнеры</a></li>
-    <li><a href="#тома-и-сети">Тома и сети</a></li>
-    <li><a href="#docker-compose">Docker Compose</a></li>
-    <li><a href="#полезные-приёмы">Полезные приёмы</a></li>
-  </ol>
-</div>
-
+  <div class="notes-main">
+    <h1>Docker: основные команды и полезные приёмы</h1>
+    <p class="lead">Шпаргалка для повседневной работы с образами, контейнерами, томами и сетями</p>
 
 <h2 id="образы">Образы</h2>
 <table>
@@ -161,14 +149,23 @@
 
 <div class="tip">
   Для воспроизводимости используйте конкретные теги (<code>nginx:1.27</code>, а не <code>latest</code>) и, где нужно, digest вида <code>image@sha256:...</code>. Тогда одна и та же команда даст один и тот же образ на любой машине.
-</div>
+  </div>
 
+  <div class="toc sticky-toc">
+  <h2>Содержание</h2>
+  <ol>
+    <li><a href="#образы">Образы</a></li>
+    <li><a href="#контейнеры">Контейнеры</a></li>
+    <li><a href="#тома-и-сети">Тома и сети</a></li>
+    <li><a href="#docker-compose">Docker Compose</a></li>
+    <li><a href="#полезные-приёмы">Полезные приёмы</a></li>
+  </ol>
+</div>
 </div>
 <div class="notes-footer">
   <a href="/#notes">← Все заметки</a> ·
   <a href="/">topdevops.pro</a> ·
   Дмитрий Парамонов
 </div>
-
 </body>
 </html>

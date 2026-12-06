@@ -48,9 +48,9 @@
   "image": "https://topdevops.pro/og-image.png"
 }
 </script>
-<link rel="stylesheet" href="../assets/notes.css?v=20261206b">
+<link rel="stylesheet" href="../assets/notes.css?v=20261206c">
 <meta name="theme-color" content="#050508">
-<script defer src="../assets/notes.js?v=20261206b"></script>
+<script defer src="../assets/notes.js?v=20261206c"></script>
 </head>
 <body class="notes-article">
 <nav class="notes-topnav" aria-label="Site">
@@ -66,23 +66,9 @@
 </nav>
 
 <div class="wrap">
-
-<h1>Git: настройка, репозитории и коммиты</h1>
-<p class="lead">Первая часть гида: конфигурация, создание и клонирование репозиториев, индекс, коммиты и история</p>
-
-<div class="toc sticky-toc">
-  <h2>Содержание</h2>
-  <ol>
-    <li><a href="#модель-git-в-трёх-зонах">Модель Git в трёх зонах</a></li>
-    <li><a href="#настройка-git-config">Настройка: git config</a></li>
-    <li><a href="#создание-и-клонирование">Создание и клонирование</a></li>
-    <li><a href="#статус-и-индекс">Статус и индекс</a></li>
-    <li><a href="#коммиты">Коммиты</a></li>
-    <li><a href="#просмотр-истории-и-различий">Просмотр истории и различий</a></li>
-    <li><a href="#удобные-варианты-статуса-и-диффа">Удобные варианты статуса и диффа</a></li>
-  </ol>
-</div>
-
+  <div class="notes-main">
+    <h1>Git: настройка, репозитории и коммиты</h1>
+    <p class="lead">Первая часть гида: конфигурация, создание и клонирование репозиториев, индекс, коммиты и история</p>
 
 <h2 id="модель-git-в-трёх-зонах">Модель Git в трёх зонах</h2>
 <pre>Рабочая папка  ──git add──▶  Индекс (staging)  ──git commit──▶  Репозиторий (история)
@@ -202,14 +188,25 @@ git diff --color-moved=default</pre>
 
 <div class="tip">
   Перед коммитом всегда смотрите <code>git status</code> и <code>git diff --staged</code>. Так вы поймаете случайно добавленные пароли, временные файлы и отладочный код, пока их ещё легко убрать.
-</div>
+  </div>
 
+  <div class="toc sticky-toc">
+  <h2>Содержание</h2>
+  <ol>
+    <li><a href="#модель-git-в-трёх-зонах">Модель Git в трёх зонах</a></li>
+    <li><a href="#настройка-git-config">Настройка: git config</a></li>
+    <li><a href="#создание-и-клонирование">Создание и клонирование</a></li>
+    <li><a href="#статус-и-индекс">Статус и индекс</a></li>
+    <li><a href="#коммиты">Коммиты</a></li>
+    <li><a href="#просмотр-истории-и-различий">Просмотр истории и различий</a></li>
+    <li><a href="#удобные-варианты-статуса-и-диффа">Удобные варианты статуса и диффа</a></li>
+  </ol>
+</div>
 </div>
 <div class="notes-footer">
   <a href="/#notes">← Все заметки</a> ·
   <a href="/">topdevops.pro</a> ·
   Дмитрий Парамонов
 </div>
-
 </body>
 </html>

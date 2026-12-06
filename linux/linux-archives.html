@@ -48,9 +48,9 @@
   "image": "https://topdevops.pro/og-image.png"
 }
 </script>
-<link rel="stylesheet" href="../assets/notes.css?v=20261206b">
+<link rel="stylesheet" href="../assets/notes.css?v=20261206c">
 <meta name="theme-color" content="#050508">
-<script defer src="../assets/notes.js?v=20261206b"></script>
+<script defer src="../assets/notes.js?v=20261206c"></script>
 </head>
 <body class="notes-article">
 <nav class="notes-topnav" aria-label="Site">
@@ -66,23 +66,9 @@
 </nav>
 
 <div class="wrap">
-
-<h1>Linux: архивы, сжатие и распаковка</h1>
-<p class="lead">Создание, просмотр, распаковка и проверка tar, gzip, bzip2, xz, zip и 7z-архивов</p>
-
-<div class="toc sticky-toc">
-  <h2>Содержание</h2>
-  <ol>
-    <li><a href="#ключи-tar-которые-нужно-знать">Ключи tar, которые нужно знать</a></li>
-    <li><a href="#создание-архивов-tar">Создание архивов tar</a></li>
-    <li><a href="#просмотр-и-проверка-tar">Просмотр и проверка tar</a></li>
-    <li><a href="#распаковка-tar">Распаковка tar</a></li>
-    <li><a href="#сжатие-и-распаковка-отдельных-файлов">Сжатие и распаковка отдельных файлов</a></li>
-    <li><a href="#zip-и-7z">zip и 7z</a></li>
-    <li><a href="#типовые-задачи">Типовые задачи</a></li>
-  </ol>
-</div>
-
+  <div class="notes-main">
+    <h1>Linux: архивы, сжатие и распаковка</h1>
+    <p class="lead">Создание, просмотр, распаковка и проверка tar, gzip, bzip2, xz, zip и 7z-архивов</p>
 
 <h2 id="ключи-tar-которые-нужно-знать">Ключи tar, которые нужно знать</h2>
 <table>
@@ -216,14 +202,25 @@ tar -czf recent.tgz --newer-mtime="2026-10-01" ./data</pre>
 
 <div class="tip">
   Чтобы получить список файлов, пригодный для повторного использования, сочетайте <code>find ... -print0</code> с <code>tar --null -T -</code>. Так работают даже имена с пробелами и переносами строк.
-</div>
+  </div>
 
+  <div class="toc sticky-toc">
+  <h2>Содержание</h2>
+  <ol>
+    <li><a href="#ключи-tar-которые-нужно-знать">Ключи tar, которые нужно знать</a></li>
+    <li><a href="#создание-архивов-tar">Создание архивов tar</a></li>
+    <li><a href="#просмотр-и-проверка-tar">Просмотр и проверка tar</a></li>
+    <li><a href="#распаковка-tar">Распаковка tar</a></li>
+    <li><a href="#сжатие-и-распаковка-отдельных-файлов">Сжатие и распаковка отдельных файлов</a></li>
+    <li><a href="#zip-и-7z">zip и 7z</a></li>
+    <li><a href="#типовые-задачи">Типовые задачи</a></li>
+  </ol>
+</div>
 </div>
 <div class="notes-footer">
   <a href="/#notes">← Все заметки</a> ·
   <a href="/">topdevops.pro</a> ·
   Дмитрий Парамонов
 </div>
-
 </body>
 </html>

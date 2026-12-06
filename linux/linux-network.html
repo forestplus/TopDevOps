@@ -48,9 +48,9 @@
   "image": "https://topdevops.pro/og-image.png"
 }
 </script>
-<link rel="stylesheet" href="../assets/notes.css?v=20261206b">
+<link rel="stylesheet" href="../assets/notes.css?v=20261206c">
 <meta name="theme-color" content="#050508">
-<script defer src="../assets/notes.js?v=20261206b"></script>
+<script defer src="../assets/notes.js?v=20261206c"></script>
 </head>
 <body class="notes-article">
 <nav class="notes-topnav" aria-label="Site">
@@ -66,25 +66,9 @@
 </nav>
 
 <div class="wrap">
-
-<h1>Linux: сеть, интерфейсы, DNS и HTTP</h1>
-<p class="lead">Диагностика сети от интерфейсов до HTTP-запросов, DNS, портов и правил файрвола</p>
-
-<div class="toc sticky-toc">
-  <h2>Содержание</h2>
-  <ol>
-    <li><a href="#интерфейсы-и-адреса-ip">Интерфейсы и адреса (ip)</a></li>
-    <li><a href="#сокеты-и-порты-ss-lsof">Сокеты и порты (ss, lsof)</a></li>
-    <li><a href="#проверка-связи">Проверка связи</a></li>
-    <li><a href="#dns">DNS</a></li>
-    <li><a href="#http-curl-и-wget">HTTP: curl и wget</a></li>
-    <li><a href="#файрвол">Файрвол</a></li>
-    <li><a href="#настройка-сети-nmcli-и-resolv">Настройка сети: nmcli и resolv</a></li>
-    <li><a href="#копирование-по-сети">Копирование по сети</a></li>
-    <li><a href="#пример-диагностика-сайт-не-открывается">Пример: диагностика «сайт не открывается»</a></li>
-  </ol>
-</div>
-
+  <div class="notes-main">
+    <h1>Linux: сеть, интерфейсы, DNS и HTTP</h1>
+    <p class="lead">Диагностика сети от интерфейсов до HTTP-запросов, DNS, портов и правил файрвола</p>
 
 <h2 id="интерфейсы-и-адреса-ip">Интерфейсы и адреса (ip)</h2>
 <table>
@@ -262,14 +246,27 @@ sudo ufw status              # не блокирует ли файрвол</pre>
 
 <div class="tip">
   Если в curl не хватает понимания, почему запрос не проходит, добавьте <code>-v</code>: видно разрешение имени, TCP, TLS-сертификат и заголовки. Это быстрее, чем гадать по коду ошибки.
-</div>
+  </div>
 
+  <div class="toc sticky-toc">
+  <h2>Содержание</h2>
+  <ol>
+    <li><a href="#интерфейсы-и-адреса-ip">Интерфейсы и адреса (ip)</a></li>
+    <li><a href="#сокеты-и-порты-ss-lsof">Сокеты и порты (ss, lsof)</a></li>
+    <li><a href="#проверка-связи">Проверка связи</a></li>
+    <li><a href="#dns">DNS</a></li>
+    <li><a href="#http-curl-и-wget">HTTP: curl и wget</a></li>
+    <li><a href="#файрвол">Файрвол</a></li>
+    <li><a href="#настройка-сети-nmcli-и-resolv">Настройка сети: nmcli и resolv</a></li>
+    <li><a href="#копирование-по-сети">Копирование по сети</a></li>
+    <li><a href="#пример-диагностика-сайт-не-открывается">Пример: диагностика «сайт не открывается»</a></li>
+  </ol>
+</div>
 </div>
 <div class="notes-footer">
   <a href="/#notes">← Все заметки</a> ·
   <a href="/">topdevops.pro</a> ·
   Дмитрий Парамонов
 </div>
-
 </body>
 </html>

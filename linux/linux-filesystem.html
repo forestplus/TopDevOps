@@ -48,9 +48,9 @@
   "image": "https://topdevops.pro/og-image.png"
 }
 </script>
-<link rel="stylesheet" href="../assets/notes.css?v=20261206b">
+<link rel="stylesheet" href="../assets/notes.css?v=20261206c">
 <meta name="theme-color" content="#050508">
-<script defer src="../assets/notes.js?v=20261206b"></script>
+<script defer src="../assets/notes.js?v=20261206c"></script>
 </head>
 <body class="notes-article">
 <nav class="notes-topnav" aria-label="Site">
@@ -66,22 +66,9 @@
 </nav>
 
 <div class="wrap">
-
-<h1>Linux: файловая система /proc</h1>
-<p class="lead">Виртуальная файловая система ядра: сведения о системе, сети и процессах в виде обычных файлов</p>
-
-<div class="toc sticky-toc">
-  <h2>Содержание</h2>
-  <ol>
-    <li><a href="#что-такое-proc">Что такое /proc</a></li>
-    <li><a href="#системные-файлы">Системные файлы</a></li>
-    <li><a href="#сетевые-файлы">Сетевые файлы</a></li>
-    <li><a href="#файлы-процессов-procpid">Файлы процессов: /proc/[PID]</a></li>
-    <li><a href="#примеры">Примеры</a></li>
-    <li><a href="#полезные-приёмы">Полезные приёмы</a></li>
-  </ol>
-</div>
-
+  <div class="notes-main">
+    <h1>Linux: файловая система /proc</h1>
+    <p class="lead">Виртуальная файловая система ядра: сведения о системе, сети и процессах в виде обычных файлов</p>
 
 <h2 id="что-такое-proc">Что такое /proc</h2>
 <p>Каталог /proc не хранится на диске. Ядро создаёт его на лету, и каждый файл в нём отражает текущее состояние системы. Чтение файла возвращает данные, а запись в некоторые файлы меняет параметры ядра. Поэтому утилиты вроде ps, top, free и ss в основном читают именно /proc.</p>
@@ -176,14 +163,24 @@ cat /proc/4312/limits</pre>
 
 <div class="tip">
   Для повседневной работы не обязательно читать /proc напрямую: утилиты free, uptime, ss и ps берут данные оттуда и выводят их в удобном виде. Знать /proc полезно, когда нужно быстро проверить значение без установленных инструментов, например в минимальном контейнере.
-</div>
+  </div>
 
+  <div class="toc sticky-toc">
+  <h2>Содержание</h2>
+  <ol>
+    <li><a href="#что-такое-proc">Что такое /proc</a></li>
+    <li><a href="#системные-файлы">Системные файлы</a></li>
+    <li><a href="#сетевые-файлы">Сетевые файлы</a></li>
+    <li><a href="#файлы-процессов-procpid">Файлы процессов: /proc/[PID]</a></li>
+    <li><a href="#примеры">Примеры</a></li>
+    <li><a href="#полезные-приёмы">Полезные приёмы</a></li>
+  </ol>
+</div>
 </div>
 <div class="notes-footer">
   <a href="/#notes">← Все заметки</a> ·
   <a href="/">topdevops.pro</a> ·
   Дмитрий Парамонов
 </div>
-
 </body>
 </html>

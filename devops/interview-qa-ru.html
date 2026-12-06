@@ -48,9 +48,9 @@
   "image": "https://topdevops.pro/og-image.png"
 }
 </script>
-<link rel="stylesheet" href="../assets/notes.css?v=20261206b">
+<link rel="stylesheet" href="../assets/notes.css?v=20261206c">
 <meta name="theme-color" content="#050508">
-<script defer src="../assets/notes.js?v=20261206b"></script>
+<script defer src="../assets/notes.js?v=20261206c"></script>
 </head>
 <body class="notes-article">
 <nav class="notes-topnav" aria-label="Site">
@@ -66,28 +66,9 @@
 </nav>
 
 <div class="wrap">
-
-<h1 id="top">DevOps / SRE / DevSecOps: вопросы и ответы</h1>
-<p class="lead">Гайд, который можно открыть перед техническим собеседованием</p>
-
-<div class="toc sticky-toc">
-  <h2 id="содержание">Содержание</h2>
-  <ol>
-    <li><a href="#g1">Модель ОС и Linux</a></li>
-    <li><a href="#g2">Сети</a></li>
-    <li><a href="#g3">Git</a></li>
-    <li><a href="#g4">Docker и контейнеры</a></li>
-    <li><a href="#g5">Kubernetes</a></li>
-    <li><a href="#g6">CI/CD</a></li>
-    <li><a href="#g7">Ansible и Terraform</a></li>
-    <li><a href="#g8">Мониторинг и наблюдаемость</a></li>
-    <li><a href="#g9">SRE: надёжность и процессы</a></li>
-    <li><a href="#g10">DevSecOps: безопасность</a></li>
-    <li><a href="#g11">Каверзные вопросы</a></li>
-    <li><a href="#g12">Поведенческие вопросы</a></li>
-    <li><a href="#g13">Как отвечать на собеседовании</a></li>
-  </ol>
-</div>
+  <div class="notes-main">
+    <h1 id="top">DevOps / SRE / DevSecOps: вопросы и ответы</h1>
+    <p class="lead">Гайд, который можно открыть перед техническим собеседованием</p>
 
 <div class="controls">
   <button onclick="document.querySelectorAll('details').forEach(d=>d.open=true)">Раскрыть все</button>
@@ -167,7 +148,8 @@ iostat -x 1         # загрузка дисков</code></pre>
 </ul>
 <p>Горячие клавиши: <code>1</code> — показать каждое ядро, <code>M</code> — сортировка по памяти, <code>P</code> — по CPU, <code>k</code> — убить процесс.</p>
 <div class="tip"><b>Лайфхак</b>Вместо top на сервере чаще используют <code>htop</code> (удобнее) или <code>btop</code>. На проде для быстрой картины подойдёт <code>top -bn1 | head -20</code>.</div>
-</div></details>
+
+</details>
 
 <details><summary>Чем free отличается от available? Почему память «кончилась», хотя free почти нулевой?</summary><div>
 <p>Linux использует свободную память под кэш и буферы. Это нормально: память, которая не нужна приложениям, заполняется кэшем диска. Поэтому:</p>
@@ -952,11 +934,31 @@ lsof -i :8080</code></pre>
   // Открытие ответа по ссылке из содержания: раскрыть нужный раздел
   window.addEventListener('hashchange', () => {});
 </script>
+  </div>
+
+  <div class="toc sticky-toc">
+  <h2 id="содержание">Содержание</h2>
+  <ol>
+    <li><a href="#g1">Модель ОС и Linux</a></li>
+    <li><a href="#g2">Сети</a></li>
+    <li><a href="#g3">Git</a></li>
+    <li><a href="#g4">Docker и контейнеры</a></li>
+    <li><a href="#g5">Kubernetes</a></li>
+    <li><a href="#g6">CI/CD</a></li>
+    <li><a href="#g7">Ansible и Terraform</a></li>
+    <li><a href="#g8">Мониторинг и наблюдаемость</a></li>
+    <li><a href="#g9">SRE: надёжность и процессы</a></li>
+    <li><a href="#g10">DevSecOps: безопасность</a></li>
+    <li><a href="#g11">Каверзные вопросы</a></li>
+    <li><a href="#g12">Поведенческие вопросы</a></li>
+    <li><a href="#g13">Как отвечать на собеседовании</a></li>
+  </ol>
+</div>
+</div>
 <div class="notes-footer">
   <a href="/#notes">← Все заметки</a> ·
   <a href="/">topdevops.pro</a> ·
   Дмитрий Парамонов
 </div>
-
 </body>
 </html>

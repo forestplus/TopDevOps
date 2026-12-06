@@ -48,9 +48,9 @@
   "image": "https://topdevops.pro/og-image.png"
 }
 </script>
-<link rel="stylesheet" href="../assets/notes.css?v=20261206b">
+<link rel="stylesheet" href="../assets/notes.css?v=20261206c">
 <meta name="theme-color" content="#050508">
-<script defer src="../assets/notes.js?v=20261206b"></script>
+<script defer src="../assets/notes.js?v=20261206c"></script>
 </head>
 <body class="notes-article">
 <nav class="notes-topnav" aria-label="Site">
@@ -66,23 +66,9 @@
 </nav>
 
 <div class="wrap">
-
-<h1>Git: удалённые репозитории, fetch, pull и push</h1>
-<p class="lead">Третья часть гида: связь с сервером, получение и отправка изменений, отслеживаемые ветки и совместная работа</p>
-
-<div class="toc sticky-toc">
-  <h2>Содержание</h2>
-  <ol>
-    <li><a href="#remote-управление-адресами">Remote: управление адресами</a></li>
-    <li><a href="#получение-изменений-fetch-и-pull">Получение изменений: fetch и pull</a></li>
-    <li><a href="#отправка-изменений-push">Отправка изменений: push</a></li>
-    <li><a href="#отслеживание-веток">Отслеживание веток</a></li>
-    <li><a href="#работа-с-форками-и-несколькими-remote">Работа с форками и несколькими remote</a></li>
-    <li><a href="#подмодули">Подмодули</a></li>
-    <li><a href="#синхронизация-перед-работой-типичная-проверка">Синхронизация перед работой: типичная проверка</a></li>
-  </ol>
-</div>
-
+  <div class="notes-main">
+    <h1>Git: удалённые репозитории, fetch, pull и push</h1>
+    <p class="lead">Третья часть гида: связь с сервером, получение и отправка изменений, отслеживаемые ветки и совместная работа</p>
 
 <h2 id="remote-управление-адресами">Remote: управление адресами</h2>
 <table>
@@ -195,14 +181,25 @@ git push                          # отправить свои коммиты</
 
 <div class="tip">
   Для доступа по SSH добавьте ключ в ssh-agent и используйте адрес вида <code>git@host:repo.git</code>. Так не придётся вводить пароль при каждом fetch или push.
-</div>
+  </div>
 
+  <div class="toc sticky-toc">
+  <h2>Содержание</h2>
+  <ol>
+    <li><a href="#remote-управление-адресами">Remote: управление адресами</a></li>
+    <li><a href="#получение-изменений-fetch-и-pull">Получение изменений: fetch и pull</a></li>
+    <li><a href="#отправка-изменений-push">Отправка изменений: push</a></li>
+    <li><a href="#отслеживание-веток">Отслеживание веток</a></li>
+    <li><a href="#работа-с-форками-и-несколькими-remote">Работа с форками и несколькими remote</a></li>
+    <li><a href="#подмодули">Подмодули</a></li>
+    <li><a href="#синхронизация-перед-работой-типичная-проверка">Синхронизация перед работой: типичная проверка</a></li>
+  </ol>
+</div>
 </div>
 <div class="notes-footer">
   <a href="/#notes">← Все заметки</a> ·
   <a href="/">topdevops.pro</a> ·
   Дмитрий Парамонов
 </div>
-
 </body>
 </html>

@@ -48,9 +48,9 @@
   "image": "https://topdevops.pro/og-image.png"
 }
 </script>
-<link rel="stylesheet" href="../assets/notes.css?v=20261206b">
+<link rel="stylesheet" href="../assets/notes.css?v=20261206c">
 <meta name="theme-color" content="#050508">
-<script defer src="../assets/notes.js?v=20261206b"></script>
+<script defer src="../assets/notes.js?v=20261206c"></script>
 </head>
 <body class="notes-article">
 <nav class="notes-topnav" aria-label="Site">
@@ -66,23 +66,9 @@
 </nav>
 
 <div class="wrap">
-
-<h1>Git: ветки, слияние, rebase и stash</h1>
-<p class="lead">Вторая часть гида: работа с ветками, объединение изменений, конфликты, перенос коммитов и временное хранение правок</p>
-
-<div class="toc sticky-toc">
-  <h2>Содержание</h2>
-  <ol>
-    <li><a href="#ветки">Ветки</a></li>
-    <li><a href="#слияние-merge">Слияние: merge</a></li>
-    <li><a href="#перенос-изменений-rebase">Перенос изменений: rebase</a></li>
-    <li><a href="#перенос-отдельных-коммитов-cherry-pick">Перенос отдельных коммитов: cherry-pick</a></li>
-    <li><a href="#временное-хранение-stash">Временное хранение: stash</a></li>
-    <li><a href="#теги">Теги</a></li>
-    <li><a href="#типичный-рабочий-цикл">Типичный рабочий цикл</a></li>
-  </ol>
-</div>
-
+  <div class="notes-main">
+    <h1>Git: ветки, слияние, rebase и stash</h1>
+    <p class="lead">Вторая часть гида: работа с ветками, объединение изменений, конфликты, перенос коммитов и временное хранение правок</p>
 
 <h2 id="ветки">Ветки</h2>
 <table>
@@ -253,14 +239,25 @@ git push origin --delete feature/invoice-pdf</pre>
 
 <div class="tip">
   Если вы переключаетесь с незакоммиченной работой на другую ветку, а Git не даёт этого сделать, используйте <code>git stash push -m</code>, переключитесь и затем <code>git stash pop</code>. Не копируйте файлы вручную: так легко потерять правки.
-</div>
+  </div>
 
+  <div class="toc sticky-toc">
+  <h2>Содержание</h2>
+  <ol>
+    <li><a href="#ветки">Ветки</a></li>
+    <li><a href="#слияние-merge">Слияние: merge</a></li>
+    <li><a href="#перенос-изменений-rebase">Перенос изменений: rebase</a></li>
+    <li><a href="#перенос-отдельных-коммитов-cherry-pick">Перенос отдельных коммитов: cherry-pick</a></li>
+    <li><a href="#временное-хранение-stash">Временное хранение: stash</a></li>
+    <li><a href="#теги">Теги</a></li>
+    <li><a href="#типичный-рабочий-цикл">Типичный рабочий цикл</a></li>
+  </ol>
+</div>
 </div>
 <div class="notes-footer">
   <a href="/#notes">← Все заметки</a> ·
   <a href="/">topdevops.pro</a> ·
   Дмитрий Парамонов
 </div>
-
 </body>
 </html>

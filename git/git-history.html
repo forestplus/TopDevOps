@@ -48,9 +48,9 @@
   "image": "https://topdevops.pro/og-image.png"
 }
 </script>
-<link rel="stylesheet" href="../assets/notes.css?v=20261206b">
+<link rel="stylesheet" href="../assets/notes.css?v=20261206c">
 <meta name="theme-color" content="#050508">
-<script defer src="../assets/notes.js?v=20261206b"></script>
+<script defer src="../assets/notes.js?v=20261206c"></script>
 </head>
 <body class="notes-article">
 <nav class="notes-topnav" aria-label="Site">
@@ -66,25 +66,9 @@
 </nav>
 
 <div class="wrap">
-
-<h1>Git: отмена изменений, reset, reflog и восстановление</h1>
-<p class="lead">Четвёртая часть гида: как откатить изменения на любом уровне, переписать историю и вернуть «потерянные» коммиты</p>
-
-<div class="toc sticky-toc">
-  <h2>Содержание</h2>
-  <ol>
-    <li><a href="#где-и-как-отменять">Где и как отменять</a></li>
-    <li><a href="#restore-и-checkout-для-файлов">restore и checkout для файлов</a></li>
-    <li><a href="#reset-перемещение-указателя-ветки">reset: перемещение указателя ветки</a></li>
-    <li><a href="#revert-откат-через-новый-коммит">revert: откат через новый коммит</a></li>
-    <li><a href="#reflog-журнал-движения-указателей">reflog: журнал движения указателей</a></li>
-    <li><a href="#переписывание-истории-rebase--i">Переписывание истории: rebase -i</a></li>
-    <li><a href="#поиск-источника-проблемы-bisect">Поиск источника проблемы: bisect</a></li>
-    <li><a href="#анализ-истории">Анализ истории</a></li>
-    <li><a href="#пример-исправить-последний-коммит-и-отправить">Пример: исправить последний коммит и отправить</a></li>
-  </ol>
-</div>
-
+  <div class="notes-main">
+    <h1>Git: отмена изменений, reset, reflog и восстановление</h1>
+    <p class="lead">Четвёртая часть гида: как откатить изменения на любом уровне, переписать историю и вернуть «потерянные» коммиты</p>
 
 <h2 id="где-и-как-отменять">Где и как отменять</h2>
 <table>
@@ -223,14 +207,27 @@ git commit -m "docs: вернуть прежнюю версию guide.md"</pre>
 
 <div class="tip">
   Перед рискованными операциями создайте резервную ветку: <code>git branch backup-before-rebase</code>. Если что-то пойдёт не так, вернуться можно одной командой: <code>git reset --hard backup-before-rebase</code>.
-</div>
+  </div>
 
+  <div class="toc sticky-toc">
+  <h2>Содержание</h2>
+  <ol>
+    <li><a href="#где-и-как-отменять">Где и как отменять</a></li>
+    <li><a href="#restore-и-checkout-для-файлов">restore и checkout для файлов</a></li>
+    <li><a href="#reset-перемещение-указателя-ветки">reset: перемещение указателя ветки</a></li>
+    <li><a href="#revert-откат-через-новый-коммит">revert: откат через новый коммит</a></li>
+    <li><a href="#reflog-журнал-движения-указателей">reflog: журнал движения указателей</a></li>
+    <li><a href="#переписывание-истории-rebase--i">Переписывание истории: rebase -i</a></li>
+    <li><a href="#поиск-источника-проблемы-bisect">Поиск источника проблемы: bisect</a></li>
+    <li><a href="#анализ-истории">Анализ истории</a></li>
+    <li><a href="#пример-исправить-последний-коммит-и-отправить">Пример: исправить последний коммит и отправить</a></li>
+  </ol>
+</div>
 </div>
 <div class="notes-footer">
   <a href="/#notes">← Все заметки</a> ·
   <a href="/">topdevops.pro</a> ·
   Дмитрий Парамонов
 </div>
-
 </body>
 </html>

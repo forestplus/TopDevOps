@@ -48,9 +48,9 @@
   "image": "https://topdevops.pro/og-image.png"
 }
 </script>
-<link rel="stylesheet" href="../assets/notes.css?v=20261206b">
+<link rel="stylesheet" href="../assets/notes.css?v=20261206c">
 <meta name="theme-color" content="#050508">
-<script defer src="../assets/notes.js?v=20261206b"></script>
+<script defer src="../assets/notes.js?v=20261206c"></script>
 </head>
 <body class="notes-article">
 <nav class="notes-topnav" aria-label="Site">
@@ -66,24 +66,9 @@
 </nav>
 
 <div class="wrap">
-
-<h1>Linux: файлы, каталоги, ссылки и права доступа</h1>
-<p class="lead">Копирование, перемещение, удаление, поиск и управление правами файлов и папок</p>
-
-<div class="toc sticky-toc">
-  <h2>Содержание</h2>
-  <ol>
-    <li><a href="#права-доступа-как-читать">Права доступа: как читать</a></li>
-    <li><a href="#создание-и-копирование">Создание и копирование</a></li>
-    <li><a href="#удаление">Удаление</a></li>
-    <li><a href="#ссылки">Ссылки</a></li>
-    <li><a href="#просмотр-и-информация">Просмотр и информация</a></li>
-    <li><a href="#поиск-find">Поиск: find</a></li>
-    <li><a href="#acl-права-для-отдельных-пользователей">ACL: права для отдельных пользователей</a></li>
-    <li><a href="#пример-правильные-права-для-веб-папки">Пример: правильные права для веб-папки</a></li>
-  </ol>
-</div>
-
+  <div class="notes-main">
+    <h1>Linux: файлы, каталоги, ссылки и права доступа</h1>
+    <p class="lead">Копирование, перемещение, удаление, поиск и управление правами файлов и папок</p>
 
 <h2 id="права-доступа-как-читать">Права доступа: как читать</h2>
 <pre>-rwxr-x---  1 ivan devs  4096 Oct 17 10:00 deploy.sh
@@ -250,14 +235,26 @@ chmod 640 /var/www/site/config/.env</pre>
 
 <div class="tip">
   Для права на папку важен бит <code>x</code>: без него нельзя зайти в каталог, даже если есть чтение. Ошибка «Permission denied» при работе с вложенными файлами часто связана именно с этим.
-</div>
+  </div>
 
+  <div class="toc sticky-toc">
+  <h2>Содержание</h2>
+  <ol>
+    <li><a href="#права-доступа-как-читать">Права доступа: как читать</a></li>
+    <li><a href="#создание-и-копирование">Создание и копирование</a></li>
+    <li><a href="#удаление">Удаление</a></li>
+    <li><a href="#ссылки">Ссылки</a></li>
+    <li><a href="#просмотр-и-информация">Просмотр и информация</a></li>
+    <li><a href="#поиск-find">Поиск: find</a></li>
+    <li><a href="#acl-права-для-отдельных-пользователей">ACL: права для отдельных пользователей</a></li>
+    <li><a href="#пример-правильные-права-для-веб-папки">Пример: правильные права для веб-папки</a></li>
+  </ol>
+</div>
 </div>
 <div class="notes-footer">
   <a href="/#notes">← Все заметки</a> ·
   <a href="/">topdevops.pro</a> ·
   Дмитрий Парамонов
 </div>
-
 </body>
 </html>

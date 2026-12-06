@@ -48,9 +48,9 @@
   "image": "https://topdevops.pro/og-image.png"
 }
 </script>
-<link rel="stylesheet" href="../assets/notes.css?v=20261206b">
+<link rel="stylesheet" href="../assets/notes.css?v=20261206c">
 <meta name="theme-color" content="#050508">
-<script defer src="../assets/notes.js?v=20261206b"></script>
+<script defer src="../assets/notes.js?v=20261206c"></script>
 </head>
 <body class="notes-article">
 <nav class="notes-topnav" aria-label="Site">
@@ -66,26 +66,9 @@
 </nav>
 
 <div class="wrap">
-
-<h1>Helm: основы, values, откаты и приёмы</h1>
-<p class="lead">Helm — менеджер пакетов для Kubernetes. Чарт описывает приложение, релиз — его установку в конкретном кластере.</p>
-
-<div class="toc sticky-toc">
-  <h2>Содержание</h2>
-  <ol>
-    <li><a href="#основные-понятия">Основные понятия</a></li>
-    <li><a href="#репозитории-и-поиск-чартов">Репозитории и поиск чартов</a></li>
-    <li><a href="#установка-и-обновление">Установка и обновление</a></li>
-    <li><a href="#values-как-задаются-и-как-приоритеты">Values: как задаются и как приоритеты</a></li>
-    <li><a href="#статус-история-и-откаты">Статус, история и откаты</a></li>
-    <li><a href="#проверка-чарта-до-установки">Проверка чарта до установки</a></li>
-    <li><a href="#создание-своего-чарта">Создание своего чарта</a></li>
-    <li><a href="#oci-реестры">OCI-реестры</a></li>
-    <li><a href="#лайфхаки">Лайфхаки</a></li>
-    <li><a href="#типичные-ошибки">Типичные ошибки</a></li>
-  </ol>
-</div>
-
+  <div class="notes-main">
+    <h1>Helm: основы, values, откаты и приёмы</h1>
+    <p class="lead">Helm — менеджер пакетов для Kubernetes. Чарт описывает приложение, релиз — его установку в конкретном кластере.</p>
 
 <h2 id="основные-понятия">Основные понятия</h2>
 <table>
@@ -262,14 +245,28 @@ helm install web oci://registry.example.com/charts/mychart --version 0.1.0</pre>
 
 <div class="tip">
   Порядок отладки такой: <code>helm lint</code>, затем <code>helm template</code> с теми же values, затем <code>helm upgrade --dry-run --debug</code>, и только потом реальная установка. Большинство ошибок видно уже на шаге template.
-</div>
+  </div>
 
+  <div class="toc sticky-toc">
+  <h2>Содержание</h2>
+  <ol>
+    <li><a href="#основные-понятия">Основные понятия</a></li>
+    <li><a href="#репозитории-и-поиск-чартов">Репозитории и поиск чартов</a></li>
+    <li><a href="#установка-и-обновление">Установка и обновление</a></li>
+    <li><a href="#values-как-задаются-и-как-приоритеты">Values: как задаются и как приоритеты</a></li>
+    <li><a href="#статус-история-и-откаты">Статус, история и откаты</a></li>
+    <li><a href="#проверка-чарта-до-установки">Проверка чарта до установки</a></li>
+    <li><a href="#создание-своего-чарта">Создание своего чарта</a></li>
+    <li><a href="#oci-реестры">OCI-реестры</a></li>
+    <li><a href="#лайфхаки">Лайфхаки</a></li>
+    <li><a href="#типичные-ошибки">Типичные ошибки</a></li>
+  </ol>
+</div>
 </div>
 <div class="notes-footer">
   <a href="/#notes">← Все заметки</a> ·
   <a href="/">topdevops.pro</a> ·
   Дмитрий Парамонов
 </div>
-
 </body>
 </html>

@@ -48,9 +48,9 @@
   "image": "https://topdevops.pro/og-image.png"
 }
 </script>
-<link rel="stylesheet" href="../assets/notes.css?v=20261206b">
+<link rel="stylesheet" href="../assets/notes.css?v=20261206c">
 <meta name="theme-color" content="#050508">
-<script defer src="../assets/notes.js?v=20261206b"></script>
+<script defer src="../assets/notes.js?v=20261206c"></script>
 </head>
 <body class="notes-article">
 <nav class="notes-topnav" aria-label="Site">
@@ -66,22 +66,9 @@
 </nav>
 
 <div class="wrap">
-
-<h1>Linux: процессы, сигналы и службы systemd</h1>
-<p class="lead">Просмотр и управление процессами, фоновые задачи, сигналы и управление службами через systemctl</p>
-
-<div class="toc sticky-toc">
-  <h2>Содержание</h2>
-  <ol>
-    <li><a href="#просмотр-процессов">Просмотр процессов</a></li>
-    <li><a href="#сигналы-kill-pkill-killall">Сигналы: kill, pkill, killall</a></li>
-    <li><a href="#приоритеты-фон-и-задания">Приоритеты, фон и задания</a></li>
-    <li><a href="#systemctl-службы">systemctl: службы</a></li>
-    <li><a href="#journalctl-журнал">journalctl: журнал</a></li>
-    <li><a href="#типовые-сценарии">Типовые сценарии</a></li>
-  </ol>
-</div>
-
+  <div class="notes-main">
+    <h1>Linux: процессы, сигналы и службы systemd</h1>
+    <p class="lead">Просмотр и управление процессами, фоновые задачи, сигналы и управление службами через systemctl</p>
 
 <h2 id="просмотр-процессов">Просмотр процессов</h2>
 <table>
@@ -216,14 +203,24 @@ kill 4312 ; sleep 5 ; kill -0 4312 2&gt;/dev/null &amp;&amp; kill -9 4312</pre>
 
 <div class="tip">
   Перед ручным запуском службы сверьтесь с её unit-файлом через <code>systemctl cat</code>. Так вы увидите рабочую папку, переменные окружения и пользователя, от имени которого она работает.
-</div>
+  </div>
 
+  <div class="toc sticky-toc">
+  <h2>Содержание</h2>
+  <ol>
+    <li><a href="#просмотр-процессов">Просмотр процессов</a></li>
+    <li><a href="#сигналы-kill-pkill-killall">Сигналы: kill, pkill, killall</a></li>
+    <li><a href="#приоритеты-фон-и-задания">Приоритеты, фон и задания</a></li>
+    <li><a href="#systemctl-службы">systemctl: службы</a></li>
+    <li><a href="#journalctl-журнал">journalctl: журнал</a></li>
+    <li><a href="#типовые-сценарии">Типовые сценарии</a></li>
+  </ol>
+</div>
 </div>
 <div class="notes-footer">
   <a href="/#notes">← Все заметки</a> ·
   <a href="/">topdevops.pro</a> ·
   Дмитрий Парамонов
 </div>
-
 </body>
 </html>

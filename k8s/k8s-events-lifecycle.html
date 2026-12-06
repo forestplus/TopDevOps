@@ -48,9 +48,9 @@
   "image": "https://topdevops.pro/og-image.png"
 }
 </script>
-<link rel="stylesheet" href="../assets/notes.css?v=20261206b">
+<link rel="stylesheet" href="../assets/notes.css?v=20261206c">
 <meta name="theme-color" content="#050508">
-<script defer src="../assets/notes.js?v=20261206b"></script>
+<script defer src="../assets/notes.js?v=20261206c"></script>
 </head>
 <body class="notes-article">
 <nav class="notes-topnav" aria-label="Site">
@@ -66,21 +66,9 @@
 </nav>
 
 <div class="wrap">
-
-<h1>Kubernetes: события, жизненный цикл пода, хранилище и узлы</h1>
-<p class="lead">Практическая шпаргалка для инцидентов: где искать причину и как читать сигналы кластера</p>
-
-<div class="toc sticky-toc">
-  <h2>Содержание</h2>
-  <ol>
-    <li><a href="#1-начните-с-событий-events">1. Начните с событий (Events)</a></li>
-    <li><a href="#2-жизненный-цикл-пода">2. Жизненный цикл пода</a></li>
-    <li><a href="#3-постоянное-хранилище">3. Постоянное хранилище</a></li>
-    <li><a href="#4-узлы-и-kubelet">4. Узлы и kubelet</a></li>
-    <li><a href="#5-порядок-действий-при-инциденте">5. Порядок действий при инциденте</a></li>
-  </ol>
-</div>
-
+  <div class="notes-main">
+    <h1>Kubernetes: события, жизненный цикл пода, хранилище и узлы</h1>
+    <p class="lead">Практическая шпаргалка для инцидентов: где искать причину и как читать сигналы кластера</p>
 
 <h2 id="1-начните-с-событий-events">1. Начните с событий (Events)</h2>
 <p>Когда что-то ломается, Kubernetes обычно создаёт объект Event. Это не логи приложения, а сообщения компонентов кластера: планировщика, kubelet и контроллеров. Они объясняют, почему система приняла то или иное решение, а не только показывают текущее состояние.</p>
@@ -153,14 +141,23 @@ journalctl -u kubelet --since "30 min ago" --no-pager | grep -i pleg</pre>
 
 <div class="tip">
   Начинайте с событий: почти всегда Kubernetes уже записал причину. Сочетание <code>kubectl get events --sort-by=.metadata.creationTimestamp</code> и <code>kubectl describe</code> по нужному объекту закрывает большинство вопросов.
-</div>
+  </div>
 
+  <div class="toc sticky-toc">
+  <h2>Содержание</h2>
+  <ol>
+    <li><a href="#1-начните-с-событий-events">1. Начните с событий (Events)</a></li>
+    <li><a href="#2-жизненный-цикл-пода">2. Жизненный цикл пода</a></li>
+    <li><a href="#3-постоянное-хранилище">3. Постоянное хранилище</a></li>
+    <li><a href="#4-узлы-и-kubelet">4. Узлы и kubelet</a></li>
+    <li><a href="#5-порядок-действий-при-инциденте">5. Порядок действий при инциденте</a></li>
+  </ol>
+</div>
 </div>
 <div class="notes-footer">
   <a href="/#notes">← Все заметки</a> ·
   <a href="/">topdevops.pro</a> ·
   Дмитрий Парамонов
 </div>
-
 </body>
 </html>

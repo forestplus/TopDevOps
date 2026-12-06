@@ -48,9 +48,9 @@
   "image": "https://topdevops.pro/og-image.png"
 }
 </script>
-<link rel="stylesheet" href="../assets/notes.css?v=20261206b">
+<link rel="stylesheet" href="../assets/notes.css?v=20261206c">
 <meta name="theme-color" content="#050508">
-<script defer src="../assets/notes.js?v=20261206b"></script>
+<script defer src="../assets/notes.js?v=20261206c"></script>
 </head>
 <body class="notes-article">
 <nav class="notes-topnav" aria-label="Site">
@@ -66,22 +66,9 @@
 </nav>
 
 <div class="wrap">
-
-<h1>Linux: установка и обновление пакетов</h1>
-<p class="lead">apt и dpkg для Debian и Ubuntu, dnf и rpm для RHEL, Fedora и производных</p>
-
-<div class="toc sticky-toc">
-  <h2>Содержание</h2>
-  <ol>
-    <li><a href="#apt-debian-и-ubuntu">apt: Debian и Ubuntu</a></li>
-    <li><a href="#dpkg-работа-с-deb-напрямую">dpkg: работа с .deb напрямую</a></li>
-    <li><a href="#dnf-и-yum-rhel-fedora-rocky-almalinux">dnf и yum: RHEL, Fedora, Rocky, AlmaLinux</a></li>
-    <li><a href="#rpm-работа-с-пакетами-rpm-напрямую">rpm: работа с пакетами RPM напрямую</a></li>
-    <li><a href="#другие-менеджеры">Другие менеджеры</a></li>
-    <li><a href="#типовой-сценарий-обновить-сервер-безопасно">Типовой сценарий: обновить сервер безопасно</a></li>
-  </ol>
-</div>
-
+  <div class="notes-main">
+    <h1>Linux: установка и обновление пакетов</h1>
+    <p class="lead">apt и dpkg для Debian и Ubuntu, dnf и rpm для RHEL, Fedora и производных</p>
 
 <h2 id="apt-debian-и-ubuntu">apt: Debian и Ubuntu</h2>
 <table>
@@ -205,14 +192,24 @@ sudo needs-restarting -r             # нужна ли перезагрузка 
 
 <div class="tip">
   Если после обновления что-то сломалось на RHEL-системе, посмотрите <code>dnf history</code> и откатите нужную транзакцию через <code>dnf history undo</code>. На Debian откат сложнее, поэтому для него полезны снапшоты виртуальной машины или файловой системы.
-</div>
+  </div>
 
+  <div class="toc sticky-toc">
+  <h2>Содержание</h2>
+  <ol>
+    <li><a href="#apt-debian-и-ubuntu">apt: Debian и Ubuntu</a></li>
+    <li><a href="#dpkg-работа-с-deb-напрямую">dpkg: работа с .deb напрямую</a></li>
+    <li><a href="#dnf-и-yum-rhel-fedora-rocky-almalinux">dnf и yum: RHEL, Fedora, Rocky, AlmaLinux</a></li>
+    <li><a href="#rpm-работа-с-пакетами-rpm-напрямую">rpm: работа с пакетами RPM напрямую</a></li>
+    <li><a href="#другие-менеджеры">Другие менеджеры</a></li>
+    <li><a href="#типовой-сценарий-обновить-сервер-безопасно">Типовой сценарий: обновить сервер безопасно</a></li>
+  </ol>
+</div>
 </div>
 <div class="notes-footer">
   <a href="/#notes">← Все заметки</a> ·
   <a href="/">topdevops.pro</a> ·
   Дмитрий Парамонов
 </div>
-
 </body>
 </html>

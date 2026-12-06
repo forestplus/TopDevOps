@@ -48,9 +48,9 @@
   "image": "https://topdevops.pro/og-image.png"
 }
 </script>
-<link rel="stylesheet" href="../assets/notes.css?v=20261206b">
+<link rel="stylesheet" href="../assets/notes.css?v=20261206c">
 <meta name="theme-color" content="#050508">
-<script defer src="../assets/notes.js?v=20261206b"></script>
+<script defer src="../assets/notes.js?v=20261206c"></script>
 </head>
 <body class="notes-article">
 <nav class="notes-topnav" aria-label="Site">
@@ -65,25 +65,10 @@
   </div>
 </nav>
 
-
-
 <div class="wrap">
-<h1>DevOps: все команды в одном месте</h1>
-
-<div class="intro">
-  <p>Linux — основа DevOps: как швейцарский нож для серверов. Git — «машина времени» для кода. Docker упаковывает приложения в переносимые контейнеры. Kubernetes управляет контейнерами в кластере, Helm устанавливает приложения в Kubernetes, а Terraform описывает инфраструктуру в виде кода.</p>
-</div>
-
-<div class="toc sticky-toc">
-  <a href="#linux">Linux</a>
-  <a href="#git">Git</a>
-  <a href="#github">GitHub</a>
-  <a href="#docker">Docker</a>
-  <a href="#k8s">Kubernetes</a>
-  <a href="#helm">Helm</a>
-  <a href="#terraform">Terraform</a>
-  <a href="#notes">Примечания</a>
-</div>
+  <div class="notes-main">
+    <h1>DevOps: все команды в одном месте</h1>
+    
 
 <div class="grid">
 
@@ -604,9 +589,18 @@
   <div class="note"><code>helm uninstall --purge</code> — флаг из Helm 2. В Helm 3 <code>helm uninstall</code> по умолчанию удаляет и историю релиза; чтобы её сохранить, используйте <code>--keep-history</code>.</div>
   <div class="note">Репозиторий <code>charts.helm.sh/stable</code> из примеров Helm устарел; современные чарты берите из отдельных репозиториев (например, Bitnami).</div>
   <div class="note"><code>netstat</code> и <code>ifconfig</code> заменены на <code>ss</code> и <code>ip</code>. В Docker <code>docker-compose</code> (v1) заменён на <code>docker compose</code> (v2).</div>
-  <div class="note"><code>terraform backend</code> — не отдельная команда: бэкенд задаётся в блоке <code>terraform {}</code> конфигурации, а <code>terraform init</code> его подключает.</div>
-</div>
+  <div class="note"><code>terraform backend</code> — не отдельная команда: бэкенд задаётся в блоке <code>terraform {}</code> конфигурации, а <code>terraform init</code> его подключает.
+  </div>
 
+  <div class="toc sticky-toc">
+  <a href="#linux">Linux</a>
+  <a href="#git">Git</a>
+  <a href="#github">GitHub</a>
+  <a href="#docker">Docker</a>
+  <a href="#k8s">Kubernetes</a>
+  <a href="#helm">Helm</a>
+  <a href="#terraform">Terraform</a>
+  <a href="#notes">Примечания</a>
 </div>
 </div>
 <div class="notes-footer">
@@ -614,6 +608,5 @@
   <a href="/">topdevops.pro</a> ·
   Дмитрий Парамонов
 </div>
-
 </body>
 </html>

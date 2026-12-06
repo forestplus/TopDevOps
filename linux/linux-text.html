@@ -48,9 +48,9 @@
   "image": "https://topdevops.pro/og-image.png"
 }
 </script>
-<link rel="stylesheet" href="../assets/notes.css?v=20261206b">
+<link rel="stylesheet" href="../assets/notes.css?v=20261206c">
 <meta name="theme-color" content="#050508">
-<script defer src="../assets/notes.js?v=20261206b"></script>
+<script defer src="../assets/notes.js?v=20261206c"></script>
 </head>
 <body class="notes-article">
 <nav class="notes-topnav" aria-label="Site">
@@ -66,24 +66,9 @@
 </nav>
 
 <div class="wrap">
-
-<h1>Linux: работа с текстом, поиск и обработка</h1>
-<p class="lead">Просмотр файлов, поиск по содержимому, замена, выборка колонок и сравнение</p>
-
-<div class="toc sticky-toc">
-  <h2>Содержание</h2>
-  <ol>
-    <li><a href="#просмотр-файлов">Просмотр файлов</a></li>
-    <li><a href="#grep-поиск-по-содержимому">grep: поиск по содержимому</a></li>
-    <li><a href="#sed-потоковая-обработка-и-замена">sed: потоковая обработка и замена</a></li>
-    <li><a href="#awk-работа-с-колонками">awk: работа с колонками</a></li>
-    <li><a href="#cut-sort-uniq-tr">cut, sort, uniq, tr</a></li>
-    <li><a href="#сравнение-и-объединение">Сравнение и объединение</a></li>
-    <li><a href="#потоки-xargs-и-разбиение">Потоки, xargs и разбиение</a></li>
-    <li><a href="#пример-короткий-анализ-лога-веб-сервера">Пример: короткий анализ лога веб-сервера</a></li>
-  </ol>
-</div>
-
+  <div class="notes-main">
+    <h1>Linux: работа с текстом, поиск и обработка</h1>
+    <p class="lead">Просмотр файлов, поиск по содержимому, замена, выборка колонок и сравнение</p>
 
 <h2 id="просмотр-файлов">Просмотр файлов</h2>
 <table>
@@ -251,14 +236,26 @@ grep -rl "old.example.com" /etc/nginx | xargs sed -i.bak 's/old.example.com/new.
 
 <div class="tip">
   Для сложной обработки данных, когда sed и awk становятся трудночитаемыми, переходите на Python или jq (для JSON). Однострочники в shell хороши для разовых задач, а не для поддержки.
-</div>
+  </div>
 
+  <div class="toc sticky-toc">
+  <h2>Содержание</h2>
+  <ol>
+    <li><a href="#просмотр-файлов">Просмотр файлов</a></li>
+    <li><a href="#grep-поиск-по-содержимому">grep: поиск по содержимому</a></li>
+    <li><a href="#sed-потоковая-обработка-и-замена">sed: потоковая обработка и замена</a></li>
+    <li><a href="#awk-работа-с-колонками">awk: работа с колонками</a></li>
+    <li><a href="#cut-sort-uniq-tr">cut, sort, uniq, tr</a></li>
+    <li><a href="#сравнение-и-объединение">Сравнение и объединение</a></li>
+    <li><a href="#потоки-xargs-и-разбиение">Потоки, xargs и разбиение</a></li>
+    <li><a href="#пример-короткий-анализ-лога-веб-сервера">Пример: короткий анализ лога веб-сервера</a></li>
+  </ol>
+</div>
 </div>
 <div class="notes-footer">
   <a href="/#notes">← Все заметки</a> ·
   <a href="/">topdevops.pro</a> ·
   Дмитрий Парамонов
 </div>
-
 </body>
 </html>
