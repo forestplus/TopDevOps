@@ -35,3 +35,9 @@ regenerate, shrink, or replace them without explicit human approval.
    an explicit ENABLE confirmation input.
 4. To update resumes or avatar: replace files manually, then commit — do not
    re-enable build-resumes / avatar regen bots.
+
+## Notes chrome (locked design)
+- `assets/notes.css` — sticky TOC sidebar + article typography
+- `assets/notes.js` — reading progress bar + TOC scroll-spy (`is-active`)
+- Every notes page: single `.wrap`, `body.notes-article`, `.toc.sticky-toc` as direct child of `.wrap`
+- Never leave PLACEHOLDER or multi-wrap layouts on note pages

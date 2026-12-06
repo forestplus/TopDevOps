@@ -85,7 +85,7 @@ def main() -> int:
     notes = ROOT / "assets" / "notes.css"
     if notes.is_file():
         t = notes.read_text(encoding="utf-8", errors="ignore")
-        for needle in (".lead", "pre", "table", ".toc", "td.cmd"):
+        for needle in (".lead", "pre", "table", ".toc", "td.cmd", "sticky-toc", "notes-progress"):
             if needle not in t:
                 errors.append(f"assets/notes.css missing style: {needle}")
 
@@ -95,6 +95,9 @@ def main() -> int:
             print(" -", e)
         return 1
 
+    notes_js = ROOT / "assets" / "notes.js"
+    if not notes_js.is_file():
+        errors.append("MISSING assets/notes.js (TOC scroll-spy)")
     print("Protected asset guard OK")
     return 0
 
