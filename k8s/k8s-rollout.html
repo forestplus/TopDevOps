@@ -48,9 +48,9 @@
   "image": "https://topdevops.pro/og-image.png"
 }
 </script>
-<link rel="stylesheet" href="../assets/notes.css?v=20261206c">
+<link rel="stylesheet" href="../assets/notes.css?v=20261206d">
 <meta name="theme-color" content="#050508">
-<script defer src="../assets/notes.js?v=20261206c"></script>
+<script defer src="../assets/notes.js?v=20261206d"></script>
 </head>
 <body class="notes-article">
 <nav class="notes-topnav" aria-label="Site">
@@ -66,13 +66,9 @@
 </nav>
 
 <div class="wrap">
-
-<div class="notes-main">
-<h1>Kubernetes: обновление, масштабирование и откат Deployment</h1>
-<p class="lead">Как выкатить новую версию, посмотреть историю и быстро откатиться</p>
-
-
-
+  <div class="notes-main">
+    <h1>Kubernetes: обновление, масштабирование и откат Deployment</h1>
+    <p class="lead">Как выкатить новую версию, посмотреть историю и быстро откатиться</p>
 
 <h2 id="как-работает-обновление">Как работает обновление</h2>
 <p>Deployment по умолчанию использует стратегию RollingUpdate: новые поды поднимаются постепенно, а старые удаляются только после того, как новые стали готовы. Поэтому readiness probe имеет прямое значение: без неё Kubernetes не знает, когда новый под можно считать рабочим.</p>
@@ -138,7 +134,8 @@
   <li>Для критичных сервисов ставьте <code>maxUnavailable: 0</code> и проверяйте <code>rollout status</code> в CI/CD.</li>
   <li>Выставляйте <code>revisionHistoryLimit</code>, чтобы не копить сотни старых ReplicaSet.</li>
 </ul>
-</div>
+
+  </div>
 
 <div class="toc sticky-toc">
   <h2>Содержание</h2>
@@ -156,6 +153,5 @@
   <a href="/">topdevops.pro</a> ·
   Дмитрий Парамонов
 </div>
-
 </body>
 </html>

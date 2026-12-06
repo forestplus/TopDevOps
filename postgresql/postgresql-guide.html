@@ -48,9 +48,9 @@
   "image": "https://topdevops.pro/og-image.png"
 }
 </script>
-<link rel="stylesheet" href="../assets/notes.css?v=20261206c">
+<link rel="stylesheet" href="../assets/notes.css?v=20261206d">
 <meta name="theme-color" content="#050508">
-<script defer src="../assets/notes.js?v=20261206c"></script>
+<script defer src="../assets/notes.js?v=20261206d"></script>
 </head>
 <body class="notes-article">
 <nav class="notes-topnav" aria-label="Site">
@@ -318,7 +318,10 @@ psql -d appdb -v ON_ERROR_STOP=1 -c "\timing on" -f report.sql</pre>
   Миграции схемы лучше выполнять с <code>SET lock_timeout = '5s';</code>. Тогда если таблица занята долгой транзакцией, миграция упадёт с ошибкой, а не встанет в очередь и не заблокирует все запросы приложения.
   </div>
 
-  <div class="toc sticky-toc">
+  
+  </div>
+
+<div class="toc sticky-toc">
   <h2>Содержание</h2>
   <ol>
     <li><a href="#подключение">Подключение</a></li>

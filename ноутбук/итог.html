@@ -5,8 +5,8 @@
 <meta name="theme-color" content="#0b1020">
 <title>HOME · Аудит и обслуживание ноутбука</title>
 
-<link rel="stylesheet" href="../assets/notes.css?v=20261206c">
-<script defer src="../assets/notes.js?v=20261206c"></script>
+<link rel="stylesheet" href="../assets/notes.css?v=20261206d">
+<script defer src="../assets/notes.js?v=20261206d"></script>
 </head>
 <body class="notes-article">
 <nav class="notes-topnav" aria-label="Site">
@@ -20,17 +20,12 @@
     <a href="/resume.pdf">Резюме</a>
   </div>
 </nav>
+
 <div class="wrap">
-<header class="top"><span>TOPDEVOPS / FIELD REPORT</span><span class="pill">PROJECT HOME · WINDOWS 11</span></header>
-<div class="hero">
-<div class="eyebrow">Ноутбук · технический аудит · ноябрь 2026</div>
-<h1>Приведение системы<br>в порядок.</h1>
-<p>История обслуживания Windows-ноутбука <strong>HOME</strong>: от диагностики и восстановления управляемости до оптимизации автозагрузки, проверки безопасности, обновления инструментов и точечной очистки программ.</p>
-<div class="actions"><a class="btn primary" href="#summary">Смотреть итоги ↓</a><a class="btn" href="#timeline">Хронология работ</a></div>
-</div>
-<section id="before-after" style="margin:0 0 38px">
-<div class="section-head"><span class="num">↔</span><h2>Было → стало</h2></div>
-<p class="lead">Короткий срез: с какой точки стартовали и к чему пришли после аудита и обслуживания.</p>
+  <div class="notes-main">
+    <h1>Приведение системы<br>в порядок.</h1>
+    <p class="lead">Короткий срез: с какой точки стартовали и к чему пришли после аудита и обслуживания.</p>
+
 <div class="grid">
 <div class="card" style="border-color:#70404a;background:linear-gradient(145deg,#2a1b29,#171827)">
 <h3><span class="tag risk">Было</span> Система требовала разбора</h3>
@@ -41,7 +36,7 @@
 <li>Не было полной картины по службам, безопасности и системным ошибкам.</li>
 <li>Отдельные сбои SideBySide и длительная блокировка Firewall требовали расследования.</li>
 </ul></div>
-<div class="card" style="border-color:#24624d;background:linear-gradient(145deg,#142c2a,#101d28)">
+<div class="card" style="border-color:#24624d;background:linear-gradient(145deg,#142c2a,#101d28)" id="с-чего-начали">
 <h3><span class="tag done">Стало</span> Система под контролем</h3>
 <ul style="margin:8px 0 0;padding-left:19px;color:#c8e8d9">
 <li>Автозагрузка и часть фоновых задач очищены; изменения сохранены с резервными копиями.</li>
@@ -64,15 +59,15 @@
 <a href="#starting">01 · С чего начали</a><a href="#license">02 · Windows и лицензия</a><a href="#startup">03 · Автозагрузка</a><a href="#tasks">04 · Службы и задачи</a><a href="#cleanup">05 · Очистка ПО</a><a href="#software">06 · Установки и обновления</a><a href="#security">07 · Безопасность</a><a href="#errors">08 · Ошибки и диагностика</a><a href="#preserved">09 · Что сохранили</a><a href="#pending">10 · Что осталось</a>
 </aside>
 <main>
-<section id="starting"><div class="section-head"><span class="num">01</span><h2>С чего начали</h2></div>
+<section id="starting"><div class="section-head"><span class="num">01</span><h2 id="с-чего-начали">С чего начали</h2></div>
 <p class="lead">Задача — не «вырубить всё подряд», а привести ноутбук в предсказуемое состояние: убрать лишнее из фона, исправить системные проблемы и не сломать рабочую среду.</p>
 <div class="grid">
 <div class="card"><h3>Исходная конфигурация</h3><p>Intel Core i5-5200U, 12 GB RAM, Windows 11 Pro x64, сборка 26200. Системный диск C: — 893 GB, свободно около 169 GB на момент инвентаризации.</p></div>
 <div class="card"><h3>Ограничения проекта</h3><p>Сохранить Docker, WSL2, Hyper-V, NVIDIA-драйверы, Defender, Yandex Browser и пользовательские данные. Не выполнять перезагрузку без отдельного разрешения.</p></div>
 <div class="card"><h3>Сначала — диагностика</h3><p>Проверяли службы, автозапуск, планировщик заданий, сетевую доступность, системные события и установленные приложения. Перед изменениями автозагрузки сохраняли резервные копии.</p></div>
-<div class="card"><h3>Контроль изменений</h3><p>Подход точечный: сначала идентифицировать компонент, затем отключать или удалять только при понятном назначении. Системные компоненты и драйверы не чистить «на глаз».</p></div>
+<div class="card" id="windows-и-лицензирование"><h3>Контроль изменений</h3><p>Подход точечный: сначала идентифицировать компонент, затем отключать или удалять только при понятном назначении. Системные компоненты и драйверы не чистить «на глаз».</p></div>
 </div></section>
-<section id="license"><div class="section-head"><span class="num">02</span><h2>Windows и лицензирование</h2></div>
+<section id="license"><div class="section-head"><span class="num">02</span><h2 id="windows-и-лицензирование">Windows и лицензирование</h2></div>
 <div class="callout blue"><strong>Что подтверждено:</strong> на ноутбуке установлена Windows 11 Pro, сборка 26200. В сохранённой истории аудита нет достоверной записи о канале лицензии, ключе продукта или способе активации. Поэтому мы не приписываем системе KMS, цифровую лицензию или OEM-активацию без проверки.</div>
 <p>Важное различие: редакция Windows (Pro) и состояние активации — разные параметры. Чтобы корректно зафиксировать лицензию, нужно отдельно проверить страницу <em>Параметры → Система → Активация</em> либо выполнить <code>slmgr /dlv</code> и <code>slmgr /xpr</code>. Ключ продукта в публичный отчёт не помещается.</p>
 <div class="card"><h3>Статус раздела</h3><span class="tag pending">Нужна финальная верификация</span><p>Редакция и сборка известны; факт и тип активации требуют контрольного подтверждения. Это намеренно отмечено как незавершённая проверка, а не выдуманный результат.</p></div>
@@ -90,9 +85,9 @@
 <div class="card"><h3>OneDrive</h3><span class="tag done">3 задачи отключено</span><p>Отключены три задания планировщика OneDrive вместе с отключением автозапуска.</p></div>
 <div class="card"><h3>Chrome background tasks</h3><span class="tag done">Отключены</span><p>Отключены Chrome Metrics и Memory Cleanup. Файл <code>C:\EmptyStandbyList.exe</code> не удаляли.</p></div>
 <div class="card"><h3>Yandex / Opera GX</h3><span class="tag done">Автозапуск очищен</span><p>Удалены соответствующие записи автозапуска; пользовательские браузеры и данные не трогали.</p></div>
-<div class="card"><h3>Осторожный режим</h3><span class="tag info">Системные службы сохранены</span><p>Не проводилось массовое отключение служб Windows. Docker/WSL2, Hyper-V и защитные компоненты оставлены.</p></div>
+<div class="card" id="удаление-и-очистка-программ"><h3>Осторожный режим</h3><span class="tag info">Системные службы сохранены</span><p>Не проводилось массовое отключение служб Windows. Docker/WSL2, Hyper-V и защитные компоненты оставлены.</p></div>
 </div></section>
-<section id="cleanup"><div class="section-head"><span class="num">05</span><h2>Удаление и очистка программ</h2></div>
+<section id="cleanup"><div class="section-head"><span class="num">05</span><h2 id="удаление-и-очистка-программ">Удаление и очистка программ</h2></div>
 <div class="table-wrap"><table><thead><tr><th>Программа / компонент</th><th>Результат</th><th>Статус</th></tr></thead><tbody>
 <tr><td>ASUS Live Update</td><td>Удалено, отсутствие проверено.</td><td><span class="tag done">Готово</span></td></tr>
 <tr><td>Lens 5.2.6</td><td>Удалено, отсутствие проверено.</td><td><span class="tag done">Готово</span></td></tr>
@@ -115,29 +110,29 @@
 <div class="card"><h3>PuTTY 0.85</h3><span class="tag done">Установлено</span><p>64-bit, версия <code>0.85.0.0</code>. Authenticode Valid; SHA-256 установщика сверён.</p></div>
 <div class="card"><h3>7-Zip 26.06</h3><span class="tag done">Установлено</span><p>x64. Хэш официального GitHub-артефакта совпал; код завершения установщика — 0.</p></div>
 <div class="card"><h3>Eclipse Temurin JDK 11</h3><span class="tag pending">Обновление не подтверждено</span><p>В инвентаризации оставалась версия 11.0.13.8. Более новая сборка скачивалась, но факт установки требует повторной проверки.</p></div>
-<div class="card"><h3>ImgBurn 2.5.8.0</h3><span class="tag info">Сохранён</span><p>Пользователь периодически использует программу. Не удалять; проверить актуальность версии отдельно.</p></div>
+<div class="card" id="безопасность-и-целостность"><h3>ImgBurn 2.5.8.0</h3><span class="tag info">Сохранён</span><p>Пользователь периодически использует программу. Не удалять; проверить актуальность версии отдельно.</p></div>
 </div></section>
-<section id="security"><div class="section-head"><span class="num">07</span><h2>Безопасность и целостность</h2></div>
+<section id="security"><div class="section-head"><span class="num">07</span><h2 id="безопасность-и-целостность">Безопасность и целостность</h2></div>
 <div class="grid">
 <div class="card"><h3>Microsoft Defender</h3><span class="tag done">Защита включена</span><p>Defender Enabled = True, Real-Time Protection = True. Обновление сигнатур выполнено; на контрольной точке версия <code>1.463.407.0</code>, возраст сигнатур — 0 дней.</p></div>
 <div class="card"><h3>DISM</h3><span class="tag info">Запуск подтверждён</span><p>Запускалась проверка/восстановление образа Windows через <code>DISM /RestoreHealth</code>. Финальный код завершения и итоговый лог нужно приложить после контрольного чтения.</p></div>
 <div class="card"><h3>Secure Boot</h3><span class="tag info">Не включали</span><p>Secure Boot отключён намеренно и оставлен без изменений. Не сбрасывали TPM и не меняли ключи Secure Boot.</p></div>
-<div class="card"><h3>Сеть</h3><span class="tag done">Доступность проверена</span><p>Устройство отвечало на 5/5 ICMP-пакетов, потерь 0%, средняя задержка 25,2 мс. Проверка портов показала доступность ряда Windows-служб в локальной сети.</p></div>
+<div class="card" id="ошибки-и-отдельные-расследования"><h3>Сеть</h3><span class="tag done">Доступность проверена</span><p>Устройство отвечало на 5/5 ICMP-пакетов, потерь 0%, средняя задержка 25,2 мс. Проверка портов показала доступность ряда Windows-служб в локальной сети.</p></div>
 </div></section>
-<section id="errors"><div class="section-head"><span class="num">08</span><h2>Ошибки и отдельные расследования</h2></div>
+<section id="errors"><div class="section-head"><span class="num">08</span><h2 id="ошибки-и-отдельные-расследования">Ошибки и отдельные расследования</h2></div>
 <div class="card" style="margin-bottom:14px"><h3>Windows Firewall · длительная блокировка MpsSvc</h3><span class="tag pending">Диагностика продолжается</span><p>В журнале FirewallDiagnostics найдено событие ожидания/удержания внутренней блокировки: <strong>523 016 мс (8 минут 43 секунды)</strong>. Функция — <code>FwGetConSecRuleIdFromFilterId</code>, вызывающий компонент — <code>MPSSVC</code>. На момент проверки MpsSvc и BFE работали; профили Firewall были включены.</p><p>Зафиксирован также Event ID 2042 с <code>0x80070005</code> (Access Denied). Вероятна проблема логирования/взаимодействия политики после обновления Windows, но причинная связь не доказана. Политики, ACL и правила Firewall не сбрасывали и не меняли.</p></div>
 <div class="card" style="margin-bottom:14px"><h3>Yandex Browser · SideBySide</h3><span class="tag pending">Расследование продолжается</span><p>События SideBySide ссылались на временный <code>browser.exe</code> в <code>C:\Windows\SystemTemp\sdwra_*</code>, версия файла <code>26.10.3.771</code>. Подпись YANDEX LLC была действительной. Временный файл исчез к моменту повторного осмотра. Требуется установить родительский процесс и проверить обновляющий механизм.</p><p>Браузер и профиль пользователя сохраняются. План — обновить штатным способом без удаления пользовательских данных.</p></div>
-<div class="card"><h3>ASUS Wireless Router Device Discovery Utility</h3><span class="tag pending">Идентификация</span><p>Версия 1.4.8.2. Утилита обнаружения ASUS-роутеров; назначение уточняется. Автоматически не удаляли, пока не подтверждена необходимость.</p></div>
+<div class="card" id="что-сознательно-сохранили"><h3>ASUS Wireless Router Device Discovery Utility</h3><span class="tag pending">Идентификация</span><p>Версия 1.4.8.2. Утилита обнаружения ASUS-роутеров; назначение уточняется. Автоматически не удаляли, пока не подтверждена необходимость.</p></div>
 <div class="callout"><strong>Принцип безопасности:</strong> Firewall не сбрасывали, службы MpsSvc/BFE не останавливали, NVIDIA-драйверы не трогали. Наблюдаемая ошибка не стала поводом для рискованного «ремонта наугад».</div>
 </section>
-<section id="preserved"><div class="section-head"><span class="num">09</span><h2>Что сознательно сохранили</h2></div>
+<section id="preserved"><div class="section-head"><span class="num">09</span><h2 id="что-сознательно-сохранили">Что сознательно сохранили</h2></div>
 <div class="grid">
 <div class="card"><h3>Среда разработки</h3><p>Docker, WSL2, Hyper-V, Kimi и Node.js не удалялись и не отключались.</p></div>
 <div class="card"><h3>Контейнеры и WSL</h3><p>WSL 2.6.3.0, kernel 6.6.87.2. Ubuntu и docker-desktop были остановлены на контрольной точке; <code>com.docker.service</code> — Running.</p></div>
 <div class="card"><h3>Защита и драйверы</h3><p>Microsoft Defender оставлен включённым. NVIDIA-драйверы сохранены. Secure Boot оставлен в исходном намеренном состоянии.</p></div>
-<div class="card"><h3>Пользовательские приложения</h3><p>Yandex Browser с профилем, Sublime Text, Opera Stable, ImgBurn и Yandex Disk сохранены. Edge не менялся.</p></div>
+<div class="card" id="текущая-точка-и-оставшиеся-шаги"><h3>Пользовательские приложения</h3><p>Yandex Browser с профилем, Sublime Text, Opera Stable, ImgBurn и Yandex Disk сохранены. Edge не менялся.</p></div>
 </div></section>
-<section id="pending"><div class="section-head"><span class="num">10</span><h2>Текущая точка и оставшиеся шаги</h2></div>
+<section id="pending"><div class="section-head"><span class="num">10</span><h2 id="текущая-точка-и-оставшиеся-шаги">Текущая точка и оставшиеся шаги</h2></div>
 <p class="lead">Основная оптимизация автозапуска и часть очистки уже сделаны. Осталось закрыть несколько точечных задач и провести финальную проверку после всех установок.</p>
 <div class="bar"><i></i></div><p class="small">72% — ориентировочная оценка объёма плана, а не автоматическая метрика Windows. Выполненные и незавершённые пункты перечислены отдельно ниже.</p>
 <div class="table-wrap"><table><thead><tr><th>Задача</th><th>Что нужно подтвердить</th><th>Приоритет</th></tr></thead><tbody>
@@ -154,11 +149,26 @@
 <div class="callout green" style="margin-top:18px"><strong>Главный результат на текущий момент:</strong> ноутбук прошёл инвентаризацию и точечную оптимизацию автозагрузки; удалены несколько ненужных приложений и хвостов, установлены актуальные инструменты, защитные компоненты и рабочая инфраструктура сохранены. Незавершённые пункты не маскируются под готовые.</div>
 </section>
 <div class="foot"><strong>HOME · Maintenance log</strong><br>Подготовлено для личной технической документации · TopDevOps · 22 ноября 2026<br><span class="small">Отчёт отражает подтверждённые результаты, известные на момент подготовки. Значения и статусы, требующие повторной проверки, помечены отдельно. Секреты, ключи продукта и персональные данные не включены.</span></div>
-</main></div></div>
+</main></div>
+  </div>
+
+<div class="toc sticky-toc">
+  <h2>Содержание</h2>
+  <ol>
+    <li><a href="#с-чего-начали">С чего начали</a></li>
+    <li><a href="#windows-и-лицензирование">Windows и лицензирование</a></li>
+    <li><a href="#удаление-и-очистка-программ">Удаление и очистка программ</a></li>
+    <li><a href="#безопасность-и-целостность">Безопасность и целостность</a></li>
+    <li><a href="#ошибки-и-отдельные-расследования">Ошибки и отдельные расследования</a></li>
+    <li><a href="#что-сознательно-сохранили">Что сознательно сохранили</a></li>
+    <li><a href="#текущая-точка-и-оставшиеся-шаги">Текущая точка и оставшиеся шаги</a></li>
+  </ol>
+</div>
+</div>
 <div class="notes-footer">
   <a href="/#notes">← Все заметки</a> ·
   <a href="/">topdevops.pro</a> ·
   Дмитрий Парамонов
 </div>
-
-</body></html>
+</body>
+</html>

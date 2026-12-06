@@ -48,9 +48,9 @@
   "image": "https://topdevops.pro/og-image.png"
 }
 </script>
-<link rel="stylesheet" href="../assets/notes.css?v=20261206c">
+<link rel="stylesheet" href="../assets/notes.css?v=20261206d">
 <meta name="theme-color" content="#050508">
-<script defer src="../assets/notes.js?v=20261206c"></script>
+<script defer src="../assets/notes.js?v=20261206d"></script>
 </head>
 <body class="notes-article">
 <nav class="notes-topnav" aria-label="Site">
@@ -68,11 +68,12 @@
 <div class="wrap">
   <div class="notes-main">
     <h1>1. Kubernetes: устранение неполадок в продакшене</h1>
-    <p class="subtitle">(Частые проблемы с подами, причины, команды отладки и исправления)</p>
+
+<p class="subtitle">(Частые проблемы с подами, причины, команды отладки и исправления)</p>
 
 <div class="grid">
 
-  <div class="card">
+  <div class="card" id="1-жизненный-цикл-пода">
     <h2 id="1-жизненный-цикл-пода">1. Жизненный цикл пода</h2>
     <div class="stages">
       <div class="stage"><b>Pending</b>
@@ -93,7 +94,7 @@
 
 </div>
 
-  <div class="card">
+  <div class="card" id="2-полезные-команды-kubectl">
     <h2 id="2-полезные-команды-kubectl">2. Полезные команды kubectl</h2>
     <ul class="cmds">
       <li><code>kubectl get pods -n &lt;ns&gt;</code><br><span class="cmt">список подов в namespace</span></li>
@@ -190,7 +191,7 @@
     </table>
   </div>
 
-  <div class="card">
+  <div class="card" id="4-пример-вывода-kubectl-describe">
     <h2 id="4-пример-вывода-kubectl-describe">4. Пример вывода kubectl describe</h2>
     <pre class="desc"><span class="k">Имя:</span>           my-app-7d6f9c8bdf-abc12
 <span class="k">Namespace:</span>      production
@@ -208,7 +209,7 @@
     <span class="k">Перезапусков:</span>   <span class="v">5</span></pre>
   </div>
 
-  <div class="card">
+  <div class="card" id="5-порядок-диагностики">
     <h2 id="5-порядок-диагностики">5. Порядок диагностики</h2>
     <ul class="flow">
       <li><span class="step">Проверить статус пода</span> <span class="cmt"><code>kubectl get pods</code></span></li>
@@ -247,15 +248,17 @@
     </ul>
   </div>
 
-  <div class="toc sticky-toc">
+  </div>
+</div>
+  </div>
+
+<div class="toc sticky-toc">
   <h2>Содержание</h2>
   <ol>
     <li><a href="#1-жизненный-цикл-пода">1. Жизненный цикл пода</a></li>
     <li><a href="#2-полезные-команды-kubectl">2. Полезные команды kubectl</a></li>
-    <li><a href="#3-топ-10-частых-проблем-с-подами-в-продакшене">3. Топ-10 частых проблем с подами в продакшене</a></li>
     <li><a href="#4-пример-вывода-kubectl-describe">4. Пример вывода kubectl describe</a></li>
     <li><a href="#5-порядок-диагностики">5. Порядок диагностики</a></li>
-    <li><a href="#6-лучшие-практики">6. Лучшие практики</a></li>
   </ol>
 </div>
 </div>

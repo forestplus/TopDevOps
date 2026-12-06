@@ -48,9 +48,9 @@
   "image": "https://topdevops.pro/og-image.png"
 }
 </script>
-<link rel="stylesheet" href="../assets/notes.css?v=20261206c">
+<link rel="stylesheet" href="../assets/notes.css?v=20261206d">
 <meta name="theme-color" content="#050508">
-<script defer src="../assets/notes.js?v=20261206c"></script>
+<script defer src="../assets/notes.js?v=20261206d"></script>
 </head>
 <body class="notes-article">
 <nav class="notes-topnav" aria-label="Site">
@@ -143,7 +143,10 @@ journalctl -u kubelet --since "30 min ago" --no-pager | grep -i pleg</pre>
   Начинайте с событий: почти всегда Kubernetes уже записал причину. Сочетание <code>kubectl get events --sort-by=.metadata.creationTimestamp</code> и <code>kubectl describe</code> по нужному объекту закрывает большинство вопросов.
   </div>
 
-  <div class="toc sticky-toc">
+  
+  </div>
+
+<div class="toc sticky-toc">
   <h2>Содержание</h2>
   <ol>
     <li><a href="#1-начните-с-событий-events">1. Начните с событий (Events)</a></li>

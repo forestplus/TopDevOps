@@ -48,9 +48,9 @@
   "image": "https://topdevops.pro/og-image.png"
 }
 </script>
-<link rel="stylesheet" href="../assets/notes.css?v=20261206c">
+<link rel="stylesheet" href="../assets/notes.css?v=20261206d">
 <meta name="theme-color" content="#050508">
-<script defer src="../assets/notes.js?v=20261206c"></script>
+<script defer src="../assets/notes.js?v=20261206d"></script>
 </head>
 <body class="notes-article">
 <nav class="notes-topnav" aria-label="Site">
@@ -68,11 +68,12 @@
 <div class="wrap">
   <div class="notes-main">
     <h1>2. Kubernetes: диагностика сети, сервисов и хранилища</h1>
-    <p class="subtitle">(Шпаргалка по типовым проблемам Service, DNS, Ingress и PVC)</p>
+
+<p class="subtitle">(Шпаргалка по типовым проблемам Service, DNS, Ingress и PVC)</p>
 
 <div class="grid">
 
-  <div class="card">
+  <div class="card" id="1-порядок-диагностики-сетевой-проблемы">
     <h2 id="1-порядок-диагностики-сетевой-проблемы">1. Порядок диагностики сетевой проблемы</h2>
     <ul class="flow">
       <li><span class="step">Проверить Service</span> <span class="cmt"><code>kubectl get svc -n &lt;ns&gt;</code></span></li>
@@ -84,7 +85,7 @@
     </ul>
   </div>
 
-  <div class="card">
+  <div class="card" id="2-полезные-команды">
     <h2 id="2-полезные-команды">2. Полезные команды</h2>
     <ul class="cmds">
       <li><code>kubectl describe svc &lt;svc&gt; -n &lt;ns&gt;</code><br><span class="cmt">порты, selector и связанные endpoints</span></li>
@@ -157,7 +158,7 @@
     </table>
   </div>
 
-  <div class="card">
+  <div class="card" id="4-пример-корректная-readiness-probe">
     <h2 id="4-пример-корректная-readiness-probe">4. Пример: корректная readiness probe</h2>
     <pre class="code"><span class="k">readinessProbe:</span>
   <span class="k">httpGet:</span>
@@ -169,7 +170,7 @@
     <p class="cmt">Под попадает в Endpoints только после успешной проверки. Если путь или порт указаны неверно, сервис будет пустым, даже когда приложение работает.</p>
   </div>
 
-  <div class="card">
+  <div class="card" id="5-лучшие-практики">
     <h2 id="5-лучшие-практики">5. Лучшие практики</h2>
     <ul class="best">
       <li>Всегда задавайте readiness probe, иначе трафик пойдёт на неготовые поды</li>
@@ -180,12 +181,15 @@
     </ul>
   </div>
 
-  <div class="toc sticky-toc">
+  </div>
+
+  </div>
+
+<div class="toc sticky-toc">
   <h2>Содержание</h2>
   <ol>
     <li><a href="#1-порядок-диагностики-сетевой-проблемы">1. Порядок диагностики сетевой проблемы</a></li>
     <li><a href="#2-полезные-команды">2. Полезные команды</a></li>
-    <li><a href="#3-топ-типовых-проблем-сети-и-хранилища">3. Топ типовых проблем сети и хранилища</a></li>
     <li><a href="#4-пример-корректная-readiness-probe">4. Пример: корректная readiness probe</a></li>
     <li><a href="#5-лучшие-практики">5. Лучшие практики</a></li>
   </ol>
