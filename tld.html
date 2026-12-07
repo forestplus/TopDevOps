@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Team Lead DevOps · PayDigital · Полная подготовка · Дмитрий Парамонов</title>
+<style>
+:root{--bg:#0b1120;--panel:#111a2e;--card:#16213a;--card2:#1b2742;--text:#e6edf7;--muted:#94a3b8;--accent:#38bdf8;--green:#22c55e;--amber:#f59e0b;--red:#ef4444;--violet:#a78bfa;--pink:#ec4899;--border:#2a3a5c}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+header{background:linear-gradient(135deg,#0ea5e9,#6d28d9);color:#fff;padding:26px 20px;text-align:center;position:sticky;top:0;z-index:200;box-shadow:0 6px 18px rgba(0,0,0,.4)}
+header h1{margin:0 0 6px;font-size:1.55rem}header p{margin:0;opacity:.92;font-size:.92rem}
+.layout{max-width:1300px;margin:0 auto;padding:20px;display:flex;gap:20px}
+nav.toc{width:300px;flex-shrink:0;background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:14px;position:sticky;top:100px;align-self:flex-start;max-height:calc(100vh - 120px);overflow-y:auto}
+nav.toc h2{margin:0 0 8px;color:var(--accent);font-size:1rem}nav.toc ul{list-style:none;margin:0;padding:0}
+nav.toc li{margin-bottom:2px}nav.toc a{display:block;color:var(--muted);text-decoration:none;font-size:.84rem;padding:5px 9px;border-radius:7px;transition:.15s}
+nav.toc a:hover,nav.toc a.active{background:rgba(56,189,248,.12);color:var(--accent)}
+nav.toc .grp{color:#cbd5e1;font-weight:700;font-size:.74rem;text-transform:uppercase;letter-spacing:.04em;margin:12px 0 5px;padding-left:5px}
+main{flex:1;min-width:0}
+.searchbar{position:sticky;top:100px;z-index:50;background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:9px 13px;margin-bottom:16px;display:flex;gap:10px;align-items:center}
+.searchbar input{flex:1;background:#0a1326;border:1px solid var(--border);color:var(--text);padding:8px 12px;border-radius:8px;font-size:.93rem;outline:none}
+.searchbar input:focus{border-color:var(--accent)}.searchbar .count{color:var(--muted);font-size:.83rem;white-space:nowrap}
+section{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:20px;margin-bottom:18px;scroll-margin-top:110px}
+h2{margin:0 0 12px;color:var(--accent);border-bottom:1px solid var(--border);padding-bottom:8px;font-size:1.3rem}
+h3{color:var(--green);margin:18px 0 6px;font-size:1.05rem}h4{color:#f1f5f9;margin:14px 0 5px}
+p{margin:7px 0}ul,ol{padding-left:20px;margin:7px 0}li{margin-bottom:4px}
+code{background:#060d1f;color:#7dd3fc;padding:2px 5px;border-radius:4px;font-family:"Fira Code",monospace;font-size:.86em}
+.qa{background:var(--card);border-left:4px solid var(--accent);border-radius:9px;padding:12px 14px;margin:10px 0}
+.qa.red{border-left-color:var(--red)}.qa.amber{border-left-color:var(--amber)}.qa.green{border-left-color:var(--green)}.qa.violet{border-left-color:var(--violet)}.qa.pink{border-left-color:var(--pink)}
+.q{font-weight:700;color:#f8fafc;margin-bottom:5px}.a{color:var(--text)}
+.kp{background:rgba(34,197,94,.1);color:#bbf7d0;border:1px solid rgba(34,197,94,.25);padding:8px 12px;border-radius:7px;font-style:italic;margin-top:7px;font-size:.92rem}
+.tag{display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:.03em;text-transform:uppercase;padding:2px 8px;border-radius:999px;margin:0 5px 5px 0}
+.t-blue{background:rgba(56,189,248,.15);color:var(--accent)}.t-green{background:rgba(34,197,94,.15);color:var(--green)}.t-amber{background:rgba(245,158,11,.15);color:var(--amber)}.t-red{background:rgba(239,68,68,.15);color:var(--red)}.t-violet{background:rgba(167,139,250,.15);color:var(--violet)}.t-pink{background:rgba(236,72,153,.15);color:var(--pink)}
+table{width:100%;border-collapse:collapse;margin:10px 0;font-size:.9rem}th,td{border:1px solid var(--border);padding:8px 9px;vertical-align:top;text-align:left}th{background:#0a1326;color:var(--accent)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.card{background:var(--card2);border:1px solid var(--border);border-radius:10px;padding:12px}
+.pitch{background:#0a1326;border:1px dashed var(--accent);border-radius:10px;padding:12px 14px;white-space:pre-wrap;font-size:.93rem;color:#dbeafe}
+.toplink{display:inline-block;margin-top:8px;font-size:.8rem;color:var(--accent);text-decoration:none}.toplink:hover{text-decoration:underline}
+.note{background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.25);border-radius:8px;padding:9px 12px;color:#fde68a;font-size:.9rem}
+.hide{display:none!important}
+@media(max-width:980px){.layout{flex-direction:column}nav.toc{width:100%;position:relative;top:0;max-height:none}.searchbar{position:relative;top:0}section{scroll-margin-top:18px}.grid2,.grid3{grid-template-columns:1fr}header{position:relative}}
+</style>
+</head>
+<body id="top">
+<header>
+<h1>Team Lead DevOps · PayDigital (DigiKey Limited) — полная подготовка</h1>
+<p>Дмитрий Парамонов · ForeignPay / Pay Digital / eSIM · Kubernetes · AWS · PCI DSS · построение команды · AI</p>
+</header>
+<div class="layout">
+<nav class="toc">
+<h2>Навигация</h2>
+<div class="grp">Введение</div>
+<ul>
+<li><a href="#pitch">Спич от моего лица</a></li>
+<li><a href="#company">1. Компания PayDigital</a></li>
+<li><a href="#vacancy">2. Разбор вакансии</a></li>
+<li><a href="#match">3. Почему я = match</a></li>
+</ul>
+<div class="grp">Вопросы-ответы</div>
+<ul>
+<li><a href="#q-hr">4. HR / логистика / оформление</a></li>
+<li><a href="#q-team">5. Управление командой</a></li>
+<li><a href="#q-biz">6. Работа с бизнесом</a></li>
+<li><a href="#q-tech">7. Техника (K8s/AWS/CI/CD)</a></li>
+<li><a href="#q-pci">8. PCI DSS / безопасность</a></li>
+<li><a href="#q-ai">9. AI в работе команды</a></li>
+<li><a href="#q-behavior">10. Поведенческие (STAR)</a></li>
+</ul>
+<div class="grp">План и финал</div>
+<ul>
+<li><a href="#roadmap">11. План 30/60/90</a></li>
+<li><a href="#money">12. Зарплата / оформление</a></li>
+<li><a href="#questions-ask">13. Вопросы работодателю</a></li>
+<li><a href="#glossary">14. Глоссарий</a></li>
+<li><a href="#checklist">15. Чек-лист</a></li>
+</ul>
+</nav>
+<main>
+<div class="searchbar">
+<input id="search" type="text" placeholder="Поиск: PCI, AWS, Kubernetes, найм, 1-on-1, tech lead, инцидент, AI, roadmap, ИП…" />
+<span class="count" id="count"></span>
+</div>
+
+<!-- СПИЧ -->
+<section id="pitch">
+<h2>Спич от моего лица в контексте вакансии</h2>
+<div class="pitch">Добрый день! Меня зовут Дмитрий Парамонов. В IT я более 20 лет. Начинал как инженер технической поддержки и системный администратор — ставил Linux-серверы с нуля, настраивал сети, DNS, прокси, бэкапы, восстанавливал после отказов. Это база, на которой всё остальное построено.
+
+Потом вырос в DevOps/SRE/DevSecOps: строил CI/CD, контейнеризацию (Docker, Kubernetes/OpenShift), мониторинг (Prometheus, Grafana, VictoriaMetrics), автоматизацию (Ansible, Python, Bash), управление секретами (Vault), бэкапы, disaster recovery. Работал в энтерпрайзе — банк (ВТБ/Иннотех), финтех, крипто (международный опыт в ОАЭ) — где production-стабильность и безопасность не обсуждаются.
+
+Последние годы — в руководящих ролях: Team Lead DevOps, CIO. Нанимал и развивал людей, строил процессы с нуля (внедрял ITSM/ITIL на базе GLPI), был единой точкой входа между бизнесом и инженерией. Умею держать «что и когда», а «как» отдавать tech lead — считаю это здоровой парной моделью.
+
+Ваша вакансия мне интересна по нескольким причинам. Во-первых, это не «поддержать порядок», а «собрать команду и стать точкой входа бизнеса в инфраструктуру» — это то, чем я занимался всю карьеру. Во-вторых, парная модель с tech lead: я держу приоритеты/сроки/надёжность/людей, он — технические решения. В-третьих, вынос инфраструктуры в AWS — это инженерная задача, которую я готов вести с tech lead, опираясь на свой опыт K8s/Terraform/IaC. В-четвёртых, PCI DSS — у меня есть DevSecOps-практика в финтехе, готов углубиться в требования. В-пятых, AI — я активно внедряю ИИ-инструменты в работу команды (ассистенты для кода/IaC, автоматизация рутины, knowledge sharing) и приношу наработки.
+
+Формат: полная удалёнка по МСК мне подходит. По оформлению готов обсудить ГПХ с ИП. Готов к диалогу.</div>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- 1 COMPANY -->
+<section id="company">
+<h2>1. Компания PayDigital (DigiKey Limited)</h2>
+<span class="tag t-blue">с 2022 года</span><span class="tag t-green">финтех / цифровые товары</span>
+<span class="tag t-violet">РФ и СНГ</span><span class="tag t-amber">удалёнка МСК</span><span class="tag t-pink">ГПХ/ИП</span>
+<p><b>Суть.</b> С 2022 года помогают пользователям получать доступ к зарубежным цифровым сервисам, а партнёрам — монетизировать аудиторию. Работают с конечными пользователями и крупными компаниями РФ и СНГ. Продукт уже работает с крупными банками, телекомами и маркетплейсами — бизнес-модель устойчивая.</p>
+<h3>Три направления</h3>
+<div class="grid3">
+<div class="card"><h4>ForeignPay</h4><p>Сервис покупки зарубежных цифровых товаров для конечного пользователя (C-facing).</p></div>
+<div class="card"><h4>Pay Digital</h4><p>B2B-платформа с API и white-label витринами для партнёров. Интеграции, SLA, объёмы.</p></div>
+<div class="card"><h4>eSIM</h4><p>Мобильный интернет для путешественников в сотнях стран. Роуминг, партнёры-операторы.</p></div>
+</div>
+<h3>Что это значит для инфраструктурного Team Lead</h3>
+<ul>
+<li><b>Платёжная доменная зона</b> → PCI DSS, безопасность данных карт/платежей, комплаенс.</li>
+<li><b>Зарубежные сервисы / международные платежи</b> → санкционная специфика, гео-распределение, латентность, отказоустойчивость.</li>
+<li><b>Мультидоменность (3 продукта)</b> → единая инфраструктурная точка входа для бизнеса по всем доменам.</li>
+<li><b>B2B API + партнёры</b> → SLA, rate limiting, наблюдаемость, интеграции с банками/телекомами/маркетплейсами.</li>
+<li><b>eSIM/сотни стран</b> → глобальная доступность, CDN, edge, мониторинг из разных регионов.</li>
+</ul>
+<div class="note"><b>Ключевой контекст:</b> вы приходите в <b>инфраструктурную команду цифровых товаров</b> — то есть в ядро платёжного домена. Здесь надёжность = деньги напрямую («решения отражаются на марже и прибыли, результат видно в цифрах»).</div>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- 2 VACANCY -->
+<section id="vacancy">
+<h2>2. Разбор вакансии: что реально хотят</h2>
+<h3>Честно о том, куда вы придёте (важно)</h3>
+<ul>
+<li>Команда <b>только собралась</b>, всё держится на руководителе функции — «это неправильно».</li>
+<li>Задача: <b>сделать так, чтобы команда работала без него</b> (снять bus-factor).</li>
+<li>Впереди: <b>найм</b>, <b>вынос инфраструктурного слоя в AWS</b>, <b>выстраивание процессов, которых пока нет</b>.</li>
+<li>«Много всего одновременно» — это осознанный фильтр: <b>не для тех, кто хочет стабильность</b>.</li>
+<li>Рядом <b>Head of DevOps</b> — даёт направление и полномочия, не лезет через голову.</li>
+</ul>
+<h3>Модель ролей (парная)</h3>
+<table>
+<tr><th>Роль</th><th>Зона ответственности</th></tr>
+<tr><td><b>Team Lead (вы)</b></td><td>«Что и когда»: люди, приоритеты, сроки, надёжность домена, бизнес, процессы, найм, 1-on-1, бэклог от ёмкости, инциденты/постмортемы, ретро, поставщики.</td></tr>
+<tr><td><b>Tech Lead команды</b></td><td>«Как»: архитектурные и технические решения, выбор технологий, качество реализации.</td></tr>
+<tr><td><b>Head of DevOps</b></td><td>Направление функции, полномочия, стратегия. Ваш спонсор, не микроменеджер.</td></tr>
+</table>
+<h3>Текущая команда и планы</h3>
+<p>3 DevOps-инженера: 1 tech lead, 1 senior, 1 middle. В планах найм: ещё 1 senior + 1 SecOps.</p>
+<h3>Что они НЕ требуют (важно)</h3>
+<ul>
+<li>❌ Не нужен «архитектор, который всё решает сам» — технику ведёт tech lead.</li>
+<li>❌ Не нужна «стабильная команда с готовыми процессами».</li>
+<li>❌ Не требуется deep-ML/AI-разработка — ценится <b>применение AI в работе команды</b>.</li>
+</ul>
+<div class="kp">Ваша формула: «Я инженер-руководитель: держу «что и когда», строю команду и процессы, говорю с бизнесом, снимаю bus-factor — а «как» отдаю tech lead. Прихожу не поддерживать порядок, а собирать систему».</div>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- 3 MATCH -->
+<section id="match">
+<h2>3. Почему я = match (карта соответствия)</h2>
+<table>
+<tr><th>Требование / задача</th><th>Ваша опора из резюме</th></tr>
+<tr><td>Руководитель из инженеров, вёл команду</td><td>CIO, Team Lead DevOps, ~9 лет в руководящих/лидерских ролях; найм, метрики, бэклог.</td></tr>
+<tr><td>Нанимал и растил людей</td><td>Опыт найма, buddy/наставничество, матрица компетенций, 1-on-1.</td></tr>
+<tr><td>Договариваться с бизнесом</td><td>Работа с заказчиком/топом в энтерпрайзе (ВТБ/Иннотех), снятие потребностей, защита решений.</td></tr>
+<tr><td>Понимать, что происходит в инфраструктуре</td><td>20+ лет: Linux/Windows sysadmin → DevOps/SRE/DevSecOps; K8s, Docker, Ansible, CI/CD, мониторинг, БД, сети.</td></tr>
+<tr><td>Выстраивание процессов с нуля</td><td>ITSM/ITIL на базе GLPI, runbooks, change/incident management, постмортемы.</td></tr>
+<tr><td>Kubernetes</td><td>OpenShift/OKD, K8s в проде, Helm, GitOps, HA-кластеры.</td></tr>
+<tr><td>AWS / миграция в облако</td><td>Terraform, IaC, K8s-база → AWS-сервисы (EKS, EC2, VPC, IAM, RDS, S3, Secrets Manager, CloudWatch) закрываются быстро.</td></tr>
+<tr><td>PCI DSS</td><td>Зона роста: закрываю через DevSecOps, финтех/крипто, безопасность платежей + готовность углубиться.</td></tr>
+<tr><td>AI в работе команды</td><td>Свежий фокус: изучаю AI, внедрение ИИ-инструментов в процессы команды, claude/cowork.</td></tr>
+<tr><td>Английский / международный опыт</td><td>ОАЭ, мультикультурные команды, рабочий английский.</td></tr>
+<tr><td>Удалёнка МСК</td><td>Готов, синхронно по МСК.</td></tr>
+</table>
+<div class="grid2">
+<div class="card"><h4>Сильные стороны</h4><ul>
+<li>Строил команды и процессы с нуля — это их главный запрос.</li>
+<li>Инженерная база под руководителем: понимаю «что происходит в инфраструктуре».</li>
+<li>Финтех/крипто/банк — платёжный домен не чужой.</li>
+<li>AI — прямой пункт вакансии, ваш свежий козырь.</li>
+<li>Английский + международный опыт.</li>
+</ul></div>
+<div class="card"><h4>Зоны роста → как закрываю</h4><ul>
+<li><b>PCI DSS</b> — нет явного опыта: приношу DevSecOps + финтех-безопасность + готовность к сертификации/погружению.</li>
+<li><b>AWS</b> — нет явного AWS в резюме: есть K8s/Terraform/Ansible — фундамент; AWS-специфику учу на практике в рамках миграции.</li>
+<li><b>Парная модель</b> — показать, что умею НЕ лезть в «как», а делегировать tech lead.</li>
+</ul></div>
+</div>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- 4 Q HR -->
+<section id="q-hr">
+<h2>4. HR / логистика / оформление</h2>
+<div class="qa pink" data-search><div class="q">Почему вы хотите эту роль, а не Lead SRE / DevOps Lead?</div><div class="a">Потому что здесь роль именно про <b>сборку команды и точку входа бизнеса</b>, а не про «тушить прод» в одиночку. Мне интересно построить систему, которая работает без одного героя — это вызов уровня «лидер + инженер». Плюс парная модель с tech lead: я держу «что и когда», он «как» — это зрелая организация, в которой я могу быть максимально полезен.</div></div>
+<div class="qa" data-search><div class="q">Почему уходите с текущей позиции?</div><div class="a">Текущая роль — это уже «налаженный порядок», а мне хочется строить. В PayDigital я не прихожу на чужое: задаю процессы, культуру, рост людей. Это осознанный выбор — вернуться в режим созидания с инженерным фундаментом.</div></div>
+<div class="qa" data-search><div class="q">Готовы ли вы к хаосу и «много всего одновременно»?</div><div class="a">Да, это мой профиль. Я строил процессы с нуля (GLPI/ITSM), работал в режимах «эксплуатация + модернизация одновременно», где нельзя остановить бизнес. Я умею приоритизировать по риску и эффекту и держать команду в фокусе, когда вокруг неопределённость.</div></div>
+<div class="qa amber" data-search><div class="q">Оформление ГПХ с ИП/самозанятостью — подходит?</div><div class="a">Готов обсудить. Уточните, пожалуйста, формат: если нужен ИП — я могу открыть/имею возможность работать по ИП; по самозанятости — лимиты дохода для физлица-самозанятого (2.4 млн/год) не покрывают уровень Team Lead, поэтому реалистичнее ИП. Прошу подтвердить, какой формат для вас основной.</div><div class="kp">Не скрывайте: в вашем резюме по ИП/самозанятости «Нет». Заранее решите, готовы ли открыть ИП — это блокирующий вопрос для HR.</div></div>
+<div class="qa" data-search><div class="q">Ожидания по доходу?</div><div class="a">Вакансия без вилки — спросите бюджет первым. Ориентир для Team Lead в финтехе на удалёнке с ИП: <b>350–500K net</b> (зависит от состава и бонусов). Готов обсуждать: важны роль, полномочия, команда, AI-фокус и влияние на маржу.</div></div>
+<div class="qa" data-search><div class="q">Формат и часовой пояс?</div><div class="a">Полная удалёнка по МСК — подходит. Гибкий график ок, при синхронизации с командой и доступности для инцидентов/бизнеса.</div></div>
+<div class="qa" data-search><div class="q">Когда готовы приступить?</div><div class="a">Обсуждаемо, обычно 2–4 недели (передача/отработка). Могу раньше при готовности.</div></div>
+<div class="qa" data-search><div class="q">Есть ли ограничения по визе/релокации?</div><div class="a">Нет. Гражданин РФ, готов к удалёнке по МСК. Ограничений по командировкам нет.</div></div>
+<div class="qa" data-search><div class="q">Как вы относитесь к корпоративной культуре на удалёнке?</div><div class="a">Положительно. У меня есть опыт работы в международных распределённых командах (ОАЭ). Ценю регулярные синхронизации, неформальные встречи, прозрачность. Корпоративная валюта и мерч — приятный бонус, но главное — живое общение и доверие.</div></div>
+<div class="qa" data-search><div class="q">Что знаете о наших продуктах (ForeignPay, Pay Digital, eSIM)?</div><div class="a">ForeignPay — сервис покупки зарубежных цифровых товаров для конечных пользователей. Pay Digital — B2B-платформа с API и white-label витринами для партнёров (банки, телекомы, маркетплейсы). eSIM — мобильный интернет для путешественников в сотнях стран. Все три направления работают в платёжном домене, что требует высокой надёжности и безопасности (PCI DSS).</div></div>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- 5 Q TEAM -->
+<section id="q-team">
+<h2>5. Управление командой (Team Lead)</h2>
+<div class="qa green" data-search><div class="q">Как вы снимете bus-factor, когда всё держится на руководителе функции?</div><div class="a">Три шага: (1) <b>прозрачность</b> — вынести скрытые знания в runbooks, ADR, документацию, единый вход для бизнеса; (2) <b>распределение</b> — зоны ответственности по доменам, deputy/напарник на каждом критичном участке, ротация on-call; (3) <b>процессы</b> — бэклог от ёмкости, приоритизация, ретро, чтобы команда принимала решения без «позвоним шефу». Я целенаправленно делаю себя ненужным в рутине — это и есть критерий успеха.</div></div>
+<div class="qa" data-search><div class="q">Как устроите 1-on-1 и рост людей?</div><div class="a">Регулярные 1-on-1 (не «статус», а развитие/блокеры/мотивация), индивидуальные цели, матрица компетенций, план роста (middle→senior→lead), право на ошибку в экспериментах, blameless-культура. Для tech lead — отдельный трек: он ведёт «как», я не подрезаю его авторитет.</div></div>
+<div class="qa" data-search><div class="q">Как будете нанимать (senior + SecOps)?</div><div class="a">Профиль от реальных дыр команды: senior — закрыть дефицит ёмкости по домену; SecOps — усилить безопасность (PCI DSS, секреты, комплаенс) — это прямое попадание в их боли. Формат: чёткий скоринг, практические задачи, оценка «инженер + командный игрок», вовлечение команды в интервью. Я закрываю найм и онбординг, Head of DevOps — стратегию.</div></div>
+<div class="qa red" data-search><div class="q">Как вы будете держать «что и когда», не лезя в «как»?</div><div class="a">Осознанно. Я задаю рамку: цель, приоритет, срок, критерий приёмки, риск — и спрашиваю tech lead «как вы это видите», а не диктую решение. Мой вклад в технику — экспертиза и вопросы, а не директивы. Это работает, потому что я сам инженер и понимаю «как» на уровне, достаточном для оценки реалистичности, но не подменяю владельца решения.</div><div class="kp">«Я не конкурирую с tech lead — я снимаю с него бизнес-шум, чтобы он занимался техникой. Это усиливает обоих».</div></div>
+<div class="qa" data-search><div class="q">Как приоритизировать бэклог от реальной ёмкости?</div><div class="a">Вместимость команды (capacity), а не «хотелки». Метод: разбить на потоки (инциденты/долг/проекты/поддержка бизнеса) с фиксированными квотами (напр. 40/30/20/10). Приоритизация по impact×effort×risk. Прозрачный бэклог, регулярное уточнение с бизнесом, буфер под непредвиденное. Никаких «всё срочно» — есть ранжирование.</div></div>
+<div class="qa" data-search><div class="q">Как строить отношения с Head of DevOps?</div><div class="a">Он — направление и полномочия, я — исполнение и команда. Регулярный sync, единый язык приоритетов, эскалация рисков без сюрпризов, совместная защита roadmap перед бизнесом. Я не жду указаний по рутине и не лезу в стратегию без запроса — работаю в паре.</div></div>
+<div class="qa" data-search><div class="q">Какие метрики команды вы введёте?</div><div class="a">Доставка: lead time, throughput, предсказуемость сроков. Надёжность: MTTR, частота/тяжесть инцидентов, SLO домена, bus-factor (доля критичных знаний без второго владельца). Люди: 1-on-1 покрытие, рост компетенций, eNPS/удовлетворённость, текучесть. Бизнес: доля задач от бизнеса, закрытых в срок, SLA по домену.</div></div>
+<div class="qa" data-search><div class="q">Как разрешать конфликт в команде / с tech lead?</div><div class="a">Сначала 1-on-1 и факты, не эмоции. Разделять «человек» и «задача». Если конфликт про решения — опираться на критерии (риск, срок, эффект) и ADR. Если про роли — вернуться к договорённости «что/когда» vs «как». Эскалация к Head of DevOps — как инструмент, а не как жалоба.</div></div>
+<div class="qa" data-search><div class="q">Как вы будете онбордить новых людей (senior/SecOps)?</div><div class="a">Структурированный онбординг: (1) первая неделя — знакомство с командой, доменами, процессами, доступами; (2) первый месяц — ментор от команды, первые задачи под присмотром, 1-on-1 с Team Lead; (3) первый квартал — самостоятельная работа по зоне ответственности, обратная связь. Для SecOps — отдельный трек по PCI DSS и безопасности.</div></div>
+<div class="qa" data-search><div class="q">Как вы будете работать с middle-инженером, чтобы он вырос?</div><div class="a">Индивидуальный план роста: определить сильные стороны и зоны развития, дать задачи на грани компетенций (не слишком легко, не слишком сложно), менторство от senior/tech lead, регулярная обратная связь, право на ошибку. Цель — чтобы middle стал самостоятельным senior за 12–18 месяцев.</div></div>
+<div class="qa" data-search><div class="q">Как вы будете держать команду мотивированной в режиме «много всего одновременно»?</div><div class="a">Прозрачность: команда понимает, зачем мы это делаем и какой результат ждём. Признание: отмечаем успехи, даже маленькие. Право на ошибку: blameless-культура. Рост: видимые перспективы (middle→senior, senior→tech lead). Баланс: буфер в бэклоге под непредвиденное, чтобы не было постоянного овертайма.</div></div>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- 6 Q BIZ -->
+<section id="q-biz">
+<h2>6. Работа с бизнесом</h2>
+<div class="qa green" data-search><div class="q">Что значит «единая точка входа для бизнеса» и как её построить?</div><div class="a">Сейчас бизнес, вероятно, ходит к разным инженерам и к руководителю функции. Строю единый канал: один бэклог/портал заявок, понятный SLA на приём и обработку, дежурный/владельцы по доменам, регулярные статусы. Бизнес получает «окно» в инфраструктуру, команда — защищённость от хаотичных запросов. Это ITSM-мышление (у меня опыт GLPI/ITIL) — применимо напрямую.</div></div>
+<div class="qa" data-search><div class="q">Как договариваться о сроках, когда бизнес хочет «всё вчера»?</div><div class="a">Через прозрачность ёмкости и последствий. Не «нет», а «да, если приоритет X отодвинем, и вот цена». Показываю карту зависимостей и риски. Фиксирую договорённости письменно. Для критичных платёжных дат (акции, релизы партнёров) — отдельный fast-lane с pre-approval.</div></div>
+<div class="qa red" data-search><div class="q">Как держать «надёжность домена» в платёжном продукте?</div><div class="a">SLO по каждому домену (ForeignPay, Pay Digital, eSIM) с error budget; алерты на симптомы пользователя (ошибки платежей, латентность, отказы API), а не на «CPU высокий»; runbooks и on-call; постмортемы с action items в бэклоге; регулярные DR/нагрузочные проверки; защита от деградации при деплоях (canary, rollback). Надёжность = деньги, поэтому она приоритет над фичами при исчерпанном бюджете ошибок.</div></div>
+<div class="qa" data-search><div class="q">Как вести инциденты и постмортемы?</div><div class="a">Чёткая цепочка: обнаружение → оценка impact → стабилизация (fix/rollback) → коммуникация бизнесу → root cause → blameless-постмортем → action items с владельцами и сроками → проверка выполнения. Я как SRE-лид знаю: инцидент — не «виноватый», а сигнал о дыре в системе/процессе.</div></div>
+<div class="qa" data-search><div class="q">Как говорить с бизнесом на его языке?</div><div class="a">Не «мы обновляем K8s», а «мы снижаем риск простоя платежей и ускоряем запуск партнёрских витрин». Говорю цифрами: время обработки, доля отказов, скорость доставки, стоимость. Регулярные статусы и roadmap, который бизнес понимает.</div></div>
+<div class="qa" data-search><div class="q">Ежедневная работа с поставщиками — что там?</div><div class="a">Платёжные провайдеры, банки, телекомы (eSIM-операторы), облако/CDN, вендоры. Моя роль: SLA, эскалации, деградации, интеграции, безопасность, сроки. Строю реестр критичных поставщиков, их риски и планы на случай отказа — это часть надёжности домена.</div></div>
+<div class="qa" data-search><div class="q">Как вы будете работать с продуктовыми командами (ForeignPay, Pay Digital, eSIM)?</div><div class="a">Как инфраструктурный партнёр: понимаю их roadmap, помогаю с оценкой инфраструктурных рисков и сроков, обеспечиваю надёжность и масштабируемость. Регулярные синхронизации, совместное планирование, прозрачный SLA. Не «инфраструктура как сервис», а «инфраструктура как партнёр».</div></div>
+<div class="qa" data-search><div class="q">Как вы будете отчитываться перед Head of DevOps и бизнесом?</div><div class="a">Регулярные статусы: еженедельно — операционные метрики (инциденты, доставка, бэклог), ежемесячно — стратегические (миграция AWS, найм, рост команды, PCI DSS). Формат: цифры + контекст + риски + запросы на поддержку. Не «всё хорошо», а прозрачная картина.</div></div>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- 7 Q TECH -->
+<section id="q-tech">
+<h2>7. Технические вопросы (K8s / AWS / CI/CD / мониторинг)</h2>
+<div class="qa green" data-search><div class="q">Насколько глубоко вы знаете Kubernetes (для оценки реалистичности с tech lead)?</div><div class="a">Уверенно на уровне эксплуатации и архитектуры: control plane, etcd, CNI, Ingress, Service Mesh, RBAC, NetworkPolicy, PDB, HPA/VPA, Helm, GitOps, многокластерные стратегии, OpenShift/OKD. Я не «K8s-разработчик», но понимаю модель и ограничения достаточно, чтобы оценивать сроки и риски решений tech lead.</div></div>
+<div class="qa amber" data-search><div class="q">Как вы будете вести вынос инфраструктурного слоя в AWS?</div><div class="a">Как инженерную программу с tech lead: (1) инвентаризация текущей инфраструктуры и зависимостей; (2) целевая архитектура AWS (VPC/подсети, IAM least-privilege, EKS, RDS/Aurora, S3, Secrets Manager, ElastiCache, ALB/NLB, CloudWatch); (3) IaC (Terraform) + GitOps; (4) волновая миграция (некритичное→критичное) с rollback-планами; (5) безопасность/комплаенс (PCI-скоуп) с ИБ/SecOps; (6) мониторинг и стоимость (FinOps). Я держу сроки/приоритеты/риски, tech lead — «как».</div></div>
+<div class="qa" data-search><div class="q">AWS-сервисы, которые вы знаете/примените?</div><div class="a">EKS (K8s), EC2, VPC/Security Groups, IAM, RDS/Aurora, S3, CloudFront, ALB/NLB, Route53, Secrets Manager, CloudWatch, ElastiCache, SQS/SNS, KMS, WAF/Shield (DDoS), ECR. Плюс IaC через Terraform. Если в команде есть AWS-экспертиза — усиливаю; если нет — вношу через найм и обучение.</div></div>
+<div class="qa" data-search><div class="q">CI/CD для платёжного домена — что критично?</div><div class="a">Pipeline as code, protected branches, environment approvals для prod, сканирование (SAST/DAST/контейнеры/зависимости), управление секретами (Vault/Secrets Manager, не в Git), canary/blue-green с автоткатом по метрикам, версионирование артефактов, audit trail. Для платежей — разделение сред и контроль доступа к prod-данным.</div></div>
+<div class="qa" data-search><div class="q">Мониторинг/observability в мультидоменной платформе?</div><div class="a">Метрики (Prometheus/VictoriaMetrics + Grafana), логи (Loki/ELK), трейсинг (OTel/Jaeger) для сквозной трассировки API-вызовов между доменами, бизнес-метрики (успешность платежей, latency, отказы по партнёрам), SLO/error budget, синтетика из разных регионов (для eSIM/зарубежных сервисов), алерты на симптомы с runbook-ссылками.</div></div>
+<div class="qa" data-search><div class="q">Как обеспечить отказоустойчивость при работе с зарубежными сервисами?</div><div class="a">Мульти-регион/мульти-AZ, graceful degradation, таймауты и retry с backoff, circuit breaker на внешних провайдерах, кэширование, очереди для сглаживания пиков, DR-тесты, failover-сценарии, мониторинг латентности до внешних API. Для платёжных транзакций — идемпотентность и корректная обработка ретраев (не задвоить списания).</div></div>
+<div class="qa" data-search><div class="q">Как вы будете работать с tech lead по техническим решениям?</div><div class="a">Партнёрство: я задаю рамку (цель, срок, риск, критерии приёмки), он предлагает решение. Если вижу риски — задаю вопросы, но не диктую. Если решение спорное — делаем PoC или ADR. Моя задача — убедиться, что решение реалистично по срокам и рискам, а не выбрать технологию за него.</div></div>
+<div class="qa" data-search><div class="q">Как вы будете оценивать качество кода и инфраструктуры в команде?</div><div class="a">Через процессы, а не микроменеджмент: code review (tech lead + senior), автоматические проверки в CI (линтеры, тесты, сканирование), метрики качества (покрытие тестами, техдолг), ретро с разбором «что можно было лучше». Я как Team Lead смотрю на тренды, а не на каждый коммит.</div></div>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- 8 Q PCI -->
+<section id="q-pci">
+<h2>8. PCI DSS / безопасность (зона роста — закрываем)</h2>
+<div class="qa red" data-search><div class="q">У вас нет явного опыта PCI DSS. Как вы это закроете?</div><div class="a">Честно: я не «PCI-аудитор», но как DevSecOps/SRE-лид в финтехе я практикую то, что PCI требует: сегментация CDE (cardholder data environment), least-privilege, шифрование at rest/in transit, управление секретами/ключами (Vault/KMS), логирование и аудит, мониторинг целостности, контроль уязвимостей, безопасный SDLC, MFA, управление доступом. Я готов быстро углубиться в конкретные требования PCI DSS v4.x и работать с ИБ/аудиторами. Плюс в планах найм SecOps — это усилит домен.</div><div class="kp">Не выдумывайте опыт. Покажите понимание принципов PCI + готовность к погружению + практику DevSecOps. Это зрелая позиция для лида.</div></div>
+<div class="qa" data-search><div class="q">Что такое CDE и зачем сегментация?</div><div class="a">Cardholder Data Environment — окружение, где хранятся/обрабатываются/передаются данные карт. Сегментация изолирует CDE от остальной сети, чтобы сузить scope аудита и снизить поверхность атаки. Практика: отдельные VPC/подсети, firewall-политики, запрет доступа извне, мониторинг границ.</div></div>
+<div class="qa" data-search><div class="q">Как PCI влияет на инфраструктуру и деплой?</div><div class="a">Разделение сред (prod/тест), контроль изменений (change management), отсутствие реальных PAN в логах/тестах (токенизация/маскирование), шифрование, управление ключами, MFA для доступа, журналирование и аудит, регулярные сканы уязвимостей и пентесты. Как Team Lead я встрою это в процессы команды и CI/CD, а не «сверху».</div></div>
+<div class="qa" data-search><div class="q">Как вы будете работать с SecOps (которого будут нанимать)?</div><div class="a">Партнёрство: SecOps владеет требованиями безопасности/комплаенса, я — их интеграцией в процессы и доставку. Совместные threat modeling, security-гейты в CI/CD, реестр рисков, инциденты ИБ в едином контуре с infra-инцидентами. Не перекладываю безопасность на «специалиста», а делаю её частью команды.</div></div>
+<div class="qa" data-search><div class="q">Как вы будете управлять секретами в платёжном домене?</div><div class="a">Vault или AWS Secrets Manager — единое хранилище, ротация, аудит доступа, интеграция с K8s (External Secrets Operator), запрет секретов в Git/логах. Для PCI — отдельный контур для ключей шифрования, HSM если требуется. Мониторинг попыток несанкционированного доступа.</div></div>
+<div class="qa" data-search><div class="q">Как вы будете работать с ИБ-отделом/аудиторами?</div><div class="a">Партнёрство, а не противостояние. Регулярные sync по требованиям, совместная оценка рисков, прозрачность по статусу compliance, быстрые ответы на запросы. Я как Team Lead — мост между ИБ и инженерной командой: перевожу требования на язык задач и процессов.</div></div>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- 9 Q AI -->
+<section id="q-ai">
+<h2>9. AI в работе команды (прямой пункт вакансии)</h2>
+<div class="qa violet" data-search><div class="q">Как вы внедряете AI в работу DevOps-команды?</div><div class="a">Практически, с метриками: (1) ассистенты для генерации/ревью кода и IaC (Terraform/Ansible/K8s манифесты); (2) автоматизация рутины — разбор логов, черновики runbooks, суммаризация инцидентов; (3) knowledge sharing — внутренний поиск по документации/постмортемам; (4) ускорение онбординга. Я измеряю эффект: время на задачу, доля ручного труда, качество. Не «AI ради AI», а снятие конкретной боли.</div></div>
+<div class="qa" data-search><div class="q">Что вы знаете про claude corp cowork и как примените?</div><div class="a">Это корпоративные ИИ-ассистенты/коллаборация с моделью в рабочем контуре. Применение: общие промпт-библиотеки команды, шаблоны для типовых задач (написание плейбуков, анализ алертов, генерация тестов), шаринг знаний и best practices через единый инструмент. Я приношу свои наработки по промптам и workflow и готов адаптировать их под политику безопасности компании (данные в контуре, без утечки секретов).</div></div>
+<div class="qa" data-search><div class="q">Как внедрить AI безопасно в платёжном домене?</div><div class="a">Политика: какие данные можно передавать ИИ (никаких PAN/секретов/ПДн в публичные LLM без обезличивания), использование корпоративных/on-prem-контуров, human-in-the-loop для решений, аудит промптов/выводов, защита от prompt injection. Я как DevSecOps-лид задаю границы использования, а команда получает пользу без риска комплаенса.</div></div>
+<div class="qa" data-search><div class="q">Как «принести свои наработки» и обсудить?</div><div class="a">Покажу конкретное: примеры промпт-шаблонов для IaC/ревью, автоматизацию разбора инцидентов, внутренний knowledge-инструмент, метрики эффекта на прошлых задачах. Готов к диалогу: вы покажете свои боли — я предложу, где AI их снимет в первую очередь.</div></div>
+<div class="qa" data-search><div class="q">Как вы будете измерять эффект от AI в команде?</div><div class="a">Метрики: время на задачу (до/после внедрения), доля ручного труда (автоматизировано vs вручную), качество (ошибки в коде/конфигурациях), удовлетворённость команды (опросы). Не «мы используем AI», а «AI сэкономил X часов/неделю и снизил ошибки на Y%».</div></div>
+<div class="qa" data-search><div class="q">Как вы будете обучать команду работе с AI?</div><div class="a">Внутренние воркшопы: базовый уровень (как писать промпты, что можно/нельзя), продвинутый (шаблоны для конкретных задач), обмен опытом (регулярные демо от членов команды). Документация: best practices, примеры промптов, политика безопасности. Не «обязаловка», а инструмент для облегчения работы.</div></div>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- 10 Q BEHAVIOR -->
+<section id="q-behavior">
+<h2>10. Поведенческие вопросы (STAR)</h2>
+<div class="qa" data-search><div class="q">Расскажите, как вы строили команду/процессы с нуля.</div><div class="a"><b>STAR:</b> Ситуация — не было процессов (GLPI/ITSM) в энтерпрайзе; Задача — внедрить ITSM/ITIL и выстроить работу; Действия — аудит, целевая архитектура процессов, внедрение на базе GLPI, обучение команды, метрики, интеграция с бизнесом; Результат — единый вход, прозрачные процессы, снижение хаоса, измеримые SLA. Подставьте конкретные цифры из своего опыта.</div></div>
+<div class="qa" data-search><div class="q">Расскажите о сложном инциденте и вашей роли.</div><div class="a"><b>STAR:</b> деградация платёжного/infra-сервиса; роль — координация, стабилизация, коммуникация бизнесу, blameless-постмортем, предотвращение повтора через автоматизацию/мониторинг/процесс. Покажите дисциплину, а не «героизм».</div></div>
+<div class="qa" data-search><div class="q">Расскажите о конфликте с бизнесом/заказчиком.</div><div class="a"><b>STAR:</b> «всё срочно» vs реальная ёмкость; действия — прозрачная приоритизация, карта рисков, договорённость о fast-lane для критичного; результат — сохранённое доверие и выполнимые сроки.</div></div>
+<div class="qa" data-search><div class="q">Расскажите о найме/росте человека.</div><div class="a"><b>STAR:</b> закрыли дыру (senior/SecOps-профиль), ввели, дали наставника, поставили цели; результат — человек вырос, bus-factor снижен.</div></div>
+<div class="qa" data-search><div class="q">Расскажите о провале.</div><div class="a">Blameless: что пошло не так, корневая причина в процессе/системе, что изменили. Честность и обучение важнее «идеальной истории».</div></div>
+<div class="qa" data-search><div class="q">Расскажите, как вы принимали сложное решение.</div><div class="a"><b>STAR:</b> ситуация с неопределённостью (например, миграция/выбор технологии); действия — сбор данных, PoC, оценка рисков, консультация с командой/stakeholder'ами; результат — решение с измеримым эффектом.</div></div>
+<div class="qa" data-search><div class="q">Расскажите, как вы работали с трудным человеком в команде.</div><div class="a"><b>STAR:</b> ситуация (конфликт/невыполнение/токсичность); действия — 1-on-1, факты, обратная связь, план действий; результат — улучшение или расставание с сохранением уважения.</div></div>
+<div class="qa" data-search><div class="q">Расскажите, как вы влияли на решение без формальной власти.</div><div class="a"><b>STAR:</b> ситуация (нужно убедить другую команду/лида); действия — данные, аргументы, совместный PoC, win-win; результат — принятое решение и усиление отношений.</div></div>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- 11 ROADMAP -->
+<section id="roadmap">
+<h2>11. План 30 / 60 / 90 дней</h2>
+<div class="grid3">
+<div class="card"><h4>0–30 дней</h4><ul>
+<li>Знакомство: команда, tech lead, Head of DevOps, бизнес-заказчики, поставщики.</li>
+<li>Аудит: текущие процессы, инциденты, бэклог, bus-factor, зоны риска по 3 доменам.</li>
+<li>Единая точка входа для бизнеса (хотя бы временная).</li>
+<li>Профиль и старт найма (senior/SecOps).</li>
+<li>Карта AWS-миграции вместе с tech lead.</li>
+</ul></div>
+<div class="card"><h4>31–60 дней</h4><ul>
+<li>Прозрачный бэклог и планирование от ёмкости.</li>
+<li>Регламент инцидентов и постмортемов, SLO по доменам.</li>
+<li>1-on-1 ритм, матрица компетенций, планы роста.</li>
+<li>Первые шаги AWS-миграции (PoC/первый домен).</li>
+<li>Безопасность: границы PCI-скоупа, политика AI-использования.</li>
+</ul></div>
+<div class="card"><h4>61–90 дней</h4><ul>
+<li>Команда работает без «через шефа» (bus-factor падает).</li>
+<li>Волна миграции в AWS + мониторинг/стоимость.</li>
+<li>AI-инструменты в workflow команды с метриками.</li>
+<li>Ретро-ритм, процессы закреплены, бизнес видит SLA.</li>
+<li>Найм закрыт/в воронке, онбординг работает.</li>
+</ul></div>
+</div>
+<div class="kp">Принцип: «доверие → прозрачность → процессы → автономность команды → миграция и рост». Я целенаправленно убираю зависимость от одного человека».</div>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- 12 MONEY -->
+<section id="money">
+<h2>12. Зарплата / оформление / логистика</h2>
+<h3>Рынок (удалёнка РФ, 2026, Team Lead DevOps в финтехе)</h3>
+<table>
+<tr><th>Уровень</th><th>Вилка net (RUB)</th><th>Примечание</th></tr>
+<tr><td>DevOps Engineer (senior)</td><td>280–420K</td><td>без управления</td></tr>
+<tr><td>Team Lead / Lead DevOps</td><td>380–550K</td><td>команда + бизнес</td></tr>
+<tr><td>Head of / Platform Lead</td><td>500–700K+</td><td>функция/стратегия</td></tr>
+</table>
+<p>Ваш профиль (20+ лет, руководство, финтех/крипто, международный опыт, AI-фокус) — уверенный <b>Team Lead / Lead</b>. Ориентир для обсуждения: <b>400–500K net</b>. Вакансия без вилки — спросите бюджет первым.</p>
+<h3>Оформление ГПХ (важно)</h3>
+<ul>
+<li>Компания работает с <b>ИП и самозанятыми</b>. Для уровня Team Lead реалистичен формат <b>ИП</b> (у самозанятого лимит 2.4 млн ₽/год — не покрывает).</li>
+<li>В вашем резюме по ИП/самозанятости «Нет» → заранее решите: готовы ли открыть ИП (или уже есть). Это блокирующий вопрос для HR.</li>
+<li>Уточните: налоги/взносы, больничные/отпуск (ГПХ ≠ ТК РФ), испытательный срок, бонусы, компенсация оборудования/обучения (в описании есть 100% на развитие и английский — уточните, распространяется ли на ГПХ).</li>
+</ul>
+<div class="note">Плюсы компании, которые стоит проговорить как «мне важно»: влияние на маржу/прибыль (видно в цифрах), оценка 360/перфоманс-ревью (рост), полномочия от Head of DevOps, живая культура даже на удалёнке, AI-фокус.</div>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- 13 QUESTIONS TO ASK -->
+<section id="questions-ask">
+<h2>13. Вопросы работодателю</h2>
+<div class="grid2">
+<div class="card"><h4>Стратегия / роль</h4><ul>
+<li>Какие 2–3 главные боли домена в первые 3 месяца?</li>
+<li>Как сейчас устроена граница «что/когда» (я) и «как» (tech lead)? Есть ли трения?</li>
+<li>Какой горизонт и критерии успеха AWS-миграции?</li>
+<li>Какие полномочия у Team Lead по найму/приоритетам/бюджету?</li>
+<li>Почему сейчас открыта роль — рост или уход?</li>
+</ul></div>
+<div class="card"><h4>Команда / процессы</h4><ul>
+<li>Как команда работает сейчас без процессов? Что держит руководитель функции?</li>
+<li>Какой bus-factor сегодня и по каким участкам?</li>
+<li>Как устроен on-call и дежурства по 3 доменам?</li>
+<li>Как сейчас идёт работа с бизнесом и поставщиками?</li>
+</ul></div>
+<div class="card"><h4>Техника / безопасность</h4><ul>
+<li>Текущий стек и степень готовности к AWS?</li>
+<li>PCI DSS: какой scope, кто владелец, есть ли аудит/ИБ-партнёр?</li>
+<li>Как относятся к AI в работе команды — есть ли политика?</li>
+<li>Какие инструменты мониторинга/CI/CD сейчас?</li>
+</ul></div>
+<div class="card"><h4>Оформление / рост</h4><ul>
+<li>Бюджет на позицию и состав (бонусы, ДМС/компенсации)?</li>
+<li>Формат ГПХ: ИП обязателен? Что с отпуском/больничными?</li>
+<li>Как устроены 360/перфоманс-ревью и рост до Head of?</li>
+<li>Ожидания по доступности (МСК, инциденты, гибкий график)?</li>
+</ul></div>
+</div>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- 14 GLOSSARY -->
+<section id="glossary">
+<h2>14. Глоссарий (термины вакансии)</h2>
+<table>
+<tr><th>Термин</th><th>Суть</th></tr>
+<tr><td><b>PCI DSS</b></td><td>Стандарт безопасности данных платёжных карт. Ключевые темы: CDE, сегментация, шифрование, least-privilege, MFA, логирование/аудит, сканы уязвимостей, безопасный SDLC, управление ключами.</td></tr>
+<tr><td><b>CDE</b></td><td>Cardholder Data Environment — окружение с данными карт; его изолируют, чтобы сузить scope аудита.</td></tr>
+<tr><td><b>AWS</b></td><td>Облако Amazon. Для миграции: VPC/IAM/EKS/RDS-Aurora/S3/Secrets Manager/CloudWatch/ALB/Route53/KMS/WAF/ElastiCache/ECR.</td></tr>
+<tr><td><b>Kubernetes / EKS</b></td><td>Оркестрация контейнеров; EKS — управляемый K8s в AWS. Ваши навыки K8s/OpenShift переносимы.</td></tr>
+<tr><td><b>IaC / Terraform</b></td><td>Инфраструктура как код; база для воспроизводимой миграции в AWS.</td></tr>
+<tr><td><b>GitOps</b></td><td>Декларативная доставка конфигурации через Git (ArgoCD/Flux) — стандарт для K8s-платформ.</td></tr>
+<tr><td><b>SLO / error budget</b></td><td>Целевая надёжность сервиса и «бюджет» допустимых отклонений; основа приоритетов надёжность vs фичи.</td></tr>
+<tr><td><b>Bus-factor</b></td><td>Сколько людей «знает всё»; цель — снизить до 2+ на каждый критичный участок.</td></tr>
+<tr><td><b>MTTR / lead time / throughput</b></td><td>Метрики надёжности и доставки; язык, на котором лида понимают бизнес и Head of DevOps.</td></tr>
+<tr><td><b>FinOps</b></td><td>Контроль облачных затрат — важно при миграции в AWS и для «маржи».</td></tr>
+<tr><td><b>claude corp cowork</b></td><td>Корпоративные ИИ-ассистенты/коллаборация с моделью в рабочем контуре; применение в DevOps-команде + шаринг знаний.</td></tr>
+<tr><td><b>360 / перфоманс-ревью</b></td><td>Оценка «со всех сторон»; в компании — инструмент роста и набора ответственности.</td></tr>
+</table>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- 15 CHECKLIST -->
+<section id="checklist">
+<h2>15. Чек-лист перед интервью</h2>
+<div class="card"><ul>
+<li>✅ Спич с позиционированием «лидер из инженеров, строю команды/процессы, держу «что/когда», «как» — tech lead».</li>
+<li>✅ Готов честно про «хаос и построение с нуля» — это мой выбор, а не компромисс.</li>
+<li>✅ PCI DSS: приношу DevSecOps/финтех-практику + готовность углубиться (не выдумываю опыт).</li>
+<li>✅ AWS-миграция: K8s/Terraform/Ansible-фундамент + волновая стратегия с tech lead.</li>
+<li>✅ AI: конкретные наработки (промпты, автоматизация, метрики) + безопасное внедрение.</li>
+<li>✅ Управление: найм, 1-on-1, бэклог от ёмкости, bus-factor, метрики, отношения с Head of DevOps.</li>
+<li>✅ Бизнес: единая точка входа, сроки, надёжность домена, инциденты/постмортемы, поставщики.</li>
+<li>✅ Логистика: ГПХ/ИП решён, вилка 400–500K net, удалёнка МСК.</li>
+<li>✅ 8–12 сильных вопросов работодателю.</li>
+<li>✅ Говорю на языке бизнеса: маржа, надёжность, сроки, люди.</li>
+</ul></div>
+<div class="note"><b>Главный посыл:</b> «Я инженер-руководитель, который собирает команды и процессы с нуля и становится точкой входа бизнеса в инфраструктуру. Я не лезу в «как» — я делаю так, чтобы команда работала без одного героя, а бизнес получал надёжность домена и предсказуемые сроки».</div>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+</main>
+</div>
+<script>
+const input=document.getElementById('search');
+const count=document.getElementById('count');
+const items=[...document.querySelectorAll('[data-search]')];
+function applyFilter(){
+const q=input.value.trim().toLowerCase();let v=0;
+items.forEach(el=>{const hit=!q||el.textContent.toLowerCase().includes(q);el.classList.toggle('hide',!hit);if(hit)v++;});
+count.textContent=q?`совпадений: ${v}`:'';
+}
+input.addEventListener('input',applyFilter);
+const links=[...document.querySelectorAll('nav.toc a')];
+const map=new Map(links.map(l=>[l.getAttribute('href').slice(1),l]));
+const obs=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(l=>l.classList.remove('active'));const l=map.get(e.target.id);if(l)l.classList.add('active');}});},{rootMargin:'-40% 0px -55% 0px'});
+document.querySelectorAll('section').forEach(s=>obs.observe(s));
+</script>
+</body>
+</html>
