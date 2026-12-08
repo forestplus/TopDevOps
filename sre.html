@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SRE (Telco) · Five-nines · SIP/Kamailio/K8s · Подготовка · Дмитрий Парамонов</title>
+<style>
+:root{--bg:#0b1120;--panel:#111a2e;--card:#16213a;--card2:#1b2742;--text:#e6edf7;--muted:#94a3b8;--accent:#38bdf8;--green:#22c55e;--amber:#f59e0b;--red:#ef4444;--violet:#a78bfa;--pink:#ec4899;--border:#2a3a5c}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+header{background:linear-gradient(135deg,#0ea5e9,#ec4899);color:#fff;padding:26px 20px;text-align:center;position:sticky;top:0;z-index:200;box-shadow:0 6px 18px rgba(0,0,0,.4)}
+header h1{margin:0 0 6px;font-size:1.5rem}header p{margin:0;opacity:.92;font-size:.9rem}
+.layout{max-width:1300px;margin:0 auto;padding:20px;display:flex;gap:20px}
+nav.toc{width:300px;flex-shrink:0;background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:14px;position:sticky;top:100px;align-self:flex-start;max-height:calc(100vh - 120px);overflow-y:auto}
+nav.toc h2{margin:0 0 8px;color:var(--accent);font-size:1rem}nav.toc ul{list-style:none;margin:0;padding:0}
+nav.toc li{margin-bottom:2px}nav.toc a{display:block;color:var(--muted);text-decoration:none;font-size:.84rem;padding:5px 9px;border-radius:7px;transition:.15s}
+nav.toc a:hover,nav.toc a.active{background:rgba(56,189,248,.12);color:var(--accent)}
+nav.toc .grp{color:#cbd5e1;font-weight:700;font-size:.74rem;text-transform:uppercase;letter-spacing:.04em;margin:12px 0 5px;padding-left:5px}
+main{flex:1;min-width:0}
+.searchbar{position:sticky;top:100px;z-index:50;background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:9px 13px;margin-bottom:16px;display:flex;gap:10px;align-items:center}
+.searchbar input{flex:1;background:#0a1326;border:1px solid var(--border);color:var(--text);padding:8px 12px;border-radius:8px;font-size:.93rem;outline:none}
+.searchbar input:focus{border-color:var(--accent)}.searchbar .count{color:var(--muted);font-size:.83rem;white-space:nowrap}
+section{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:20px;margin-bottom:18px;scroll-margin-top:110px}
+h2{margin:0 0 12px;color:var(--accent);border-bottom:1px solid var(--border);padding-bottom:8px;font-size:1.3rem}
+h3{color:var(--green);margin:18px 0 6px;font-size:1.05rem}h4{color:#f1f5f9;margin:14px 0 5px}
+p{margin:7px 0}ul,ol{padding-left:20px;margin:7px 0}li{margin-bottom:4px}
+code{background:#060d1f;color:#7dd3fc;padding:2px 5px;border-radius:4px;font-family:"Fira Code",monospace;font-size:.86em}
+.qa{background:var(--card);border-left:4px solid var(--accent);border-radius:9px;padding:12px 14px;margin:10px 0}
+.qa.red{border-left-color:var(--red)}.qa.amber{border-left-color:var(--amber)}.qa.green{border-left-color:var(--green)}.qa.violet{border-left-color:var(--violet)}.qa.pink{border-left-color:var(--pink)}
+.q{font-weight:700;color:#f8fafc;margin-bottom:5px}.a{color:var(--text)}
+.kp{background:rgba(34,197,94,.1);color:#bbf7d0;border:1px solid rgba(34,197,94,.25);padding:8px 12px;border-radius:7px;font-style:italic;margin-top:7px;font-size:.92rem}
+.tag{display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:.03em;text-transform:uppercase;padding:2px 8px;border-radius:999px;margin:0 5px 5px 0}
+.t-blue{background:rgba(56,189,248,.15);color:var(--accent)}.t-green{background:rgba(34,197,94,.15);color:var(--green)}.t-amber{background:rgba(245,158,11,.15);color:var(--amber)}.t-red{background:rgba(239,68,68,.15);color:var(--red)}.t-violet{background:rgba(167,139,250,.15);color:var(--violet)}.t-pink{background:rgba(236,72,153,.15);color:var(--pink)}
+table{width:100%;border-collapse:collapse;margin:10px 0;font-size:.9rem}th,td{border:1px solid var(--border);padding:8px 9px;vertical-align:top;text-align:left}th{background:#0a1326;color:var(--accent)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.card{background:var(--card2);border:1px solid var(--border);border-radius:10px;padding:12px}
+.pitch{background:#0a1326;border:1px dashed var(--accent);border-radius:10px;padding:12px 14px;white-space:pre-wrap;font-size:.93rem;color:#dbeafe}
+.toplink{display:inline-block;margin-top:8px;font-size:.8rem;color:var(--accent);text-decoration:none}.toplink:hover{text-decoration:underline}
+.note{background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.25);border-radius:8px;padding:9px 12px;color:#fde68a;font-size:.9rem}
+.hide{display:none!important}
+@media(max-width:980px){.layout{flex-direction:column}nav.toc{width:100%;position:relative;top:0;max-height:none}.searchbar{position:relative;top:0}section{scroll-margin-top:18px}.grid2,.grid3{grid-template-columns:1fr}header{position:relative}}
+</style>
+</head>
+<body id="top">
+<header>
+<h1>Site Reliability Engineer (Telco) · Five-nines · SIP/Kamailio/K8s</h1>
+<p>Дмитрий Парамонов · 99.999% availability · Linux · Kubernetes · SIP · Kafka · Python/Go · On-site 4 days</p>
+</header>
+<div class="layout">
+<nav class="toc">
+<h2>Навигация</h2>
+<div class="grp">Контекст</div>
+<ul>
+<li><a href="#vacancy">1. Разбор вакансии</a></li>
+<li><a href="#match">2. Почему я = match</a></li>
+<li><a href="#gaps">3. Зоны роста и как закрыть</a></li>
+</ul>
+<div class="grp">Спич</div>
+<ul>
+<li><a href="#pitch">4. Спич от моего лица</a></li>
+</ul>
+<div class="grp">Вопросы-ответы</div>
+<ul>
+<li><a href="#q-sre">5. SRE-практики и философия</a></li>
+<li><a href="#q-linux">6. Linux / troubleshooting</a></li>
+<li><a href="#q-k8s">7. Kubernetes (глубоко)</a></li>
+<li><a href="#q-sip">8. SIP / Kamailio / телеком</a></li>
+<li><a href="#q-kafka">9. Kafka / ZeroMQ / messaging</a></li>
+<li><a href="#q-ha">10. High availability / five-nines</a></li>
+<li><a href="#q-automation">11. Автоматизация (Python/Go/Shell)</a></li>
+<li><a href="#q-monitoring">12. Мониторинг (Zabbix/ELK/Grafana)</a></li>
+<li><a href="#q-aws">13. AWS / Terraform / Ansible</a></li>
+<li><a href="#q-cicd">14. CI/CD (GitLab/ArgoCD)</a></li>
+<li><a href="#q-incident">15. Инциденты / on-call / post-mortem</a></li>
+<li><a href="#q-debug">16. Debugging Java/C++ в distributed systems</a></li>
+<li><a href="#q-behavior">17. Поведенческие (STAR)</a></li>
+<li><a href="#q-english">18. English Q&A</a></li>
+</ul>
+<div class="grp">Финал</div>
+<ul>
+<li><a href="#onsite">19. On-site 4 дня / логистика</a></li>
+<li><a href="#questions-ask">20. Вопросы работодателю</a></li>
+<li><a href="#checklist">21. Чек-лист</a></li>
+</ul>
+</nav>
+<main>
+<div class="searchbar">
+<input id="search" type="text" placeholder="Поиск: SIP, Kamailio, five-nines, Kubernetes, Kafka, on-call, Python, AWS…" />
+<span class="count" id="count"></span>
+</div>
+
+<!-- 1 VACANCY -->
+<section id="vacancy">
+<h2>1. Разбор вакансии: что реально хотят</h2>
+<span class="tag t-red">99.999% availability</span><span class="tag t-blue">Telco / telephony</span>
+<span class="tag t-green">Kubernetes</span><span class="tag t-violet">SIP / Kamailio</span>
+<span class="tag t-amber">On-site 4 days/week</span><span class="tag t-pink">English B2+</span>
+
+<h3>Ключевые требования</h3>
+<table>
+<tr><th>Требование</th><th>Что за ним стоит</th></tr>
+<tr><td>99.999% availability</td><td>~5 минут простоя в год. Active-active multi-region, zero-downtime deploys, instantaneous failover, predictive monitoring.</td></tr>
+<tr><td>Linux + CLI troubleshooting</td><td>Глубокое знание Linux: ядро, сети, файловые системы, performance tuning. Не просто "админ", а инженер.</td></tr>
+<tr><td>SIP + networking protocols</td><td>Session Initiation Protocol для VoIP/видео. UDP/TCP, DNS, RTP/RTCP. Понимание telephony-стека.</td></tr>
+<tr><td>Kubernetes (strong hands-on)</td><td>Не просто "знаю K8s", а эксплуатация в production: troubleshooting, performance, HA, networking (CNI), storage.</td></tr>
+<tr><td>Production experience + careful changes</td><td>Testing before deployment, rollback planning, risk mitigation. Культура "не навреди".</td></tr>
+<tr><td>High-availability / fault tolerance</td><td>Multi-region, active-active, graceful degradation, circuit breakers, chaos engineering.</td></tr>
+<tr><td>Python/Golang/Shell automation</td><td>Автоматизация рутины, инструменты для команды, скрипты для troubleshooting.</td></tr>
+<tr><td>SRE mindset</td><td>Operations как engineering discipline. Continuous improvement, metrics-driven, blameless culture.</td></tr>
+<tr><td>English B2+</td><td>Распределённые международные команды. Written + spoken.</td></tr>
+</table>
+
+<h3>Плюсы (would be nice)</h3>
+<ul>
+<li><b>Kamailio</b> — open-source SIP server/proxy. Ключевой компонент telephony-инфраструктуры.</li>
+<li><b>Apache Kafka</b> — messaging/streaming для event-driven architecture.</li>
+<li><b>Nginx</b> — reverse proxy, load balancing, static content.</li>
+<li><b>ZeroMQ</b> — lightweight messaging library для distributed systems.</li>
+<li><b>AWS/EKS, Terraform, Ansible</b> — cloud infrastructure, IaC, automation.</li>
+<li><b>CI/CD (GitLab CI, Jenkins, ArgoCD)</b> — delivery pipelines, GitOps.</li>
+<li><b>Monitoring (Zabbix, TICK, ELK, Grafana)</b> — observability stack.</li>
+</ul>
+
+<h3>Что вы получите</h3>
+<ul>
+<li>Опыт debugging <b>Java и C++ приложений</b> в large distributed systems (Kafka, Zookeeper, Kamailio, Nginx).</li>
+<li>Влияние на процессы: ваши идеи по tools/automation/processes будут услышаны и внедрены.</li>
+<li>Реальный опыт достижения <b>five-nines (99.999%)</b> в production.</li>
+<li>Continuous learning, complex technical challenges.</li>
+</ul>
+
+<h3>Условия</h3>
+<ul>
+<li><b>On-site 4 days/week</b> — блокирующий фактор. Офис для collaboration.</li>
+<li>Health and Life Insurance.</li>
+<li>24 vacation days + 10 extra paid sick days.</li>
+<li>Corporate English classes.</li>
+<li>Mobile expense coverage.</li>
+</ul>
+
+<div class="note"><b>Ключевой контекст:</b> Это не "DevOps-инженер, который деплоит код". Это <b>SRE в телекоме</b>, где доступность = деньги и репутация. Five-nines — это инженерная дисциплина, а не маркетинг. Вам нужно показать: (1) глубину Linux/K8s, (2) понимание high-availability, (3) способность быстро освоить SIP/Kamailio, (4) SRE-мышление.</div>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- 2 MATCH -->
+<section id="match">
+<h2>2. Почему я = match (карта соответствия)</h2>
+<table>
+<tr><th>Требование</th><th>Ваша опора</th><th>Статус</th></tr>
+<tr><td>Linux + CLI troubleshooting</td><td>20+ лет: sysadmin Linux/Windows → DevOps/SRE. Глубокое знание.</td><td class="t-green"><b>Сильный</b></td></tr>
+<tr><td>Kubernetes (strong hands-on)</td><td>OpenShift/OKD, K8s в production, Helm, GitOps, HA-кластеры.</td><td class="t-green"><b>Сильный</b></td></tr>
+<tr><td>Production experience + careful changes</td><td>9 лет DevOps/SRE в энтерпрайзе (ВТБ, финтех, крипто). Change management, rollback, testing.</td><td class="t-green"><b>Сильный</b></td></tr>
+<tr><td>High-availability / fault tolerance</td><td>HA-кластеры, multi-region, active-active, DR, chaos engineering.</td><td class="t-green"><b>Сильный</b></td></tr>
+<tr><td>Python/Shell automation</td><td>Python/Bash скрипты, автоматизация, инструменты.</td><td class="t-green"><b>Сильный</b></td></tr>
+<tr><td>SRE mindset</td><td>9 лет SRE-практик: monitoring, incident management, post-mortems, automation.</td><td class="t-green"><b>Сильный</b></td></tr>
+<tr><td>English B2+</td><td>Международный опыт (ОАЭ), рабочий английский.</td><td class="t-green"><b>Сильный</b></td></tr>
+<tr><td>Networking protocols</td><td>TCP/IP, DNS, HTTP(S), proxy — из sysadmin-опыта.</td><td class="t-green"><b>Сильный</b></td></tr>
+<tr><td>Kafka</td><td>Опыт с Kafka в production (упомянуто в резюме).</td><td class="t-amber"><b>Есть база</b></td></tr>
+<tr><td>Nginx</td><td>Reverse proxy, load balancing, SSL, tuning.</td><td class="t-green"><b>Сильный</b></td></tr>
+<tr><td>AWS/EKS, Terraform, Ansible</td><td>Terraform, Ansible — есть. AWS — изучу быстро (база K8s/IaC).</td><td class="t-amber"><b>Частично</b></td></tr>
+<tr><td>CI/CD (GitLab CI, ArgoCD)</td><td>GitLab CI — сильный опыт. ArgoCD — GitOps, изучу.</td><td class="t-green"><b>Сильный</b></td></tr>
+<tr><td>Monitoring (Zabbix, ELK, Grafana)</td><td>Grafana/Prometheus — сильный. Zabbix/ELK — база.</td><td class="t-amber"><b>Частично</b></td></tr>
+<tr><td>SIP / Kamailio</td><td>Нет прямого опыта. Но: понимание networking protocols + способность быстро освоить.</td><td class="t-red"><b>Зона роста</b></td></tr>
+<tr><td>ZeroMQ</td><td>Нет прямого опыта. Но: понимание messaging patterns.</td><td class="t-red"><b>Зона роста</b></td></tr>
+<tr><td>Debugging Java/C++</td><td>Нет глубокого опыта. Но: troubleshooting distributed systems — есть.</td><td class="t-red"><b>Зона роста</b></td></tr>
+</table>
+
+<div class="grid2">
+<div class="card"><h4>Сильные стороны</h4><ul>
+<li>Linux/K8s/SRE — фундамент сильный.</li>
+<li>Production experience в high-availability systems.</li>
+<li>Automation (Python/Shell) — есть.</li>
+<li>English + international experience.</li>
+<li>SRE mindset: metrics, automation, continuous improvement.</li>
+</ul></div>
+<div class="card"><h4>Зоны роста → как закрываю</h4><ul>
+<li><b>SIP/Kamailio</b>: нет опыта, но понимаю networking protocols. SIP — ещё один протокол поверх UDP/TCP. Готов изучить быстро (доки, лабы, менторство от команды).</li>
+<li><b>ZeroMQ</b>: нет опыта, но понимаю messaging patterns (pub/sub, request/reply). Изучу в контексте задачи.</li>
+<li><b>Debugging Java/C++</b>: нет глубокого опыта, но troubleshooting distributed systems — есть. Готов учиться у команды.</li>
+<li><b>AWS</b>: база K8s/Terraform есть, AWS-специфику изучу на практике.</li>
+</ul></div>
+</div>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- 3 GAPS -->
+<section id="gaps">
+<h2>3. Зоны роста и как их закрыть на интервью</h2>
+
+<div class="qa red" data-search>
+<div class="q">У вас нет опыта с SIP/Kamailio. Как вы будете работать в телекоме?</div>
+<div class="a">Честно: у меня нет прямого опыта с SIP/Kamailio, но у меня есть фундамент, который позволяет быстро освоить новый домен. (1) Я глубоко понимаю networking protocols (TCP/IP, UDP, DNS, HTTP) — SIP построен поверх этих протоколов. (2) Я быстро учусь: когда я переходил в DevOps/SRE, я освоил Kubernetes, Terraform, мониторинг за месяцы. (3) У меня есть опыт troubleshooting distributed systems — это применимо к telephony. (4) Я готов к обучению: corporate English classes, менторство от команды, self-study. SIP — это ещё один протокол, и я понимаю, как работать с протоколами.</div>
+<div class="kp">Не выдумывайте опыт. Покажите: (а) понимание networking, (б) способность быстро учиться, (в) опыт troubleshooting distributed systems. Это зрелая позиция для SRE.</div>
+</div>
+
+<div class="qa amber" data-search>
+<div class="q">У вас нет опыта debugging Java/C++ приложений. Как вы будете это делать?</div>
+<div class="a">Честно: я не разработчик Java/C++, но как SRE я умею troubleshooting distributed systems. (1) Я работаю с логами, метриками, трейсингом — это не зависит от языка. (2) Я понимаю architecture: Kafka, Zookeeper, Nginx — это distributed systems, и я знаю, как они работают. (3) Для deep debugging (heap dumps, core dumps, profiling) я буду учиться у команды и использовать инструменты (jstack, jmap, gdb, strace). (4) Моя задача как SRE — не писать код на Java/C++, а обеспечивать надёжность систем. Если нужен deep code-level debugging, я работаю с development teams.</div>
+</div>
+
+<div class="qa amber" data-search>
+<div class="q">On-site 4 days/week — вы готовы?</div>
+<div class="a">Да, готов. Понимаю, что для collaboration и effective teamwork on-site важен. У меня есть опыт работы в офисе и удалённо, и я вижу ценность обоих форматов. Для five-nines и complex distributed systems — on-site помогает быстрее решать проблемы и строить команду.</div>
+<div class="kp">Если вы в СПб, а офис в Москве — это проблема. Если офис в СПб — ок. Решите заранее.</div>
+</div>
+
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- 4 PITCH -->
+<section id="pitch">
+<h2>4. Спич от моего лица</h2>
+<div class="pitch">Добрый день! Меня зовут Дмитрий Парамонов. В IT более 20 лет. Начинал как инженер технической поддержки и системный администратор — ставил Linux-серверы с нуля, настраивал сети, DNS, прокси, бэкапы, восстанавливал после отказов. Это база, на которой всё остальное построено.
+
+Последние 9 лет — DevOps/SRE/DevSecOps. Строил CI/CD, контейнеризацию (Docker, Kubernetes/OpenShift), мониторинг (Prometheus, Grafana, VictoriaMetrics), автоматизацию (Ansible, Python, Bash), управление секретами (Vault), disaster recovery. Работал в энтерпрайзе — банк (ВТБ/Иннотех), финтех, крипто (международный опыт в ОАЭ) — где production-стабильность и безопасность критичны.
+
+Ваша вакансия мне интересна по нескольким причинам. Во-первых, five-nines (99.999%) — это инженерный вызов, который мне близок. Я работал с high-availability systems, active-active, multi-region, и понимаю, что пять девяток — это не маркетинг, а дисциплина. Во-вторых, телеком-домен — новый для меня, но у меня сильный фундамент в networking protocols (TCP/IP, UDP, DNS, HTTP), и я быстро осваиваю новые технологии (когда переходил в DevOps, освоил K8s/Terraform за месяцы). SIP/Kamailio — это ещё один протокол, и я понимаю, как работать с протоколами. В-третьих, SRE-мышление — это то, чем я живу: operations как engineering discipline, continuous improvement, metrics-driven, blameless culture.
+
+По стеку: Linux — 20 лет. Kubernetes — сильный опыт (OpenShift/OKD, production, HA). Python/Shell — скрипты, автоматизация, инструменты. Kafka/Nginx — есть опыт. AWS/Terraform/Ansible — база есть, AWS изучу быстро. Monitoring (Grafana/Prometheus) — сильный, Zabbix/ELK — база.
+
+Чего у меня нет: прямого опыта с SIP/Kamailio и debugging Java/C++. Но я понимаю distributed systems, networking, и готов быстро учиться. У меня есть corporate English classes в планах — английский рабочий (международный опыт в ОАЭ).
+
+Формат on-site 4 дня/week — готов. Понимаю ценность collaboration для five-nines и complex systems.
+
+Я не просто "реагирую на инциденты" — я предвижу их, автоматизирую рутину, улучшаю системы. Это то, что вам нужно.</div>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- 5 Q SRE -->
+<section id="q-sre">
+<h2>5. SRE-практики и философия</h2>
+<div class="qa green" data-search>
+<div class="q">Что такое SRE и чем отличается от DevOps?</div>
+<div class="a">SRE (Site Reliability Engineering) — это применение software engineering подхода к operations. DevOps — культура и практики collaboration между dev и ops. SRE — конкретная реализация DevOps-принципов с фокусом на reliability. Ключевые SRE-практики: SLI/SLO/error budgets, blameless post-mortems, automation of toil, monitoring/observability, incident management, capacity planning. SRE-инженер — это software engineer, который занимается operations.</div>
+</div>
+
+<div class="qa" data-search>
+<div class="q">Что такое SLI, SLO, error budget?</div>
+<div class="a"><b>SLI (Service Level Indicator)</b> — измеримая метрика надёжности (например, latency, error rate, availability). <b>SLO (Service Level Objective)</b> — целевое значение SLI (например, 99.99% availability, p99 latency < 200ms). <b>Error budget</b> — допустимое отклонение от SLO (например, если SLO = 99.99%, error budget = 0.01% = ~52 минуты/год). Error budget используется для балансировки reliability vs features: если budget исчерпан — фокус на reliability, если есть — можно рисковать с новыми фичами.</div>
+</div>
+
+<div class="qa" data-search>
+<div class="q">Как вы измеряете reliability?</div>
+<div class="a">Метрики: availability (uptime %), latency (p50/p95/p99), error rate (5xx/4xx), throughput (requests/sec), saturation (CPU/memory/disk usage). Для telephony: call success rate, call setup time, MOS (Mean Opinion Score для качества звука), jitter, packet loss. Мониторинг: Prometheus/Grafana для metrics, ELK для logs, Jaeger/Zipkin для tracing. Алерты на симптомы (user-facing), а не на причины (CPU high).</div>
+</div>
+
+<div class="qa" data-search>
+<div class="q">Что такое toil и как вы его автоматизируете?</div>
+<div class="a">Toil — ручная, повторяющаяся, автоматизируемая работа, которая не приносит долгосрочной ценности (например, ручные деплои, перезапуск сервисов, очистка дисков). SRE-принцип: максимум 50% времени на toil, остальное — engineering projects (automation, improvements). Автоматизация: скрипты (Python/Shell), IaC (Terraform/Ansible), CI/CD pipelines, self-healing systems (auto-restart, auto-scaling), runbooks → automation.</div>
+</div>
+
+<div class="qa" data-search>
+<div class="q">Как вы обеспечиваете reliability при деплоях?</div>
+<div class="a">Стратегии: (1) <b>Canary deployments</b> — деплой на 1-2 сервера, мониторинг метрик, rollback если проблемы. (2) <b>Blue-green</b> — два идентичных окружения, переключение трафика. (3) <b>Rolling updates</b> — постепенное обновление подов/серверов. (4) <b>Feature flags</b> — включение/выключение фич без деплоя. (5) <b>Automated rollback</b> — откат при провале health checks. (6) <b>Testing in production-like environments</b> — staging/pre-prod. (7) <b>Change management</b> — approval process, risk assessment, rollback plan.</div>
+</div>
+
+<div class="qa red" data-search>
+<div class="q">Как вы достигаете 99.999% (five-nines)?</div>
+<div class="a">Five-nines = ~5 минут простоя в год. Это требует: (1) <b>Active-active multi-region</b> — нет single point of failure, мгновенный failover. (2) <b>Zero-downtime deployments</b> — canary/blue-green/rolling без простоя. (3) <b>Predictive monitoring</b> — алерты до того, как проблема повлияет на пользователей. (4) <b>Chaos engineering</b> — регулярные тесты failure scenarios (отключение серверов, сетей, БД). (5) <b>Automated failover</b> — без ручного вмешательства. (6) <b>Redundancy на всех уровнях</b> — сеть, серверы, БД, диски, питание. (7) <b>Performance tuning</b> — чтобы система не деградировала под нагрузкой. (8) <b>Blameless post-mortems</b> — учиться на инцидентах, предотвращать повтор. (9) <b>Capacity planning</b> — чтобы система не упала от роста нагрузки. (10) <b>Runbooks и automation</b> — быстрое восстановление.</div>
+<div class="kp">Five-nines — это не одна технология, а культура + процессы + архитектура + automation. Это командная работа, а не героизм одного инженера.</div>
+</div>
+
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- 6 Q LINUX -->
+<section id="q-linux">
+<h2>6. Linux / troubleshooting</h2>
+<div class="qa green" data-search>
+<div class="q">Сервер "тормозит". Ваши действия?</div>
+<div class="a">Системный подход: (1) <code>top/htop</code> — load average, CPU, memory. (2) <code>iostat -x 1</code> — I/O wait, disk utilization. (3) <code>vmstat 1</code> — swap in/out, CPU user/sys/idle. (4) <code>free -h</code> — память, swap. (5) <code>df -h</code> — место на диске. (6) <code>ss -s</code> — соединения, TIME_WAIT. (7) <code>dmesg/journalctl -p err</code> — ядро, ошибки. (8) <code>strace -p &lt;PID&gt;</code> — что делает процесс. (9) <code>perf top</code> — CPU profiling. (10) <code>tcpdump</code> — сетевые проблемы. Иду от симптома к root cause: CPU → RAM → Disk I/O → Network → App.</div>
+</div>
+
+<div class="qa" data-search>
+<div class="q">Что такое load average? Как интерпретировать?</div>
+<div class="a">Load average — среднее количество процессов в состоянии runnable или uninterruptible за 1/5/15 минут. Если load average > числа CPU ядер — система перегружена. Но: high load не всегда = проблема (например, I/O wait даёт high load, но CPU idle). Смотрю в контексте: <code>uptime</code>, <code>mpstat</code>, <code>iostat</code>. Для multi-core: load average / number of cores = нагрузка на ядро.</div>
+</div>
+
+<div class="qa" data-search>
+<div class="q">Как работает memory management в Linux?</div>
+<div class="a">Linux использует page cache для дискового I/O (ускоряет чтение/запись). <code>free -h</code> показывает: used, free, buff/cache, available. Available — реально доступная память (включая page cache, который можно освободить). Swap — расширение RAM на диске (медленно). <code>vm.swappiness</code> (0-100) — насколько агрессивно использовать swap. Для серверов: 10-20. Для БД: 1 или отключить. OOM Killer — убивает процессы при нехватке памяти (настраивается через <code>oom_score_adj</code>).</div>
+</div>
+
+<div class="qa" data-search>
+<div class="q">Что такое cgroups и namespaces?</div>
+<div class="a"><b>Cgroups (control groups)</b> — ограничение ресурсов (CPU, memory, I/O) для групп процессов. Основа контейнеризации (Docker/K8s). <b>Namespaces</b> — изоляция (PID, network, mount, user, IPC, UTS). Каждый контейнер — свой namespace. Together: cgroups + namespaces = контейнеры. Диагностика: <code>cat /sys/fs/cgroup/memory/memory.usage_in_bytes</code>, <code>lsns</code> (list namespaces).</div>
+</div>
+
+<div class="qa" data-search>
+<div class="q">Как работает networking в Linux?</div>
+<div class="a">Network stack: application → socket API → TCP/UDP → IP → network driver → hardware. Tools: <code>ip</code> (ip addr, ip route), <code>ss</code> (sockets), <code>iptables/nftables</code> (firewall), <code>tcpdump</code> (packet capture), <code>netstat</code> (deprecated, use ss). Kernel parameters: <code>sysctl</code> (net.core.somaxconn, net.ipv4.tcp_tw_reuse, net.ipv4.ip_forward). Для high-performance: tuning TCP buffers, enabling TCP fast open, adjusting backlog sizes.</div>
+</div>
+
+<div class="qa" data-search>
+<div class="q">Как вы tuning Linux для high-performance?</div>
+<div class="a">Kernel parameters (<code>/etc/sysctl.conf</code>): <code>net.core.somaxconn=65535</code> (backlog), <code>net.ipv4.tcp_max_syn_backlog=8192</code>, <code>net.ipv4.tcp_tw_reuse=1</code> (reuse TIME_WAIT), <code>vm.swappiness=10</code>, <code>fs.file-max=2097152</code> (file descriptors). File system: <code>noatime</code> mount option (не обновлять access time), <code>deadline</code>/<code>none</code> I/O scheduler для SSD. Network: huge pages, TCP buffer sizes (<code>net.core.rmem_max</code>, <code>net.core.wmem_max</code>). Monitoring: <code>perf</code>, <code>systemtap</code>, <code>bpftrace</code>.</div>
+</div>
+
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- 7 Q K8S -->
+<section id="q-k8s">
+<h2>7. Kubernetes (глубоко)</h2>
+<div class="qa green" data-search>
+<div class="q">Как работает Kubernetes architecture?</div>
+<div class="a"><b>Control plane</b>: API Server (REST API, authentication/authorization), etcd (distributed key-value store, cluster state), Scheduler (assigns pods to nodes), Controller Manager (node controller, replication controller, endpoint controller). <b>Worker nodes</b>: kubelet (agent, manages pods), kube-proxy (network proxy, services), container runtime (Docker/containerd/CRI-O). <b>Objects</b>: Pods, Services, Deployments, StatefulSets, DaemonSets, Jobs, ConfigMaps, Secrets, PersistentVolumes.</div>
+</div>
+
+<div class="qa" data-search>
+<div class="q">Как работает networking в Kubernetes?</div>
+<div class="a">Каждый pod получает уникальный IP (flat network). Services: ClusterIP (internal), NodePort (expose on node), LoadBalancer (cloud LB), ExternalName (DNS alias). CNI (Container Network Interface) — плагины для networking (Calico, Cilium, Flannel). NetworkPolicies — firewall rules между pods. Ingress — HTTP/HTTPS routing (Nginx Ingress, Traefik). Service Mesh (Istio, Linkerd) — advanced traffic management, mTLS, observability.</div>
+</div>
+
+<div class="qa" data-search>
+<div class="q">Как вы troubleshooting K8s cluster?</div>
+<div class="a">Pod issues: <code>kubectl describe pod</code> (events), <code>kubectl logs</code>, <code>kubectl exec</code>. Node issues: <code>kubectl describe node</code>, <code>kubectl get nodes</code>, check kubelet logs. Network issues: <code>kubectl run</code> test pod, <code>nslookup</code>, <code>curl</code> внутри кластера. Performance: <code>kubectl top</code>, Prometheus metrics. Common issues: ImagePullBackOff (image not found), CrashLoopBackOff (app crashing), Pending (no resources), OOMKilled (memory limit).</div>
+</div>
+
+<div class="qa" data-search>
+<div class="q">Как вы обеспечиваете HA в Kubernetes?</div>
+<div class="a">Multi-master control plane (3+ etcd nodes, API server replicas). Pod anti-affinity (распределение подов по узлам). Pod Disruption Budgets (минимум доступных подов при voluntary disruptions). Horizontal Pod Autoscaler (HPA) — масштабирование по CPU/memory/custom metrics. Cluster Autoscaler — масштабирование узлов. Multi-region/multi-AZ deployment. Persistent volumes с replication. Regular backups (etcd snapshot, Velero для cluster state).</div>
+</div>
+
+<div class="qa" data-search>
+<div class="q">Что такое GitOps и как вы его используете?</div>
+<div class="a">GitOps — declarative infrastructure and applications, version-controlled in Git, автоматически синхронизируемые с кластером. Инструменты: ArgoCD, Flux. Workflow: изменения в Git → CI/CD → Git repository → ArgoCD detects changes → syncs cluster to desired state. Преимущества: audit trail, rollback (git revert), reproducibility, collaboration. Для five-nines: GitOps обеспечивает consistency и быстрый rollback.</div>
+</div>
+
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- 8 Q SIP -->
+<section id="q-sip">
+<h2>8. SIP / Kamailio / телеком</h2>
+<div class="qa red" data-search>
+<div class="q">Что такое SIP и как он работает?</div>
+<div class="a">SIP (Session Initiation Protocol) — протокол для установки, модификации и завершения мультимедийных сессий (VoIP, видео, messaging). Работает поверх UDP/TCP (обычно порт 5060). Основные методы: INVITE (начать сессию), ACK (подтверждение), BYE (завершить), REGISTER (регистрация), OPTIONS (capabilities). SIP использует SDP (Session Description Protocol) для описания медиа (кодеки, IP, порты). RTP (Real-time Transport Protocol) — передача аудио/видео. SIP похож на HTTP (text-based, request/response), но для real-time communication.</div>
+<div class="kp">SIP — это ещё один протокол поверх UDP/TCP. Если вы понимаете HTTP, DNS, TCP/IP — вы поймёте SIP. Это вопрос изучения, а не фундаментального понимания.</div>
+</div>
+
+<div class="qa" data-search>
+<div class="q">Что такое Kamailio и зачем он нужен?</div>
+<div class="a">Kamailio (ранее OpenSER) — open-source SIP server/proxy для high-performance telephony. Используется для: routing SIP messages, load balancing, registration, authentication, NAT traversal, presence. Kamailio написан на C, очень быстрый (тысячи calls/sec на одном сервере). Конфигурация: Kamailio config language (похож на C). Модули: MySQL/PostgreSQL backend, Redis cache, TLS, WebSockets. Для five-nines: Kamailio clusters с replication, failover, load balancing.</div>
+</div>
+
+<div class="qa" data-search>
+<div class="q">Как вы будете troubleshooting SIP issues?</div>
+<div class="a">Tools: <code>tcpdump</code>/<code>Wireshark</code> (capture SIP packets), <code>sipsak</code> (SIP testing), <code>sngrep</code> (SIP call flow visualization). Common issues: registration failures (authentication, network), call setup failures (routing, codecs), one-way audio (NAT, firewall), dropped calls (network instability, resource exhaustion). Logs: Kamailio logs, SIP message traces. Metrics: call success rate, call setup time, active calls, registration count.</div>
+</div>
+
+<div class="qa" data-search>
+<div class="q">Как обеспечить HA для Kamailio?</div>
+<div class="a">Cluster: несколько Kamailio инстансов за load balancer (DNS round-robin, HAProxy). Database replication (MySQL/PostgreSQL replication для registration data). Shared state (Redis cluster для dialog state). Failover: health checks, automatic traffic rerouting. Monitoring: call success rate, active calls, registration count, SIP response codes (4xx, 5xx). For five-nines: active-active multi-region, instantaneous failover, regular failover testing.</div>
+</div>
+
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- 9 Q KAFKA -->
+<section id="q-kafka">
+<h2>9. Kafka / ZeroMQ / messaging</h2>
+<div class="qa green" data-search>
+<div class="q">Как работает Apache Kafka?</div>
+<div class="a">Kafka — distributed event streaming platform. Компоненты: Producers (пишут messages), Consumers (читают messages), Brokers (серверы, хранят данные), Topics (категории messages), Partitions (sharding внутри topic для параллелизма), Consumer Groups (параллельное чтение). Kafka хранит messages в логах (append-only), retention policy (время/размер). High throughput, fault tolerance (replication), scalability. Use cases: event sourcing, log aggregation, stream processing, messaging.</div>
+</div>
+
+<div class="qa" data-search>
+<div class="q">Как вы troubleshooting Kafka?</div>
+<div class="a">Metrics: consumer lag (разница между last produced и last consumed offset), under-replicated partitions, broker disk usage, network throughput, request latency. Tools: <code>kafka-console-consumer</code>, <code>kafka-consumer-groups</code>, <code>kafka-topics</code>, Kafka Manager/UI. Common issues: consumer lag high (consumer slow, rebalance), under-replicated partitions (broker down, network), disk full (retention policy, cleanup). Monitoring: Prometheus + kafka_exporter, Grafana dashboards.</div>
+</div>
+
+<div class="qa" data-search>
+<div class="q">Что такое ZeroMQ и чем отличается от Kafka?</div>
+<div class="a">ZeroMQ (ØMQ) — lightweight messaging library (не broker). Patterns: request-reply, publish-subscribe, push-pull, exclusive pair. ZeroMQ — library, которую вы встраиваете в приложение (нет центрального broker). Kafka — broker-based, persistent storage, high throughput, replay capability. ZeroMQ — low latency, simple, no persistence. Use cases: ZeroMQ для inter-process communication, Kafka для event streaming, log aggregation, high-throughput messaging.</div>
+</div>
+
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- 10 Q HA -->
+<section id="q-ha">
+<h2>10. High availability / five-nines</h2>
+<div class="qa red" data-search>
+<div class="q">Как вы проектируете систему для 99.999%?</div>
+<div class="a">Архитектура: (1) <b>Multi-region active-active</b> — нет single point of failure, мгновенный failover. (2) <b>Redundancy на всех уровнях</b> — сеть (multiple ISPs), серверы (N+1), диски (RAID/replication), БД (replication), питание (UPS, generators). (3) <b>Zero-downtime deployments</b> — canary/blue-green/rolling. (4) <b>Automated failover</b> — без ручного вмешательства (health checks, DNS failover, load balancer). (5) <b>Performance tuning</b> — чтобы система не деградировала под нагрузкой (capacity planning, auto-scaling). (6) <b>Predictive monitoring</b> — алерты до проблемы (trend analysis, anomaly detection). (7) <b>Chaos engineering</b> — регулярные failure tests. (8) <b>Blameless post-mortems</b> — учиться на инцидентах. (9) <b>Runbooks и automation</b> — быстрое восстановление. (10) <b>Regular DR testing</b> — проверка failover процедур.</div>
+</div>
+
+<div class="qa" data-search>
+<div class="q">Что такое active-active vs active-passive?</div>
+<div class="a"><b>Active-active</b>: оба (все) сайты обрабатывают трафик одновременно. Преимущества: no waste of resources, instant failover, load distribution. Сложности: data consistency, session management, cost. <b>Active-passive</b>: один сайт активный, второй standby (готов к failover). Преимущества: проще (нет consistency issues), дешевле. Сложности: waste of resources, failover time (RTO). Для five-nines: active-active предпочтительнее (instant failover, no waste).</div>
+</div>
+
+<div class="qa" data-search>
+<div class="q">Как вы обеспечиваете data consistency в distributed systems?</div>
+<div class="a">CAP theorem: Consistency, Availability, Partition tolerance — выбираем 2 из 3. Для five-nines: Availability + Partition tolerance (AP), eventual consistency. Patterns: (1) <b>Eventual consistency</b> — данные со временем становятся consistent (DNS, DNS-based load balancing). (2) <b>Strong consistency</b> — все узлы видят одни данные (Paxos, Raft, etcd, Zookeeper). (3) <b>Quorum</b> — majority vote для writes/reads. (4) <b>Conflict resolution</b> — last-write-wins, vector clocks, CRDTs. Для telephony: registration data — strong consistency (etcd/Redis cluster), call state — eventual consistency acceptable.</div>
+</div>
+
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- 11 Q AUTOMATION -->
+<section id="q-automation">
+<h2>11. Автоматизация (Python/Go/Shell)</h2>
+<div class="qa green" data-search>
+<div class="q">Как вы автоматизируете рутинные задачи?</div>
+<div class="a">Identify toil (manual, repetitive, automatable tasks). Prioritize by time saved × frequency. Tools: (1) <b>Shell scripts</b> — simple automation (log rotation, backups, health checks). (2) <b>Python</b> — complex automation (API integrations, data processing, monitoring scripts). (3) <b>Go</b> — high-performance tools (CLI tools, agents, exporters). (4) <b>Ansible</b> — configuration management, provisioning. (5) <b>Terraform</b> — infrastructure as code. (6) <b>CI/CD pipelines</b> — automated testing, deployment. Пример: автоматизация инцидентов — скрипт собирает логи, метрики, создаёт тикет, уведомляет команду.</div>
+</div>
+
+<div class="qa" data-search>
+<div class="q">Напишите Python-скрипт для health check.</div>
+<div class="a"><pre>import requests
+import logging
+import time
+
+URLS = ["http://service1:8080/health", "http://service2:8080/health"]
+logging.basicConfig(filename="/var/log/health_check.log", level=logging.INFO)
+
+def check_health(url):
+    try:
+        r = requests.get(url, timeout=5)
+        return r.status_code == 200
+    except Exception as e:
+        logging.error(f"{url} failed: {e}")
+        return False
+
+while True:
+    for url in URLS:
+        status = "OK" if check_health(url) else "FAIL"
+        logging.info(f"{time.strftime('%Y-%m-%d %H:%M:%S')} {url} {status}")
+    time.sleep(30)</pre></div>
+</div>
+
+<div class="qa" data-search>
+<div class="q">Как вы автоматизируете incident response?</div>
+<div class="a">Runbooks → automation: (1) Detect: monitoring alerts (Prometheus/Alertmanager). (2) Triage: automated data collection (logs, metrics, recent changes). (3) Mitigate: automated actions (restart service, rollback deployment, scale up). (4) Notify: automated notifications (Slack, PagerDuty). (5) Post-mortem: automated timeline generation (logs, metrics, changes). Tools: Python scripts, Ansible playbooks, self-healing systems (auto-restart, auto-scaling).</div>
+</div>
+
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- 12 Q MONITORING -->
+<section id="q-monitoring">
+<h2>12. Мониторинг (Zabbix/ELK/Grafana)</h2>
+<div class="qa green" data-search>
+<div class="q">Как вы строите monitoring stack?</div>
+<div class="a">Слои: (1) <b>Metrics</b>: Prometheus (pull-based, time-series), Grafana (visualization), Alertmanager (alerting). (2) <b>Logs</b>: ELK (Elasticsearch, Logstash, Kibana) или Loki (lightweight, Grafana-native). (3) <b>Tracing</b>: Jaeger/Zipkin (distributed tracing, OpenTelemetry). (4) <b>APM</b>: Application Performance Monitoring (New Relic, Datadog, custom). (5) <b>Synthetic monitoring</b>: Blackbox exporter (HTTP checks from multiple regions). (6) <b>Business metrics</b>: custom dashboards (call success rate, revenue, user activity).</div>
+</div>
+
+<div class="qa" data-search>
+<div class="q">Как вы избегаете alert fatigue?</div>
+<div class="a">(1) Alert on symptoms (user-facing), not causes (CPU high). (2) Group alerts (Alertmanager group_by). (3) Severity levels (critical = page 24/7, warning = ticket). (4) Rate limiting (не алертить на каждый error, а на rate > threshold). (5) Runbook links в каждом алерте. (6) Regular review (отключить бесполезные алерты). (7) Error budgets (алертить только при исчерпании бюджета).</div>
+</div>
+
+<div class="qa" data-search>
+<div class="q">Что такое distributed tracing и зачем он нужен?</div>
+<div class="a">Distributed tracing — отслеживание запроса через multiple services (microservices). Каждый запрос получает unique trace ID, каждый service добавляет spans (начало/конец, duration, metadata). Tools: Jaeger, Zipkin, OpenTelemetry. Use cases: debugging latency (какой service медленный), understanding dependencies, performance optimization. Для telephony: tracing SIP call через multiple services (Kamailio → application → database → external API).</div>
+</div>
+
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- 13 Q AWS -->
+<section id="q-aws">
+<h2>13. AWS / Terraform / Ansible</h2>
+<div class="qa amber" data-search>
+<div class="q">Как вы будете работать с AWS/EKS?</div>
+<div class="a">У меня есть база: Terraform (IaC), Ansible (configuration), Kubernetes (EKS — managed K8s в AWS). AWS-сервисы: EKS (Kubernetes), EC2 (VMs), VPC (networking), IAM (access control), RDS (managed DB), S3 (object storage), CloudWatch (monitoring), ALB/NLB (load balancers), Route53 (DNS), Secrets Manager. Я быстро учу новые технологии (освоил K8s/Terraform за месяцы) и готов углубиться в AWS-специфику на практике.</div>
+</div>
+
+<div class="qa" data-search>
+<div class="q">Как вы используете Terraform?</div>
+<div class="a">Infrastructure as Code: declarative configuration, version-controlled, reproducible. Workflow: write .tf files → terraform plan (preview changes) → terraform apply (execute). State management: remote backend (S3 + DynamoDB for locking). Modules: reusable components. For AWS: VPC, EC2, EKS, RDS, S3, IAM. Best practices: separate environments (dev/stage/prod), tagging, least-privilege IAM, regular terraform plan in CI.</div>
+</div>
+
+<div class="qa" data-search>
+<div class="q">Как вы используете Ansible?</div>
+<div class="a">Configuration management: agentless (SSH), idempotent (safe to run multiple times), YAML-based playbooks. Use cases: provisioning servers, installing software, configuring services, deploying applications. Inventory: static (hosts file) or dynamic (AWS, K8s). Roles: reusable playbooks. For five-nines: automated configuration, consistent environments, quick recovery (re-provision from scratch).</div>
+</div>
+
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- 14 Q CICD -->
+<section id="q-cicd">
+<h2>14. CI/CD (GitLab/ArgoCD)</h2>
+<div class="qa green" data-search>
+<div class="q">Как вы строите CI/CD для high-availability systems?</div>
+<div class="a">Pipeline stages: (1) Build: compile, lint, unit tests. (2) Test: integration tests, security scans (SAST/DAST), container scanning. (3) Deploy to staging: automated, full environment. (4) Manual approval: for production. (5) Deploy to production: canary/blue-green/rolling. (6) Post-deploy: health checks, automated rollback if failures. Tools: GitLab CI (pipelines as code), ArgoCD (GitOps for K8s), Jenkins (legacy). For five-nines: automated testing, zero-downtime deployments, instant rollback.</div>
+</div>
+
+<div class="qa" data-search>
+<div class="q">Что такое GitOps и как вы его используете?</div>
+<div class="a">GitOps — declarative infrastructure, version-controlled in Git, automatically synced to cluster. Tools: ArgoCD, Flux. Workflow: changes in Git → ArgoCD detects → syncs cluster to desired state. Benefits: audit trail, rollback (git revert), reproducibility, collaboration. For five-nines: consistency, fast rollback, no manual changes in production.</div>
+</div>
+
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- 15 Q INCIDENT -->
+<section id="q-incident">
+<h2>15. Инциденты / on-call / post-mortem</h2>
+<div class="qa red" data-search>
+<div class="q">Опишите ваш подход к incident management.</div>
+<div class="a">(1) <b>Detect</b>: monitoring alerts (symptoms, not causes). (2) <b>Triage</b>: assess impact (users affected, severity). (3) <b>Mitigate</b>: restore service first (rollback, restart, failover), then find root cause. (4) <b>Communicate</b>: status page, stakeholder updates. (5) <b>Resolve</b>: fix root cause. (6) <b>Post-mortem</b>: blameless, timeline, root cause (5 whys), action items with owners/deadlines. (7) <b>Follow-up</b>: track action items to completion. For five-nines: automated mitigation (self-healing), regular DR testing, chaos engineering.</div>
+</div>
+
+<div class="qa" data-search>
+<div class="q">Как вы работаете в on-call?</div>
+<div class="a">On-call rotation: fair distribution (weekly/bi-weekly), compensation (extra pay or time off). Escalation policy: primary → secondary → manager. Tools: PagerDuty, Opsgenie. During on-call: respond to alerts, investigate, mitigate, communicate. After on-call: handover, documentation. For five-nines: on-call is last resort — automation and self-healing reduce on-call burden. Blameless culture: incidents are learning opportunities, not blame.</div>
+</div>
+
+<div class="qa" data-search>
+<div class="q">Что такое blameless post-mortem?</div>
+<div class="a">Post-mortem без поиска виноватых. Фокус: что пошло не так в системе/процессе, а не кто виноват. Структура: (1) Impact (что, когда, кого затронуло). (2) Timeline (минута за минутой). (3) Root cause (5 whys — глубинная причина). (4) Contributing factors. (5) Action items (конкретные, с владельцами и сроками). (6) Lessons learned. Хранение: wiki/Confluence. Review: регулярные встречи, проверка выполнения action items.</div>
+</div>
+
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- 16 Q DEBUG -->
+<section id="q-debug">
+<h2>16. Debugging Java/C++ в distributed systems</h2>
+<div class="qa amber" data-search>
+<div class="q">Как вы будете debugging Java/C++ приложений?</div>
+<div class="a">Честно: я не разработчик Java/C++, но как SRE я умею troubleshooting distributed systems. (1) <b>Logs</b>: application logs, structured logging, log aggregation (ELK). (2) <b>Metrics</b>: application metrics (latency, error rate, throughput), JVM metrics (heap, GC, threads). (3) <b>Tracing</b>: distributed tracing (Jaeger/Zipkin) для понимания flow через services. (4) <b>Profiling</b>: для Java — jstack (thread dumps), jmap (heap dumps), VisualVM; для C++ — gdb, strace, perf. (5) <b>Collaboration</b>: работа с development teams для deep code-level debugging. Моя задача как SRE — обеспечить надёжность, а не писать код на Java/C++.</div>
+</div>
+
+<div class="qa" data-search>
+<div class="q">Как вы troubleshooting performance issues в distributed systems?</div>
+<div class="a">Systematic approach: (1) Identify bottleneck (CPU, memory, disk I/O, network, application). (2) Metrics: latency (p50/p95/p99), throughput, error rate, saturation. (3) Tools: APM (Application Performance Monitoring), distributed tracing, profiling. (4) Common issues: N+1 queries, missing indexes, connection pool exhaustion, thread pool saturation, GC pauses (Java), memory leaks. (5) Fix: optimize queries, add indexes, tune connection/thread pools, fix memory leaks, scale horizontally.</div>
+</div>
+
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- 17 Q BEHAVIOR -->
+<section id="q-behavior">
+<h2>17. Поведенческие вопросы (STAR)</h2>
+<div class="qa" data-search>
+<div class="q">Расскажите о сложном инциденте, который вы расследовали.</div>
+<div class="a"><b>STAR:</b> Ситуация — деградация production-сервиса (высокая latency, ошибки). Задача — восстановить сервис и найти root cause. Действия — (1) mitigate: rollback/restart/failover, (2) investigate: logs, metrics, tracing, (3) root cause: 5 whys, (4) fix: code/config change, (5) prevent: monitoring, automation, runbook. Результат — сервис восстановлен, root cause устранён, предотвращение повтора. Покажите дисциплину, а не героизм.</div>
+</div>
+
+<div class="qa" data-search>
+<div class="q">Расскажите, как вы автоматизировали рутинную задачу.</div>
+<div class="a"><b>STAR:</b> Ситуация — ручная задача (например, деплой, бэкап, мониторинг) занимала X часов/неделю. Задача — автоматизировать. Действия — написал скрипт (Python/Shell/Ansible), интегрировал в CI/CD, добавил мониторинг. Результат — время сократилось с X часов до Y минут, ошибки устранены, команда фокусируется на engineering work.</div>
+</div>
+
+<div class="qa" data-search>
+<div class="q">Расскажите, как вы улучшили reliability системы.</div>
+<div class="a"><b>STAR:</b> Ситуация — система имела проблемы с доступностью/производительностью. Задача — улучшить reliability. Действия — (1) metrics: baseline SLI/SLO, (2) identify bottlenecks, (3) implement improvements (HA, auto-scaling, caching, optimization), (4) monitoring/alerting, (5) chaos engineering/DR testing. Результат — availability улучшилась с X% до Y%, MTTR сократился, incidents уменьшились.</div>
+</div>
+
+<div class="qa" data-search>
+<div class="q">Расскажите о конфликте с командой/разработчиками.</div>
+<div class="a"><b>STAR:</b> Ситуация — disagreement по техническому решению/приоритетам. Задача — найти решение. Действия — (1) listen to all sides, (2) data-driven discussion (metrics, risks), (3) compromise or escalate if needed, (4) document decision (ADR). Результат — решение принято, отношения сохранены, процесс улучшен.</div>
+</div>
+
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- 18 Q ENGLISH -->
+<section id="q-english">
+<h2>18. English Q&A</h2>
+<div class="qa" data-search>
+<div class="q">Tell me about yourself.</div>
+<div class="a">I have over 20 years in IT, starting as a support engineer and system administrator, then growing into DevOps/SRE. I've worked in enterprise environments (banking, fintech, crypto) with international experience in UAE. My focus is on reliability, automation, and high-availability systems. I'm excited about this role because five-nines is an engineering challenge I'm ready for, and I'm eager to learn SIP/Kamailio and contribute to your global infrastructure.</div>
+</div>
+
+<div class="qa" data-search>
+<div class="q">Why are you interested in this role?</div>
+<div class="a">Three reasons: (1) Five-nines availability is a serious engineering challenge — I've worked with HA systems and want to achieve that level of reliability. (2) Telecom domain is new to me, but I have strong networking fundamentals and learn quickly (I mastered K8s/Terraform in months). (3) SRE mindset matches my approach: operations as engineering discipline, continuous improvement, metrics-driven.</div>
+</div>
+
+<div class="qa" data-search>
+<div class="q">How do you handle on-call and incidents?</div>
+<div class="a">On-call is part of SRE work, but I believe automation and self-healing reduce on-call burden. During incidents: detect, triage, mitigate (restore service first), communicate, resolve, post-mortem (blameless). I focus on learning from incidents, not blaming people. For five-nines: automated failover, regular DR testing, chaos engineering.</div>
+</div>
+
+<div class="qa" data-search>
+<div class="q">What's your experience with SIP/Kamailio?</div>
+<div class="a">I don't have direct experience with SIP/Kamailio, but I have strong networking fundamentals (TCP/IP, UDP, DNS, HTTP) and I learn quickly. SIP is another protocol on top of UDP/TCP — I understand protocols. I'm ready to learn from the team, study documentation, and contribute my SRE expertise to ensure reliability.</div>
+</div>
+
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- 19 ONSITE -->
+<section id="onsite">
+<h2>19. On-site 4 дня / логистика</h2>
+<div class="qa amber" data-search>
+<div class="q">Вы готовы к on-site 4 дня в неделю?</div>
+<div class="a">Да, готов. Понимаю ценность on-site для collaboration, особенно для five-nines и complex distributed systems. У меня есть опыт работы в офисе и удалённо, и я вижу преимущества обоих форматов. Для effective teamwork и быстрого решения проблем — on-site помогает.</div>
+<div class="kp">Если вы в СПб, а офис в Москве — это проблема. Если офис в СПб — ок. Решите заранее. Если не готовы к on-site — не идите на интервью (это блокирующий фактор).</div>
+</div>
+
+<div class="qa" data-search>
+<div class="q">Где находится офис?</div>
+<div class="a">Уточните локацию офиса. Если Москва — готовы ли к релокации? Если СПб — ок. Если другой город — обсудите релокацию или remote-exception (маловероятно для этой роли).</div>
+</div>
+
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- 20 QUESTIONS TO ASK -->
+<section id="questions-ask">
+<h2>20. Вопросы работодателю</h2>
+<div class="grid2">
+<div class="card"><h4>Технические</h4><ul>
+<li>Какой текущий uptime и какие были последние инциденты?</li>
+<li>Как устроена архитектура для five-nines (multi-region, active-active)?</li>
+<li>Какой стек мониторинга и какие SLO?</li>
+<li>Как работает on-call ротация?</li>
+<li>Какие инструменты для debugging Java/C++?</li>
+</ul></div>
+<div class="card"><h4>Команда / процессы</h4><ul>
+<li>Сколько человек в SRE-команде?</li>
+<li>Как устроено взаимодействие с development teams?</li>
+<li>Как вы внедряете изменения (change management)?</li>
+<li>Как вы измеряете success SRE-команды?</li>
+</ul></div>
+<div class="card"><h4>Домен</h4><ul>
+<li>Какой объём трафика (calls/sec, messages/sec)?</li>
+<li>Какие регионы обслуживаете?</li>
+<li>Какие compliance требования (PCI DSS, GDPR)?</li>
+<li>Какие планы по росту/масштабированию?</li>
+</ul></div>
+<div class="card"><h4>Развитие</h4><ul>
+<li>Как вы поддерживаете обучение (корпоративные курсы, конференции)?</li>
+<li>Какие возможности роста внутри компании?</li>
+<li>Как вы измеряете performance и даёте feedback?</li>
+</ul></div>
+</div>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- 21 CHECKLIST -->
+<section id="checklist">
+<h2>21. Чек-лист перед интервью</h2>
+<div class="card"><ul>
+<li>✅ Спич с позиционированием "SRE-инженер с сильным Linux/K8s фундаментом, готовый освоить SIP/Kamailio".</li>
+<li>✅ Готов честно про "нет опыта SIP/Kamailio, но понимаю networking и быстро учусь".</li>
+<li>✅ Five-nines: понимаю, что это дисциплина, а не маркетинг.</li>
+<li>✅ Linux/K8s: глубокие знания, готов к troubleshooting questions.</li>
+<li>✅ SRE-мышление: SLI/SLO/error budgets, automation, blameless culture.</li>
+<li>✅ On-site 4 дня: готов (или не готов — тогда не идите).</li>
+<li>✅ English B2+: готов к вопросам на английском.</li>
+<li>✅ 8-12 сильных вопросов работодателю.</li>
+<li>✅ Говорю на языке SRE: reliability, automation, metrics, continuous improvement.</li>
+</ul></div>
+<div class="note"><b>Главный посыл:</b> "Я SRE-инженер с сильным Linux/K8s фундаментом и опытом high-availability systems. У меня нет прямого опыта SIP/Kamailio, но я понимаю networking protocols и быстро осваиваю новые технологии. Five-nines — это инженерная дисциплина, и я готов к этому вызову."</div>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+</main>
+</div>
+<script>
+const input=document.getElementById('search');
+const count=document.getElementById('count');
+const items=[...document.querySelectorAll('[data-search]')];
+function applyFilter(){
+const q=input.value.trim().toLowerCase();let v=0;
+items.forEach(el=>{const hit=!q||el.textContent.toLowerCase().includes(q);el.classList.toggle('hide',!hit);if(hit)v++;});
+count.textContent=q?`совпадений: ${v}`:'';
+}
+input.addEventListener('input',applyFilter);
+const links=[...document.querySelectorAll('nav.toc a')];
+const map=new Map(links.map(l=>[l.getAttribute('href').slice(1),l]));
+const obs=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(l=>l.classList.remove('active'));const l=map.get(e.target.id);if(l)l.classList.add('active');}});},{rootMargin:'-40% 0px -55% 0px'});
+document.querySelectorAll('section').forEach(s=>obs.observe(s));
+</script>
+</body>
+</html>
