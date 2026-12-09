@@ -3,9 +3,9 @@
   'use strict';
   if (!document.body || !document.body.classList.contains('notes-article')) return;
 
-  // --- 1. Always put TOC at the top of content (inside .wrap) ---
-  // Some notes place <div class="toc sticky-toc"> as a sibling AFTER .wrap
-  // → on mobile it ends up at the bottom. Move it to the start of .wrap.
+  // --- 1. TOC must be a direct child of .wrap (sibling of .notes-main) ---
+  // Desktop CSS uses: body.notes-article .wrap > .toc { grid-column: 2; position: sticky }
+  // If TOC stays inside .notes-main or outside .wrap, the right status bar never appears.
   (function normalizeTocPosition() {
     var toc = document.querySelector('.toc');
     if (!toc) return;
@@ -13,50 +13,27 @@
     var wrap = document.querySelector('.wrap');
     if (!wrap) return;
 
-    // Already a descendant of .wrap → leave as is (but ensure near top)
-    if (wrap.contains(toc)) {
-      // If it's buried deep after lots of content, pull it up
-      var main = wrap.querySelector('.notes-main') || wrap;
-      // Prefer right after title / lead / controls if present
-      var anchor = main.querySelector('h1, .lead, .intro, .controls, .meta');
-      if (anchor && anchor.parentNode === main && toc.parentNode === main) {
-        var after = anchor.nextElementSibling;
-        // Skip if already immediately after a short header block
-        if (after !== toc && !toc.previousElementSibling?.matches?.('h1, .lead, .intro, .controls, .meta, .toc')) {
-          // Only move if TOC is currently after substantial content
-          var tocIndex = Array.prototype.indexOf.call(main.children, toc);
-          if (tocIndex > 4) {
-            main.insertBefore(toc, after || main.firstChild);
-          }
-        }
+    // Already a direct child of .wrap → done
+    if (toc.parentNode === wrap) return;
+
+    var notesMain = wrap.querySelector('.notes-main');
+
+    // Preferred structure: .wrap > .notes-main + .wrap > .toc
+    if (notesMain && notesMain.parentNode === wrap) {
+      // Place TOC as second child of wrap (right column on desktop)
+      if (notesMain.nextSibling) {
+        wrap.insertBefore(toc, notesMain.nextSibling);
+      } else {
+        wrap.appendChild(toc);
       }
       return;
     }
 
-    // TOC is outside .wrap (typical bug: sibling after .wrap)
-    // Insert as first child of .wrap (or after notes-main title block)
-    var notesMain = wrap.querySelector('.notes-main');
-    if (notesMain) {
-      // Put TOC as first element inside notes-main so it appears under the title
-      var firstContent = notesMain.querySelector('h1, .lead, .intro, p, .meta');
-      if (firstContent) {
-        // After the first heading/lead block
-        var insertPoint = firstContent;
-        // Skip consecutive header-like elements
-        while (insertPoint.nextElementSibling &&
-               insertPoint.nextElementSibling.matches('h1, .lead, .intro, .meta, .controls, p.lead')) {
-          insertPoint = insertPoint.nextElementSibling;
-        }
-        notesMain.insertBefore(toc, insertPoint.nextSibling);
-      } else {
-        notesMain.insertBefore(toc, notesMain.firstChild);
-      }
-    } else {
-      wrap.insertBefore(toc, wrap.firstChild);
-    }
+    // No notes-main: put TOC at the start of wrap
+    wrap.insertBefore(toc, wrap.firstChild);
   })();
 
-  // --- 2. Reading progress bar ---
+  // --- 2. Reading progress bar (top) ---
   var bar = document.querySelector('.notes-progress');
   if (!bar) {
     bar = document.createElement('div');
@@ -65,7 +42,7 @@
     document.body.insertBefore(bar, document.body.firstChild);
   }
 
-  // --- 3. Sticky TOC scroll-spy ---
+  // --- 3. Sticky TOC scroll-spy (highlight current section) ---
   var tocRoot = document.querySelector('.toc.sticky-toc') || document.querySelector('.toc');
   var tocLinks = tocRoot
     ? Array.prototype.slice.call(tocRoot.querySelectorAll('a[href^="#"]'))
