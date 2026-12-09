@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Технический лид инфраструктурных решений · Just IT · Подготовка · Дмитрий Парамонов</title>
+<style>
+:root{--bg:#0b1120;--panel:#111a2e;--card:#16213a;--card2:#1b2742;--text:#e6edf7;--muted:#94a3b8;--accent:#38bdf8;--green:#22c55e;--amber:#f59e0b;--red:#ef4444;--violet:#a78bfa;--pink:#ec4899;--border:#2a3a5c}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+header{background:linear-gradient(135deg,#0ea5e9,#6d28d9);color:#fff;padding:26px 20px;text-align:center;position:sticky;top:0;z-index:200;box-shadow:0 6px 18px rgba(0,0,0,.4)}
+header h1{margin:0 0 6px;font-size:1.5rem}header p{margin:0;opacity:.92;font-size:.9rem}
+.layout{max-width:1300px;margin:0 auto;padding:20px;display:flex;gap:20px}
+nav.toc{width:300px;flex-shrink:0;background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:14px;position:sticky;top:100px;align-self:flex-start;max-height:calc(100vh - 120px);overflow-y:auto}
+nav.toc h2{margin:0 0 8px;color:var(--accent);font-size:1rem}nav.toc ul{list-style:none;margin:0;padding:0}
+nav.toc li{margin-bottom:2px}nav.toc a{display:block;color:var(--muted);text-decoration:none;font-size:.84rem;padding:5px 9px;border-radius:7px;transition:.15s}
+nav.toc a:hover,nav.toc a.active{background:rgba(56,189,248,.12);color:var(--accent)}
+nav.toc .grp{color:#cbd5e1;font-weight:700;font-size:.74rem;text-transform:uppercase;letter-spacing:.04em;margin:12px 0 5px;padding-left:5px}
+main{flex:1;min-width:0}
+.searchbar{position:sticky;top:100px;z-index:50;background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:9px 13px;margin-bottom:16px;display:flex;gap:10px;align-items:center}
+.searchbar input{flex:1;background:#0a1326;border:1px solid var(--border);color:var(--text);padding:8px 12px;border-radius:8px;font-size:.93rem;outline:none}
+.searchbar input:focus{border-color:var(--accent)}.searchbar .count{color:var(--muted);font-size:.83rem;white-space:nowrap}
+section{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:20px;margin-bottom:18px;scroll-margin-top:110px}
+h2{margin:0 0 12px;color:var(--accent);border-bottom:1px solid var(--border);padding-bottom:8px;font-size:1.3rem}
+h3{color:var(--green);margin:18px 0 6px;font-size:1.05rem}h4{color:#f1f5f9;margin:14px 0 5px}
+p{margin:7px 0}ul,ol{padding-left:20px;margin:7px 0}li{margin-bottom:4px}
+code{background:#060d1f;color:#7dd3fc;padding:2px 5px;border-radius:4px;font-family:"Fira Code",monospace;font-size:.86em}
+.qa{background:var(--card);border-left:4px solid var(--accent);border-radius:9px;padding:12px 14px;margin:10px 0}
+.qa.red{border-left-color:var(--red)}.qa.amber{border-left-color:var(--amber)}.qa.green{border-left-color:var(--green)}.qa.violet{border-left-color:var(--violet)}.qa.pink{border-left-color:var(--pink)}
+.q{font-weight:700;color:#f8fafc;margin-bottom:5px}.a{color:var(--text)}
+.kp{background:rgba(34,197,94,.1);color:#bbf7d0;border:1px solid rgba(34,197,94,.25);padding:8px 12px;border-radius:7px;font-style:italic;margin-top:7px;font-size:.92rem}
+.tag{display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:.03em;text-transform:uppercase;padding:2px 8px;border-radius:999px;margin:0 5px 5px 0}
+.t-blue{background:rgba(56,189,248,.15);color:var(--accent)}.t-green{background:rgba(34,197,94,.15);color:var(--green)}.t-amber{background:rgba(245,158,11,.15);color:var(--amber)}.t-red{background:rgba(239,68,68,.15);color:var(--red)}.t-violet{background:rgba(167,139,250,.15);color:var(--violet)}.t-pink{background:rgba(236,72,153,.15);color:var(--pink)}
+table{width:100%;border-collapse:collapse;margin:10px 0;font-size:.9rem}th,td{border:1px solid var(--border);padding:8px 9px;vertical-align:top;text-align:left}th{background:#0a1326;color:var(--accent)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.card{background:var(--card2);border:1px solid var(--border);border-radius:10px;padding:12px}
+.pitch{background:#0a1326;border:1px dashed var(--accent);border-radius:10px;padding:12px 14px;white-space:pre-wrap;font-size:.93rem;color:#dbeafe}
+.toplink{display:inline-block;margin-top:8px;font-size:.8rem;color:var(--accent);text-decoration:none}.toplink:hover{text-decoration:underline}
+.note{background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.25);border-radius:8px;padding:9px 12px;color:#fde68a;font-size:.9rem}
+.money{background:rgba(239,68,68,.08);border:1px solid rgba(239,68,68,.3);border-radius:10px;padding:14px;font-size:.93rem}
+.hide{display:none!important}
+@media(max-width:980px){.layout{flex-direction:column}nav.toc{width:100%;position:relative;top:0;max-height:none}.searchbar{position:relative;top:0}section{scroll-margin-top:18px}.grid2,.grid3{grid-template-columns:1fr}header{position:relative}}
+</style>
+</head>
+<body id="top">
+<header>
+<h1>Технический лид инфраструктурных решений (Team Lead) · Just IT — полная подготовка</h1>
+<p>Дмитрий Парамонов · Социократия · Команда до 10 · K8s + Linux + Виртуализация + Облака · Защита перед заказчиком · Pre-sale</p>
+</header>
+<div class="layout">
+<nav class="toc">
+<h2>Навигация</h2>
+<div class="grp">Введение</div>
+<ul>
+<li><a href="#pitch">Спич от моего лица</a></li>
+<li><a href="#company">1. Компания и модель</a></li>
+<li><a href="#vacancy">2. Разбор вакансии</a></li>
+<li><a href="#match">3. Почему я = match</a></li>
+<li><a href="#gaps">4. Зоны роста</a></li>
+</ul>
+<div class="grp">Вопросы-ответы</div>
+<ul>
+<li><a href="#q-culture">5. Социократия / команда</a></li>
+<li><a href="#q-mgmt">6. Управление и люди</a></li>
+<li><a href="#q-client">7. Заказчик / pre-sale</a></li>
+<li><a href="#q-arch">8. Архитектура / стратегия</a></li>
+<li><a href="#q-k8s">9. Kubernetes</a></li>
+<li><a href="#q-linux">10. Linux / сети</a></li>
+<li><a href="#q-virt">11. Виртуализация</a></li>
+<li><a href="#q-cloud">12. Облака / IaC</a></li>
+<li><a href="#q-cicd">13. CI/CD / мониторинг</a></li>
+<li><a href="#q-behavior">14. Поведенческие (STAR)</a></li>
+</ul>
+<div class="grp">Финал</div>
+<ul>
+<li><a href="#money">15. Оценка зарплаты</a></li>
+<li><a href="#roadmap">16. План 30/60/90</a></li>
+<li><a href="#questions-ask">17. Вопросы работодателю</a></li>
+<li><a href="#glossary">18. Глоссарий</a></li>
+<li><a href="#checklist">19. Чек-лист</a></li>
+</ul>
+</nav>
+<main>
+<div class="searchbar">
+<input id="search" type="text" placeholder="Поиск: социократия, Proxmox, VMware, K8s, заказчик, pre-sale, зарплата, Ceph, AD…" />
+<span class="count" id="count"></span>
+</div>
+
+<!-- СПИЧ -->
+<section id="pitch">
+<h2>Спич от моего лица в контексте вакансии</h2>
+<div class="pitch">Добрый день! Меня зовут Дмитрий Парамонов. В IT более 20 лет, и мой путь — это ровно тот мост, который вам нужен между двумя командами. Начинал я инженером технической поддержки и системным администратором: ставил Linux-серверы с нуля, настраивал Windows Server и Active Directory, сети, DNS, прокси, бэкапы, виртуализацию — то есть я говорю на языке системных инженеров не понаслышке, а из собственного опыта «руками». Потом последние 9 лет я ушёл в DevOps, SRE и DevSecOps: строил Kubernetes/OpenShift в production, CI/CD, IaC (Terraform, Ansible), мониторинг (Prometheus, Grafana), управление секретами и безопасность — то есть я говорю и на языке DevOps-команды.
+
+Параллельно я в руководящих ролях: был Team Lead и CIO, нанимал и развивал людей, внедрял ITSM/ITIL-процессы на базе GLPI, был единой точкой входа между бизнесом, заказчиком и инженерией. Работал в энтерпрайзе — банк, финтех, международные проекты — где критичны надёжность, безопасность и умение защищать решения перед заказчиком.
+
+Что меня зацепило в вашей вакансии — это перевёрнутые приоритеты: «первично люди, отношения и смысл, техника вторична». Это не отговорка, а зрелая позиция, и она мне близка. Я не иду быть «самым умным в комнате» и мериться версиями K8s. Я иду строить среду, в которой хочется работать и расти, выстраивать доверие с клиентами и партнёрами как долгосрочный партнёр, а не «поставили и забыли», и менять процессы. Техническая глубина у меня есть — но как фундамент для этих трёх задач, а не как самоцель.
+
+По вашей гибридной инфраструктуре: Kubernetes и Linux — моя сильная сторона; виртуализацию VMware я встречал в энтерпрайзе, Proxmox/PBS и Ceph готов быстро усилить (это логичное продолжение моего Linux-бэка); облака — есть база через IaC и K8s. Windows/AD — мой исходный опыт, поэтому интеграцию Linux-контура с Microsoft-стеком я понимаю, а многие DevOps-лиды — нет.
+
+Формат удалёнки и гибкий график мне подходит. Готов к диалогу.</div>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- 1 COMPANY -->
+<section id="company">
+<h2>1. Компания Just IT и модель (социократия)</h2>
+<span class="tag t-violet">Социократия</span><span class="tag t-blue">AI/ML · DevOps · Big Data</span>
+<span class="tag t-green">Ростов-на-Дону / удалённо</span><span class="tag t-amber">250–400К gross</span>
+<p><b>Кто они.</b> Социократичная IT-компания, специалист в инфраструктурных решениях и сложных аналитических проектах. Проекты в AI/ML, DevOps, Big Data. Ценят личность каждого, гибкая и комфортная среда, командная работа + возможность самостоятельных инициатив.</p>
+<h3>Что такое социократия (понять и показать, что принимаете)</h3>
+<ul>
+<li>Управление через <b>круги</b> и <b>согласие</b> (consent), а не через приказ сверху: решение принимается, если нет обоснованного возражения, а не если все в восторге.</li>
+<li>Двойная привязка: лид круга + делегат в вышестоящий круг — власть распределена, обратная связь идёт снизу вверх.</li>
+<li>Роль лида здесь — <b>фасилитатор и защитник</b>, а не «начальник, который решает всё».</li>
+<li>Психологическая безопасность, право на ошибку, прозрачность — не лозунги, а механизм работы.</li>
+</ul>
+<div class="note"><b>Ваша подача:</b> «Мне близка модель, где лид строит среду и снимает блокеры, а не микроменеджерит. Я и так так работал: внедрял процессы, развивал людей, был точкой входа для бизнеса — а технику вёл через сильных инженеров. Социократия для меня — формализация того, что я делал интуитивно».</div>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- 2 VACANCY -->
+<section id="vacancy">
+<h2>2. Разбор вакансии: что реально хотят</h2>
+<h3>Порядок приоритетов (запомнить дословно)</h3>
+<table>
+<tr><th>#</th><th>Приоритет</th><th>Что это значит для вас</th></tr>
+<tr><td>1</td><td><b>Команда</b></td><td>Строите среду, где хочется работать и расти; найм, онбординг, карьерные треки, 1-on-1, конфликты, выгорание, выращивание лидов.</td></tr>
+<tr><td>2</td><td><b>Клиенты и партнёры</b></td><td>Строите отношения, меняете процессы, долгосрочный партнёр, а не «поставили и забыли».</td></tr>
+<tr><td>3</td><td><b>Миссия и цели</b></td><td>Каждое решение сверяется с «зачем мы существуем».</td></tr>
+<tr><td>4</td><td><b>Техническая экспертиза</b></td><td>Обязательна, но обслуживает первые три. Не мериться, а использовать как фундамент.</td></tr>
+<tr><td>5</td><td><b>Создание ценностей</b></td><td>Для команды и клиентов, с измеримым результатом.</td></tr>
+</table>
+<h3>Роль в одном предложении</h3>
+<p>Не администратор, а <b>технический архитектор + защитник команды</b> перед заказчиками и стейкхолдерами, который объединяет DevOps-команду (K8s/CI/CD/облака) и системных инженеров (Linux/виртуализация/Ansible/сети).</p>
+<h3>Зоны ответственности</h3>
+<div class="grid2">
+<div class="card"><h4>1. Команда и процессы</h4><ul>
+<li>Руководство до 10 инженеров (DevOps + системные).</li>
+<li>Задачи, сроки, качество, код-ревью и ревью инфраструктурных изменений.</li>
+<li>Наставничество, эскалация по сложным инцидентам.</li>
+<li>Митапы, обмен знаниями, карьерные треки.</li>
+<li>Психологическая безопасность, конфликты, выгорание.</li>
+<li>Выращивание следующего поколения лидов.</li>
+</ul></div>
+<div class="card"><h4>2. Архитектура и решения</h4><ul>
+<li>Согласование/утверждение решений инженеров.</li>
+<li>Гибрид: on-prem (VMware, Proxmox) + облака (Yandex/AWS/GCP) + K8s.</li>
+<li>Баланс производительность / стоимость / надёжность.</li>
+<li>IaC, GitOps, мониторинг, безопасность.</li>
+</ul></div>
+<div class="card"><h4>3. Заказчик и команды</h4><ul>
+<li>Защита решений перед заказчиком: технологии, риски, бюджет.</li>
+<li>Согласование изменений в проде.</li>
+<li>Синхронизация с AI/ML и Backend-разработкой.</li>
+<li>Pre-sale как технический эксперт.</li>
+<li>Доверие как долгосрочный партнёр.</li>
+</ul></div>
+<div class="card"><h4>4. Стратегия</h4><ul>
+<li>Аудит инфраструктуры, узкие места.</li>
+<li>Roadmap новых проектов.</li>
+<li>SRE-практики: SLI/SLO, инциденты, постмортемы.</li>
+</ul></div>
+</div>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- 3 MATCH -->
+<section id="match">
+<h2>3. Почему я = match (карта соответствия)</h2>
+<table>
+<tr><th>Требование</th><th>Ваша опора из резюме</th><th>Статус</th></tr>
+<tr><td>Объединить DevOps + системных инженеров</td><td>Сам прошёл этот путь: сисадмин Linux/Windows → DevOps/SRE. Говорю на обоих языках.</td><td class="t-green"><b>Сильный</b></td></tr>
+<tr><td>Руководство командой от 6 лет</td><td>Team Lead, CIO, найм, онбординг, метрики, бэклог, 1-on-1.</td><td class="t-green"><b>Сильный</b></td></tr>
+<tr><td>Защита решений перед заказчиком</td><td>Работа с заказчиком/топом в ВТБ/Иннотех, снятие потребностей, обоснование.</td><td class="t-green"><b>Сильный</b></td></tr>
+<tr><td>Глубокий Kubernetes (Senior)</td><td>OpenShift/OKD, production, Helm, GitOps, HA, сетевые политики, хранение.</td><td class="t-green"><b>Сильный</b></td></tr>
+<tr><td>Linux (Debian/Ubuntu + RHEL)</td><td>20+ лет, ядро, systemd, сети, безопасность — исходная база.</td><td class="t-green"><b>Сильный</b></td></tr>
+<tr><td>Windows Server / AD + интеграция с Linux</td><td>Начинал Windows-сисадмином, универсальный сисадмин. Редкое преимущество.</td><td class="t-green"><b>Сильный</b></td></tr>
+<tr><td>Terraform + Ansible (сотни серверов)</td><td>Ansible — сильный; Terraform/IaC — есть.</td><td class="t-green"><b>Сильный</b></td></tr>
+<tr><td>CI/CD (Jenkins/GitLab/GitHub)</td><td>GitLab CI — сильный; Jenkins/Actions — концепции те же.</td><td class="t-green"><b>Сильный</b></td></tr>
+<tr><td>Мониторинг Prometheus/Grafana/ELK</td><td>VictoriaMetrics/Grafana/Prometheus — сильный; ELK/OpenSearch — база.</td><td class="t-green"><b>Сильный</b></td></tr>
+<tr><td>ITSM/ITIL, runbooks, документация</td><td>Внедрял ITSM/ITIL на базе GLPI.</td><td class="t-green"><b>Сильный</b></td></tr>
+<tr><td>SRE: SLI/SLO, постмортемы</td><td>9 лет SRE-практик.</td><td class="t-green"><b>Сильный</b></td></tr>
+<tr><td>Виртуализация VMware/Proxmox, P2V/V2V, PBS</td><td>VMware встречал в энтерпрайзе; Proxmox/PBS — усилю (Linux-база).</td><td class="t-amber"><b>Частично</b></td></tr>
+<tr><td>Облака Yandex/VK/AWS/GCP/Azure</td><td>База через K8s/IaC; AWS/Яндекс — изучу на практике.</td><td class="t-amber"><b>Частично</b></td></tr>
+<tr><td>Ceph / SDS, Veeam/Acronis</td><td>Хранилища в K8s — есть; Ceph/Veeam — усилю.</td><td class="t-amber"><b>Частично</b></td></tr>
+<tr><td>Английский (чтение доков, вендоры)</td><td>Международный опыт (ОАЭ), рабочий английский.</td><td class="t-green"><b>Сильный</b></td></tr>
+</table>
+<div class="kp">Главный тезис: «Я не иду учить вас K8s — я иду быть мостом между двумя командами, защитником перед заказчиком и строителем среды. Техника у меня есть как фундамент, но первичны люди и отношения — это я принимаю как рабочий принцип, а не как формальность».</div>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- 4 GAPS -->
+<section id="gaps">
+<h2>4. Зоны роста и как закрыть</h2>
+<div class="qa amber" data-search>
+<div class="q">У вас нет глубокого опыта с Proxmox/PBS и Ceph. Как вы будете вести системных инженеров?</div>
+<div class="a">Честно: VMware я встречал в энтерпрайзе (банки), а Proxmox/PBS и Ceph — это open-source-продолжение того же Linux-стека, который я знаю 20 лет. Я не буду диктовать Proxmox-специфичные решения — их ведёт команда системных инженеров, а я согласовываю архитектуру и риски. Моя задача — понимать модель (кластеры, HA, бэкапы PBS, распределённое хранение Ceph) на уровне принятия решений, а не на уровне «написать конфиг с нуля». Плюс я быстро учусь: когда переходил в DevOps, освоил K8s/Terraform за месяцы.</div>
+</div>
+<div class="qa" data-search>
+<div class="q">Облака (Yandex/AWS/GCP) у вас не основной опыт.</div>
+<div class="a">У меня есть K8s и IaC — это 80% абстракции, которая переносится между облаками. Специфика провайдеров (IAM, VPC, managed-сервисы) — вопрос недель практики, а не месяцев. Я готов вести миграцию/проектирование вместе с командой, опираясь на Terraform и принципы, а не на знание каждой галочки консоли.</div>
+</div>
+<div class="qa red" data-search>
+<div class="q">Вы привыкли к big-tech/финтех-вилкам. Не уйдёте ли через год из-за денег?</div>
+<div class="a">Это честный риск, и я его проговариваю сам. Я иду осознанно: мне важна модель (социократия, смысл, влияние на культуру) и роль (строить, а не поддерживать). По деньгам я иду на компромисс сознательно, а не «на время». Если через год мне предложат больше — я приму решение исходя из того, что я здесь построил и хочу ли продолжать. Я не «прыгун», я ищу место, где могу дать максимум и расти. Но я буду честен: верх вилки для меня — не «нормально», а «минимум, чтобы диалог имел смысл».</div>
+<div class="kp">Не бойтесь показать, что понимаете разрыв по деньгам — это признак зрелости. Но зафиксируйте: идёте за верхнюю границу + осмысленный компромисс по культуре.</div>
+</div>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- 5 Q CULTURE -->
+<section id="q-culture">
+<h2>5. Социократия и культура (проверка «принимаете ли вы модель»)</h2>
+<div class="qa violet" data-search>
+<div class="q">Как вы понимаете «техника вторична, первичны люди и смысл»?</div>
+<div class="a">Это не обесценивание техники, а расстановка ролей. Техника — инструмент, который обслуживает команду и клиента. Лид, который мерится версиями K8s и перебивает инженеров на встрече с заказчиком, — плохой лид, даже если он самый умный. Моя техника нужна для того, чтобы: (1) оценивать реалистичность и риски решений команды, (2) защищать их перед заказчиком, (3) не дать команде утонуть в техническом долге. Решения принимает команда, я — согласовываю и несу ответственность.</div>
+</div>
+<div class="qa" data-search>
+<div class="q">Вы согласны, что решения принимаются через согласие, а не приказ?</div>
+<div class="a">Да. Я и так так работал: сильная команда принимала технические решения, я задавал рамку (цель, риск, срок) и согласовывал. Социократия для меня — формализация: круги, делегаты, consent-модель, прозрачность. Я не буду «вешать» решения сверху; я буду фасилитировать и, если нужно, вето на обоснованный риск — с объяснением, а не «я так сказал».</div>
+</div>
+<div class="qa" data-search>
+<div class="q">Что для вас психологическая безопасность и как её строить?</div>
+<div class="a">Blameless-культура: инцидент — сигнал о дыре в системе, а не повод для наказания. Право ошибиться в экспериментах. Регулярные 1-on-1 про развитие и блокеры, а не про «статус». Публичное признание и приватная критика. Я как лид первым признаю свои ошибки и показываю, что задавать «глупые» вопросы — нормально.</div>
+</div>
+<div class="qa" data-search>
+<div class="q">Как вы будете работать с выгоранием в команде до 10 человек?</div>
+<div class="a">Профилактика: реалистичная ёмкость в бэклоге, буфер под инциденты, ротация, ограничение овертайма. Мониторинг: 1-on-1, eNPS, признаки (задержки, цинизм, изоляция). Действия: нагрузка/отдых, смена задач, помощь с личным, при необходимости — пауза. Я не жду «героизма на износ» — выгоревший инженер = риск для five-nines и для команды.</div>
+</div>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- 6 Q MGMT -->
+<section id="q-mgmt">
+<h2>6. Управление и люди</h2>
+<div class="qa green" data-search>
+<div class="q">Как вы объедините DevOps- и системную команды без «мы vs они»?</div>
+<div class="a">Через общий язык и общую цель. Я сам из обеих систем, поэтому перевожу: DevOps-инженеру объясню, почему системному нужен стабильный Linux-контур и бэкапы, а системному — зачем GitOps и IaC. Общие митапы, кросс-пары, единый бэклог и единые SLA по домену. И главное — единая точка входа для бизнеса, чтобы обе команды видели, как их работа влияет на клиента.</div>
+</div>
+<div class="qa" data-search>
+<div class="q">Как вы проводите код-ревью и ревью инфраструктурных изменений как лид?</div>
+<div class="a">Я не ревьюю каждую строку — это задача tech lead/сеньоров. Я смотрю на архитектуру, риски, соответствие стандартам, безопасность и «не навреди проду». Ревью изменений в проде — через change management: план, rollback, тесты, окно, approval. Я задаю вопросы, а не переписываю чужое решение.</div>
+</div>
+<div class="qa" data-search>
+<div class="q">Как вы будете выращивать следующих лидов внутри команды?</div>
+<div class="a">Делегирование с ответственностью: давать зонам ответственности (например, «виртуализация», «K8s-кластер») владельцев-лидов, а не исполнителей. Менторство, shadowing, право принимать решения под присмотром. Карьерные треки IC vs lead. Я целенаправленно убираю себя из рутины, чтобы освободить место для роста людей — это и есть успех лида.</div>
+</div>
+<div class="qa" data-search>
+<div class="q">Как вы даёте обратную связь и проводите оценку?</div>
+<div class="a">Прозрачные ожидания с самого начала, регулярная 1-on-1 обратная связь (не раз в год), конкретные примеры, blameless. Оценка вклада — по целям и метрикам, а не по «видимости». Справедливо: учитываю не только «громких», но и тех, кто тихо держит надёжность. 360-подобный подход, если компания это практикует.</div>
+</div>
+<div class="qa" data-search>
+<div class="q">Как вы разрешаете конфликт между двумя сильными инженерами?</div>
+<div class="a">Сначала 1-on-1 с каждым, факты и интересы, не позиции. Если спор технический — опора на критерии (риск, стоимость, надёжность, сроки) и, при необходимости, PoC или ADR. Если межличностный — фасилитация, общие цели, границы. Эскалация — как инструмент, а не как наказание. Цель — сохранить и людей, и качество решения.</div>
+</div>
+<div class="qa" data-search>
+<div class="q">Как вы будете участвовать в найме и онбординге?</div>
+<div class="a">Профиль от реальных дыр (например, Proxmox/PBS, Ceph, SecOps). Скоринг: практические задачи, оценка «инженер + командный игрок + соответствие социократии». Онбординг: buddy, первые задачи под присмотром, 1-on-1, документация. Я закрываю найм/онбординг/рост, стратегия — за Head/компанией.</div>
+</div>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- 7 Q CLIENT -->
+<section id="q-client">
+<h2>7. Заказчик / pre-sale / партнёры</h2>
+<div class="qa red" data-search>
+<div class="q">Как вы будете защищать решение перед заказчиком, если он не согласен?</div>
+<div class="a">На языке бизнеса: проблема → эффект в деньгах/риске/сроке → варианты → рекомендация с обоснованием → риски каждого. Не «так технически правильно», а «это снижает риск простоя платежей и ускоряет запуск». Готов к компромиссу там, где риск приемлем, и к вето там, где он критичен. Если заказчик всё же выбирает иначе — фиксирую риски письменно (ADR/протокол) и работаю в рамках решения, не саботирую.</div>
+</div>
+<div class="qa" data-search>
+<div class="q">Что такое pre-sale и какова ваша роль в нём?</div>
+<div class="a">Оценка новых проектов до подписания: архитектура, объём работ, риски, сроки, бюджет, состав команды. Я как технический эксперт вместе с менеджерами: перевожу запрос клиента в инфраструктурное решение и обратно, оцениваю реалистичность, ищу точки роста ценности. Цель — честная оценка, чтобы не продать то, что потом утонет, и не недооценить то, что принесёт маржу.</div>
+</div>
+<div class="qa" data-search>
+<div class="q">Как вы будете строить долгосрочные отношения с клиентами?</div>
+<div class="a">Как партнёр, а не подрядчик: регулярные статусы, прозрачный roadmap, proactive-предложения по улучшению, быстрая реакция на инциденты, честность о рисках. Доверие строится на предсказуемости: клиент знает, чего ждать, и видит измеримый результат. «Поставили и забыли» — анти-модель; я держу контакт и ищу точки роста ценности.</div>
+</div>
+<div class="qa" data-search>
+<div class="q">Как вы будете синхронизироваться с AI/ML и Backend-разработкой?</div>
+<div class="a">Единый язык требований: инфраструктурные контракты (SLA, latency, GPU/ресурсы для ML, data-pipelines), совместное планирование, shift-left (ИБ/инфраструктура участвуют на этапе проектирования, а не на приёмке). Регулярные sync, прозрачный backlog, документация. Я не «заказываю разработчикам», я согласовываю требования и помогаю им доехать до проде надёжно.</div>
+</div>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- 8 Q ARCH -->
+<section id="q-arch">
+<h2>8. Архитектура и стратегия</h2>
+<div class="qa green" data-search>
+<div class="q">Как вы проектируете гибридную инфраструктуру on-prem + облако + K8s?</div>
+<div class="a">Слоями и по критериям. On-prem (VMware/Proxmox) — там, где latency/данные/стоимость/комплаенс диктуют локальность. Облако — для эластичности, managed-сервисов, DR, burst. K8s — как единая платформа доставки поверх обоих (GitOps, Helm, операторы). Ключевые принципы: единый IaC (Terraform/Ansible), единый мониторинг, единое управление секретами, чёткие границы и failover-сценарии между площадками. Решения — через ADR с оценкой стоимости/надёжности/производительности.</div>
+</div>
+<div class="qa" data-search>
+<div class="q">Как вы балансируете производительность / стоимость / надёжность?</div>
+<div class="a">Через требования бизнеса и SLO, а не «всё по максимуму». Определяю критичность сервиса, строю SLO/error budget, и под него выбираю архитектуру: где нужен active-active, где хватит active-passive, где можно сэкономить на cold-данных. FinOps-мышление: облако и железо — это деньги, и лид обязан видеть стоимость каждого решения. Баланс фиксирую в ADR: что мы сознательно жертвуем ради чего.</div>
+</div>
+<div class="qa" data-search>
+<div class="q">Как вы будете вести аудит текущей инфраструктуры?</div>
+<div class="a">По слоям: сеть → виртуализация → ОС → K8s → CI/CD → секреты → мониторинг → хранение → бэкапы/DR → безопасность. Инвентаризация, зависимости, критичность, узкие места, технический долг, риски. На выходе — карта текущего состояния, реестр рисков, quick wins и roadmap на год. Это ровно то, что я делал при модернизации DevOps-платформ и внедрении ITSM.</div>
+</div>
+<div class="qa" data-search>
+<div class="q">Как внедрить SRE-практики там, где процессов пока нет?</div>
+<div class="a">Постепенно и с ценностью, а не «внедрим ITIL». Сначала: единая точка входа для бизнеса + прозрачный бэклог + runbooks по топ-инцидентам. Потом: SLI/SLO по критичным сервисам + алерты на симптомы + blameless-постмортемы. Потом: error budget как инструмент приоритизации, chaos/DR-тесты. Каждый шаг — с измеримым эффектом, чтобы команда и бизнес видели пользу, а не бюрократию.</div>
+</div>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- 9 Q K8S -->
+<section id="q-k8s">
+<h2>9. Kubernetes (глубоко)</h2>
+<div class="qa green" data-search>
+<div class="q">Архитектура K8s: control plane, etcd, как обеспечить HA?</div>
+<div class="a">Control plane: API Server, etcd (кворум, 3/5 нод), Scheduler, Controller Manager. Worker: kubelet, kube-proxy, CRI (containerd/CRI-O). HA: multi-master, etcd-кворум, Pod anti-affinity, PDB, HPA/VPA, multi-AZ/multi-region, регулярные бэкапы etcd (Velero/snapshot), GitOps для воспроизводимости. Для OpenShift/OKD — операторы и Machine Config.</div>
+</div>
+<div class="qa" data-search>
+<div class="q">Сетевые политики и ingress в K8s — как проектируете?</div>
+<div class="a">CNI (Calico/Cilium), NetworkPolicy по умолчанию deny, сегментация по namespace/labels. Ingress-контроллер (Nginx/Traefik) + TLS termination + rate limiting. Для multi-cluster — Service Mesh (Istio) или глобальный ingress + GeoDNS. Для гибрида on-prem/облако — единый ingress-слой и чёткие границы трафика.</div>
+</div>
+<div class="qa" data-search>
+<div class="q">Хранение в K8s: как обеспечить stateful-нагрузку?</div>
+<div class="a">CSI, StorageClasses, PV/PVC, StatefulSets, локальные томы для производительности, распределённое хранение (Ceph) для HA/масштаба. Репликация на уровне БД/хранилища, бэкапы (Velero), PITR. Для ML — GPU-плагин, shared storage для датасетов.</div>
+</div>
+<div class="qa" data-search>
+<div class="q">Операторы и GitOps в K8s — ваш опыт?</div>
+<div class="a">Helm, OLM (операторы в OpenShift), GitOps через ArgoCD/Flux: desired state в Git, автоматический sync, rollback = git revert. Для гибридной инфраструктуры GitOps даёт consistency и быстрый откат — критично для надёжности.</div>
+</div>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- 10 Q LINUX -->
+<section id="q-linux">
+<h2>10. Linux / сети</h2>
+<div class="qa green" data-search>
+<div class="q">Linux: как вы troubleshooting'ите и тюнингуете?</div>
+<div class="a">Системно: top/htop → iostat → vmstat → free → df → ss → dmesg/journalctl → strace/perf → tcpdump. Тюнинг: sysctl (somaxconn, tcp_tw_reuse, swappiness, file-max), noatime, I/O scheduler для SSD, huge pages. systemd: unit-файлы, journal, cgroups-лимиты (MemoryMax/CPUQuota). Безопасность: AppArmor/SELinux, ufw/nftables, fail2ban, SSH-харденинг.</div>
+</div>
+<div class="qa" data-search>
+<div class="q">RHEL-семейство vs Debian/Ubuntu — в чём разница для эксплуатации?</div>
+<div class="a">RHEL/CentOS/Rocky/Alma: dnf/yum, SELinux по умолчанию, длинные LTS, корпоративные экосистемы. Debian/Ubuntu: apt, AppArmor, быстрее обновления, шире в облаке/K8s. Я работал с обоими; для гибридной инфраструктуры важно единообразие через IaC (Ansible), чтобы не было «дрейфа» между семействами.</div>
+</div>
+<div class="qa" data-search>
+<div class="q">Сети: TCP/IP, маршрутизация, VPN, LB, firewall — как примените?</div>
+<div class="a">Маршрутизация (ip route, BGP в облаке/VMware NSX), VPN (WireGuard/IPsec для гибрида on-prem↔облако), балансировка (L4/L7, Keepalived/VRRP, облачные ALB/NLB), firewall (nftables, security groups, сегментация CDE). Для пяти-девяток — мульти-путь, failover, мониторинг латентности.</div>
+</div>
+<div class="qa" data-search>
+<div class="q">Windows Server / AD и интеграция с Linux — ваш опыт?</div>
+<div class="a">Это мой исходный опыт: я начинал Windows-сисадмином, работал с AD, GPO, DNS, интеграцией с Linux (SSSD, Kerberos, LDAP, join to domain). Для гибридного контура это редкое преимущество: я понимаю, как Linux-сервисы и K8s встраиваются в Microsoft-экосистему (аутентификация, секреты, сети), а не только «сверху».</div>
+</div>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- 11 Q VIRT -->
+<section id="q-virt">
+<h2>11. Виртуализация</h2>
+<div class="qa amber" data-search>
+<div class="q">VMware vSphere vs Proxmox VE — как вы видите роль?</div>
+<div class="a">VMware — enterprise-стандарт (vCenter, HA, DRS, vMotion), есть из энтерпрайза. Proxmox — open-source-альтернатива (KVM + LXC, кластер, HA, live migration), логичное продолжение Linux-стека. Я не буду диктовать Proxmox-специфику — её ведёт команда системных инженеров; я согласовываю архитектуру, HA, миграции и риски. Proxmox Backup Server (PBS) — дедупликация, инкрементальные бэкапы, retention — стандарт для бэкапов Proxmox.</div>
+</div>
+<div class="qa" data-search>
+<div class="q">P2V / V2V миграции — как планировать?</div>
+<div class="a">Инвентаризация → приоритет (некритичное→критичное) → снапшот/бэкап → конвертация (Virt-P2V, qemu-img, vSphere Converter) → тест в изоляции → cutover с rollback-планом → мониторинг. Для гибрида — миграция on-prem↔облако (V2V через образы/Cloud Migration). Ключевое: окно, rollback, проверка целостности данных.</div>
+</div>
+<div class="qa" data-search>
+<div class="q">Ceph / SDS — как встроить в гибридную инфраструктуру?</div>
+<div class="a">Ceph — распределённое хранилище (block/object/file), отказоустойчивое, масштабируемое; в K8s — через RBD/CephFS CSI. SDS (Software-Defined Storage) — хранилище, управляемое ПО, а не железом. Я понимаю модель и применение; конкретную кластеризацию Ceph ведёт команда, я согласовываю архитектуру, репликацию, бэкапы и производительность.</div>
+</div>
+<div class="qa" data-search>
+<div class="q">Veeam / Acronis — зачем и как?</div>
+<div class="a">Бэкапы виртуальной инфраструктуры: Veeam (VMware/Hyper-V, SureBackup, репликация), Acronis (защита ВМ/файлов). Для five-nines — регулярные бэкапы + тест восстановления + DR-репликация. Я как лид отвечаю за политику бэкапов/DR и проверку восстановления, а не за «нажать кнопку Veeam».</div>
+</div>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- 12 Q CLOUD -->
+<section id="q-cloud">
+<h2>12. Облака / IaC</h2>
+<div class="qa amber" data-search>
+<div class="q">Yandex Cloud / VK Cloud / AWS / GCP / Azure — как вы будете вести?</div>
+<div class="a">Через абстракции: K8s (EKS/Yandex Managed K8s/GKE), IaC (Terraform), IAM least-privilege, сети (VPC/Security Groups), managed-БД/хранилища, мониторинг (CloudWatch/Yandex Monitoring), секреты (KMS/Secrets Manager). Специфика провайдеров изучается быстро на практике; я опираюсь на принципы и на команду с облачной экспертизой (плюс найм).</div>
+</div>
+<div class="qa" data-search>
+<div class="q">Terraform + Ansible для сотен серверов — как организуете?</div>
+<div class="a">Terraform — провижининг (модули, remote state с locking, environments). Ansible — конфигурация (роли, collections, inventory, идемпотентность, Vault для секретов). CI: ansible-lint, terraform plan/apply через pipeline, approval для prod. Для гибрида — единый репозиторий IaC + GitOps, чтобы on-prem и облако описывались одинаково.</div>
+</div>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- 13 Q CICD -->
+<section id="q-cicd">
+<h2>13. CI/CD / мониторинг</h2>
+<div class="qa green" data-search>
+<div class="q">CI/CD (Jenkins/GitLab/GitHub) — как выстроите для гибрида?</div>
+<div class="a">Pipeline as code, protected branches, environment approvals для prod, сканирование (SAST/DAST/контейнеры), секреты из Vault/Secrets Manager, canary/blue-green с автоткатом, версионирование артефактов. Для on-prem + облако — self-hosted runners в изолированной зоне, единый стандарт пайплайнов. Я держу сроки/приоритеты, tech lead — «как».</div>
+</div>
+<div class="qa" data-search>
+<div class="q">Мониторинг Prometheus/Grafana/ELK/OpenSearch — как примените?</div>
+<div class="a">Метрики (Prometheus/VictoriaMetrics + Grafana + Alertmanager), логи (ELK/OpenSearch/Loki), трейсинг (OTel/Jaeger), бизнес-метрики, SLO/error budget, синтетика из регионов. Алерты на симптомы с runbook-ссылками, борьба с alert fatigue. Для гибрида — единый дашборд поверх on-prem и облака.</div>
+</div>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- 14 Q BEHAVIOR -->
+<section id="q-behavior">
+<h2>14. Поведенческие (STAR)</h2>
+<div class="qa" data-search>
+<div class="q">Расскажите, как вы строили команду/процессы с нуля.</div>
+<div class="a"><b>STAR:</b> Ситуация — не было процессов (GLPI/ITSM) в энтерпрайзе; Задача — внедрить ITSM/ITIL; Действия — аудит, целевая архитектура процессов, внедрение на базе GLPI, обучение, метрики, интеграция с бизнесом; Результат — единый вход, прозрачные процессы, измеримые SLA. Подставьте свои цифры.</div>
+</div>
+<div class="qa" data-search>
+<div class="q">Расскажите о сложном инциденте и вашей роли.</div>
+<div class="a"><b>STAR:</b> деградация prod-сервиса; роль — координация, стабилизация (fix/rollback), коммуникация заказчику, blameless-постмортем, предотвращение повтора через автоматизацию/мониторинг. Покажите дисциплину, а не героизм.</div>
+</div>
+<div class="qa" data-search>
+<div class="q">Расскажите, как вы защищали решение перед заказчиком.</div>
+<div class="a"><b>STAR:</b> ситуация (спор по технологии/сроку); действия (обоснование через риск/стоимость/эффект, варианты, ADR, компромисс); результат (принятое решение, доверие, выполнимый срок).</div>
+</div>
+<div class="qa" data-search>
+<div class="q">Расскажите, как вы растили человека до лида.</div>
+<div class="a"><b>STAR:</b> ситуация (middle/senior с потенциалом); действия (зона ответственности, менторство, право решений под присмотром, обратная связь); результат (человек стал владельцем направления, bus-factor снижен).</div>
+</div>
+<div class="qa" data-search>
+<div class="q">Расскажите о провале.</div>
+<div class="a">Blameless: что пошло не так, корневая причина в процессе/системе, что изменили. Честность и обучение важнее «идеальной истории».</div>
+</div>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- 15 MONEY -->
+<section id="money">
+<h2>15. Оценка зарплаты (честный разбор)</h2>
+<div class="money">
+<p><b>Вилка вакансии: 250 000 – 400 000 ₽ в месяц ДО ВЫЧЕТА НАЛОГОВ (gross).</b> Это ключевое: gross ≠ net.</p>
+<table>
+<tr><th>Сценарий</th><th>Gross</th><th>Net по ТК (13%)</th><th>Net по ГПХ+ИП (УСН 6%)</th></tr>
+<tr><td>Низ вилки</td><td>250К</td><td>~217К</td><td>~233К</td></tr>
+<tr><td>Середина</td><td>325К</td><td>~283К</td><td>~302К</td></tr>
+<tr><td>Верх вилки</td><td>400К</td><td>~348К</td><td>~371К*</td></tr>
+</table>
+<p style="font-size:.85rem">*ГПХ на ИП: без НДФЛ, но УСН 6% + фиксированные взносы (~53.6К/год) и без отпускных/больничных/ДМС. Реально ~365–375К net.</p>
+<h3>Рыночный бенчмарк (удалёнка РФ, 2026)</h3>
+<table>
+<tr><th>Роль</th><th>Net (RUB)</th><th>Соответствие</th></tr>
+<tr><td>DevOps Team Lead (5–10 чел)</td><td>300–450К</td><td>нижняя граница для вас</td></tr>
+<tr><td>Head of Infrastructure / Platform Lead</td><td>450–600К</td><td><b>ваш профиль</b></td></tr>
+<tr><td>Вилка вакансии (верх)</td><td>~348К net</td><td><b>ниже рынка для вас</b></td></tr>
+</table>
+<h3>Вердикт</h3>
+<ul>
+<li>По <b>деньгам</b> для вашего профиля (CIO + ВТБ/финтех + 9 лет DevOps + международный опыт) это <b>downgrade</b>: разрыв ~100–250К net относительно рынка.</li>
+<li>Вилка 250–400К gross — это потолок <b>компании</b> (регион, социократия, «техника вторична»), а не рынка. Они сознательно не тянут big-tech-вилку.</li>
+<li><b>Стратегия:</b> если идёте — только за <b>верхнюю границу 400К gross + годовая премия/bonus</b> (нижняя/средняя для вас нежизнеспособны). Фиксируйте <b>ТК РФ</b>: при вашем уровне соцпакет (отпуск, больничные, ДМС) стоит больше, чем +20–25К net по ГПХ-ИП.</li>
+<li><b>Осознанный компромисс:</b> если вам важна модель (социократия, смысл, влияние на культуру, темп-смена) — это легитимный выбор, но назовите его честно себе и работодателю, чтобы не «уйти через год из-за денег».</li>
+</ul>
+<div class="kp">Фраза для HR: «Я вижу вилку 250–400К gross. Для моего профиля это ближе к нижней/средней границе рынка, поэтому я ориентируюсь на верх вилки + премию и оформление по ТК. Но для меня роль и культура важнее максимальной цифры — поэтому я в диалоге, а не в ультиматуме».</div>
+</div>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- 16 ROADMAP -->
+<section id="roadmap">
+<h2>16. План 30 / 60 / 90 дней</h2>
+<div class="grid3">
+<div class="card"><h4>0–30 дней</h4><ul>
+<li>Знакомство: обе команды, заказчики, партнёры, Head/миссия.</li>
+<li>Аудит: процессы, инциденты, бэклог, bus-factor, зоны риска.</li>
+<li>Единая точка входа для бизнеса (хотя бы временная).</li>
+<li>Понимание модели социократии в компании (круги, согласие).</li>
+<li>Карта гибридной инфраструктуры + дыры (Proxmox/PBS, Ceph, облака).</li>
+</ul></div>
+<div class="card"><h4>31–60 дней</h4><ul>
+<li>Прозрачный бэклог от ёмкости, приоритизация.</li>
+<li>Регламент инцидентов/постмортемов, первые SLO.</li>
+<li>1-on-1 ритм, матрица компетенций, планы роста.</li>
+<li>Начало найма/усиления (Proxmox/Ceph/облака).</li>
+<li>Первая волна quick wins по надёжности/стоимости.</li>
+</ul></div>
+<div class="card"><h4>61–90 дней</h4><ul>
+<li>Команда работает без «через шефа» (bus-factor падает).</li>
+<li>Roadmap гибридной инфраструктуры на год согласован.</li>
+<li>Системная работа с заказчиками (статусы, pre-sale).</li>
+<li>Процессы закреплены, измеримые метрики.</li>
+<li>Выращены 1–2 лида внутри команд.</li>
+</ul></div>
+</div>
+<div class="kp">Принцип: «доверие → прозрачность → процессы → автономность команды → стратегия». Я целенаправленно убираю зависимость от одного человека — это и есть успех лида в социократии.</div>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- 17 QUESTIONS TO ASK -->
+<section id="questions-ask">
+<h2>17. Вопросы работодателю</h2>
+<div class="grid2">
+<div class="card"><h4>Модель / культура</h4><ul>
+<li>Как социократия работает на практике: круги, делегаты, как принимаются решения?</li>
+<li>Что значит «техника вторична» в ежедневной работе лида?</li>
+<li>Какие полномочия у лида vs Head vs заказчик?</li>
+<li>Как устроена обратная связь и оценка (360)?</li>
+</ul></div>
+<div class="card"><h4>Команда</h4><ul>
+<li>Состав обеих команд сейчас: сколько DevOps, сколько системных?</li>
+<li>Какой bus-factor и по каким участкам?</li>
+<li>Есть ли уже лиды/наставники внутри?</li>
+<li>Как устроен on-call и дежурства?</li>
+</ul></div>
+<div class="card"><h4>Техника / инфраструктура</h4><ul>
+<li>Текущий микс on-prem/облако и степень зрелости?</li>
+<li>Proxmox/PBS, Ceph, Veeam — что уже есть, что планируется?</li>
+<li>Какие SLO/надёжность по доменам сейчас?</li>
+<li>Какие главные узкие места по версии команды?</li>
+</ul></div>
+<div class="card"><h4>Заказчик / бизнес</h4><ul>
+<li>Какие проекты в портфеле и как устроена работа с заказчиком?</li>
+<li>Какова роль лида в pre-sale и в защите решений?</li>
+<li>Бюджет на позицию и состав (премия, соцпакет)?</li>
+<li>Формат ГПХ/ТК — что предпочтительнее для вас?</li>
+</ul></div>
+</div>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- 18 GLOSSARY -->
+<section id="glossary">
+<h2>18. Глоссарий</h2>
+<table>
+<tr><th>Термин</th><th>Суть</th></tr>
+<tr><td><b>Социократия</b></td><td>Управление через круги и согласие (consent): решение принимается при отсутствии обоснованного возражения; двойная привязка лид+делегат; распределённая власть.</td></tr>
+<tr><td><b>Consent-модель</b></td><td>«Нет возражений» вместо «все за»; быстрые решения с учётом рисков.</td></tr>
+<tr><td><b>VMware vSphere</b></td><td>Enterprise-виртуализация: vCenter, HA, DRS, vMotion.</td></tr>
+<tr><td><b>Proxmox VE / PBS</b></td><td>Open-source виртуализация (KVM+LXC) и Proxmox Backup Server (дедупликация, инкрементал, retention).</td></tr>
+<tr><td><b>P2V / V2V</b></td><td>Конвертация физического→виртуального и виртуального→виртуального.</td></tr>
+<tr><td><b>Ceph / SDS</b></td><td>Распределённое хранилище / Software-Defined Storage; в K8s через CSI (RBD/CephFS).</td></tr>
+<tr><td><b>Veeam / Acronis</b></td><td>Бэкап/защита виртуальной инфраструктуры, SureBackup, репликация.</td></tr>
+<tr><td><b>GitOps</b></td><td>Desired state в Git, авто-sync (ArgoCD/Flux), rollback = git revert.</td></tr>
+<tr><td><b>SLI/SLO/error budget</b></td><td>Метрика / цель / допустимое отклонение; инструмент приоритизации надёжность vs фичи.</td></tr>
+<tr><td><b>ADR</b></td><td>Architecture Decision Record — зафиксированное решение с контекстом и последствиями.</td></tr>
+<tr><td><b>Pre-sale</b></td><td>Техническая оценка проекта до подписания: архитектура, риски, сроки, бюджет.</td></tr>
+<tr><td><b>Bus-factor</b></td><td>Сколько людей «знают всё»; цель — 2+ на каждый критичный участок.</td></tr>
+</table>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- 19 CHECKLIST -->
+<section id="checklist">
+<h2>19. Чек-лист перед интервью</h2>
+<div class="card"><ul>
+<li>✅ Спич с позиционированием «мост между двумя командами + защитник перед заказчиком + строитель среды».</li>
+<li>✅ Принял и проговорил приоритеты: команда → клиенты → миссия → техника → ценности.</li>
+<li>✅ Не мерюсь K8s — техника как фундамент, а не самоцель.</li>
+<li>✅ Готов честно про Proxmox/PBS/Ceph/облака: «согласую архитектуру, веду вместе с командой, быстро усилю».</li>
+<li>✅ Подчеркнул редкий козырь: Windows/AD + Linux + K8s в одном человеке.</li>
+<li>✅ Социократия: понимаю consent/круги, не против распределённой власти.</li>
+<li>✅ Заказчик/pre-sale: говорю на языке бизнеса и риска.</li>
+<li>✅ Зарплата: иду за верх вилки + премию + ТК; честен про компромисс.</li>
+<li>✅ 8–12 сильных вопросов работодателю.</li>
+<li>✅ Говорю про людей, отношения и смысл — а не только про технологии.</li>
+</ul></div>
+<div class="note"><b>Главный посыл:</b> «Я инженер-руководитель, который сам прошёл путь от системного администратора до DevOps/SRE-лида. Поэтому я могу объединить ваши две команды на одном языке, защитить решения перед заказчиком и строить среду, где людям хочется работать и расти. Техника у меня есть как фундамент — но первичны для меня, как и для вас, люди, отношения и смысл».</div>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+</main>
+</div>
+<script>
+const input=document.getElementById('search');
+const count=document.getElementById('count');
+const items=[...document.querySelectorAll('[data-search]')];
+function applyFilter(){
+const q=input.value.trim().toLowerCase();let v=0;
+items.forEach(el=>{const hit=!q||el.textContent.toLowerCase().includes(q);el.classList.toggle('hide',!hit);if(hit)v++;});
+count.textContent=q?`совпадений: ${v}`:'';
+}
+input.addEventListener('input',applyFilter);
+const links=[...document.querySelectorAll('nav.toc a')];
+const map=new Map(links.map(l=>[l.getAttribute('href').slice(1),l]));
+const obs=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(l=>l.classList.remove('active'));const l=map.get(e.target.id);if(l)l.classList.add('active');}});},{rootMargin:'-40% 0px -55% 0px'});
+document.querySelectorAll('section').forEach(s=>obs.observe(s));
+</script>
+</body>
+</html>
