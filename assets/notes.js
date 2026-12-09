@@ -3,11 +3,38 @@
   'use strict';
   if (!document.body || !document.body.classList.contains('notes-article')) return;
 
+  // Pick the real TOC: the .toc with the most in-page links (ignore empty nav stubs)
+  function findBestToc() {
+    var nodes = Array.prototype.slice.call(document.querySelectorAll('.toc'));
+    if (!nodes.length) return null;
+    var best = null;
+    var bestCount = -1;
+    for (var i = 0; i < nodes.length; i++) {
+      var n = nodes[i].querySelectorAll('a[href^="#"]').length;
+      if (n > bestCount) {
+        bestCount = n;
+        best = nodes[i];
+      }
+    }
+    // Prefer one that actually has links; otherwise first .toc
+    return bestCount > 0 ? best : nodes[0];
+  }
+
+  // Hide empty TOC stubs (e.g. <nav class="toc sticky-toc"> without links)
+  (function hideEmptyTocs() {
+    var nodes = document.querySelectorAll('.toc');
+    for (var i = 0; i < nodes.length; i++) {
+      if (nodes[i].querySelectorAll('a[href^="#"]').length === 0) {
+        nodes[i].style.display = 'none';
+        nodes[i].setAttribute('aria-hidden', 'true');
+        nodes[i].classList.add('toc-empty-stub');
+      }
+    }
+  })();
+
   // --- 1. TOC must be a direct child of .wrap (sibling of .notes-main) ---
-  // Desktop CSS uses: body.notes-article .wrap > .toc { grid-column: 2; position: sticky }
-  // If TOC stays inside .notes-main or outside .wrap, the right status bar never appears.
   (function normalizeTocPosition() {
-    var toc = document.querySelector('.toc');
+    var toc = findBestToc();
     if (!toc) return;
 
     var wrap = document.querySelector('.wrap');
@@ -18,9 +45,7 @@
 
     var notesMain = wrap.querySelector('.notes-main');
 
-    // Preferred structure: .wrap > .notes-main + .wrap > .toc
     if (notesMain && notesMain.parentNode === wrap) {
-      // Place TOC as second child of wrap (right column on desktop)
       if (notesMain.nextSibling) {
         wrap.insertBefore(toc, notesMain.nextSibling);
       } else {
@@ -29,7 +54,6 @@
       return;
     }
 
-    // No notes-main: put TOC at the start of wrap
     wrap.insertBefore(toc, wrap.firstChild);
   })();
 
@@ -43,7 +67,7 @@
   }
 
   // --- 3. Sticky TOC scroll-spy (highlight current section) ---
-  var tocRoot = document.querySelector('.toc.sticky-toc') || document.querySelector('.toc');
+  var tocRoot = findBestToc();
   var tocLinks = tocRoot
     ? Array.prototype.slice.call(tocRoot.querySelectorAll('a[href^="#"]'))
     : [];
@@ -51,9 +75,16 @@
   var sections = tocLinks.map(function (a) {
     var raw = a.getAttribute('href') || '';
     var id = raw.charAt(0) === '#' ? raw.slice(1) : raw;
-    try { id = decodeURIComponent(id); } catch (e) {}
-    if (!id) return null;
-    var el = document.getElementById(id);
+    var el = null;
+    try {
+      el = document.getElementById(id) || document.getElementById(decodeURIComponent(id));
+    } catch (e) {
+      el = document.getElementById(id);
+    }
+    // Fallback: match h2/h3 id if section wrapper uses short id
+    if (!el && id) {
+      el = document.querySelector('[id="' + id.replace(/"/g, '') + '"]');
+    }
     return el ? { el: el, link: a } : null;
   }).filter(Boolean);
 
@@ -65,12 +96,20 @@
     bar.style.width = p.toFixed(2) + '%';
 
     if (!sections.length) return;
-    var offset = Math.min(140, Math.max(80, window.innerHeight * 0.18));
+
+    // Active section = last one whose top is above the offset line
+    var offset = Math.min(160, Math.max(90, window.innerHeight * 0.2));
     var current = sections[0];
     for (var i = 0; i < sections.length; i++) {
       var top = sections[i].el.getBoundingClientRect().top;
       if (top <= offset) current = sections[i];
     }
+
+    // Near bottom of page → force last section active
+    if (scrollTop + window.innerHeight >= doc.scrollHeight - 8) {
+      current = sections[sections.length - 1];
+    }
+
     for (var j = 0; j < tocLinks.length; j++) {
       tocLinks[j].classList.toggle('is-active', current && tocLinks[j] === current.link);
     }
