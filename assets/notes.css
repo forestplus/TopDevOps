@@ -1,1 +1,448 @@
-PLACEHOLDER
+/* TopDevOps notes — unified dark engineering theme */
+:root {
+  --bg: #050508;
+  --bg-card: #0f0f1a;
+  --bg-code: #0a0a14;
+  --ink: #e8e8f0;
+  --muted: #8a8aa0;
+  --accent: #00d4ff;
+  --accent-2: #7c3aed;
+  --green: #10b981;
+  --red: #f43f5e;
+  --orange: #f59e0b;
+  --line: rgba(0, 212, 255, 0.12);
+  --glow: rgba(0, 212, 255, 0.25);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: Inter, "Segoe UI", system-ui, -apple-system, sans-serif;
+  font-size: 16px;
+  line-height: 1.65;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.notes-topnav {
+  position: sticky; top: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  padding: 0.75rem 1.25rem;
+  background: rgba(5, 5, 8, 0.92);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--line);
+}
+.notes-topnav .brand {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.9rem; font-weight: 600; color: var(--accent);
+  text-decoration: none; white-space: nowrap;
+}
+.notes-topnav .brand:hover { text-shadow: 0 0 12px var(--glow); text-decoration: none; }
+.notes-topnav .brand span { color: var(--ink); }
+.notes-topnav-links {
+  display: flex; gap: 0.35rem 0.65rem; flex-wrap: wrap; align-items: center; justify-content: flex-end;
+}
+.notes-topnav-links a {
+  color: var(--muted); font-size: 0.8rem; text-decoration: none;
+  padding: 0.3rem 0.55rem; border-radius: 6px;
+}
+.notes-topnav-links a:hover { color: var(--accent); background: rgba(0,212,255,0.08); text-decoration: none; }
+.notes-topnav-links a.nav-home {
+  color: var(--accent);
+  border: 1px solid rgba(0,212,255,0.35);
+  background: rgba(0,212,255,0.08);
+  font-weight: 600;
+}
+.notes-topnav-links a.nav-home:hover {
+  background: rgba(0,212,255,0.16);
+  box-shadow: 0 0 14px rgba(0,212,255,0.2);
+}
+
+.topbar {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1rem;
+  margin: 0 0 1.1rem; padding: 0.55rem 0.75rem;
+  border: 1px solid var(--line); border-radius: 10px;
+  background: rgba(15, 15, 26, 0.65);
+  font-size: 0.85rem;
+}
+.topbar a {
+  color: var(--accent); font-weight: 600; text-decoration: none;
+  padding: 0.2rem 0.45rem; border-radius: 6px;
+}
+.topbar a:hover { background: rgba(0,212,255,0.1); text-decoration: none; }
+.topbar .crumb { color: var(--muted); }
+
+.wrap {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem 3rem;
+}
+
+h1 {
+  font-size: 1.85rem;
+  font-weight: 800;
+  margin: 0.5rem 0 0.35rem;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  background: linear-gradient(120deg, #e8e8f0, #00d4ff 70%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.lead {
+  color: var(--muted);
+  font-size: 1.05rem;
+  margin: 0 0 1.5rem;
+}
+
+h2 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin: 2rem 0 0.75rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid var(--line);
+  color: var(--green);
+}
+h3 {
+  font-size: 1.05rem;
+  font-weight: 650;
+  margin: 1.35rem 0 0.5rem;
+  color: #c4b5fd;
+}
+
+p { margin: 0.65rem 0; }
+ul, ol { margin: 0.5rem 0 0.5rem 1.25rem; padding: 0; }
+li { margin: 0.3rem 0; }
+
+code {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.88em;
+  background: rgba(0,212,255,0.08);
+  color: #67e8f9;
+  padding: 0.12em 0.4em;
+  border-radius: 5px;
+}
+pre {
+  background: var(--bg-code);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 1rem 1.1rem;
+  overflow-x: auto;
+  margin: 0.85rem 0;
+}
+pre code {
+  background: none;
+  padding: 0;
+  color: #d4d4e0;
+  font-size: 0.84rem;
+  line-height: 1.55;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1rem 0;
+  font-size: 0.92rem;
+}
+th, td {
+  border: 1px solid var(--line);
+  padding: 0.55rem 0.75rem;
+  text-align: left;
+  vertical-align: top;
+}
+th {
+  background: rgba(0,212,255,0.08);
+  color: var(--accent);
+  font-weight: 650;
+}
+tr:nth-child(even) td { background: rgba(255,255,255,0.02); }
+
+.tip, .callout {
+  margin: 1rem 0;
+  padding: 0.85rem 1rem;
+  border-left: 3px solid var(--accent);
+  background: rgba(0,212,255,0.06);
+  border-radius: 0 10px 10px 0;
+}
+.warn {
+  border-left: 3px solid var(--red);
+  background: rgba(244, 63, 94, 0.08);
+}
+.tip b, .warn b { display: block; margin-bottom: 0.15rem; }
+
+.toc {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 1rem 1.15rem;
+  background: var(--bg-card);
+  margin: 1rem 0 1.5rem;
+}
+.toc h2, .toc > strong {
+  display: block;
+  margin: 0 0 0.65rem;
+  border: none;
+  font-size: 1rem;
+  color: var(--accent);
+  font-weight: 700;
+}
+.toc ol { margin: 0 0 0 1.1rem; padding: 0; }
+.toc ol li { margin: 0.35rem 0; }
+.toc-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+}
+.toc-links a,
+.toc a {
+  display: block;
+  color: var(--ink);
+  border-bottom: none;
+  text-decoration: none;
+  padding: 0.35rem 0.55rem;
+  border-radius: 8px;
+  border-left: 2px solid transparent;
+  line-height: 1.4;
+}
+.toc-links a:hover,
+.toc a:hover {
+  color: var(--accent);
+  background: rgba(0, 212, 255, 0.08);
+  border-left-color: var(--accent);
+  text-decoration: none;
+}
+
+.top { font-size: 0.85rem; margin-top: 0.75rem; display: inline-block; }
+
+.diagram {
+  margin: 1.25rem 0;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: rgba(15,15,26,0.6);
+  overflow-x: auto;
+}
+.diagram svg { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+
+.tag {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 650;
+  padding: 0.15rem 0.45rem;
+  border-radius: 999px;
+  background: rgba(0,212,255,0.1);
+  color: var(--accent);
+  border: 1px solid transparent;
+  margin-right: 0.25rem;
+}
+.tag.green { background: rgba(16,185,129,0.12); color: var(--green); }
+.tag.purple { background: rgba(124,58,237,0.14); color: #c4b5fd; }
+.tag.orange { background: rgba(245,158,11,0.14); color: var(--orange); }
+.tag.red { background: rgba(244,63,94,0.12); color: var(--red); }
+
+.footer-note {
+  margin-top: 2.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+/* Brand: Telegram accent on @TopDevOps */
+.brand-tg {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  color: #29b6f6 !important;
+}
+.brand-tg svg { flex-shrink: 0; }
+.brand-tg:hover {
+  color: #4fc3f7 !important;
+  text-shadow: 0 0 14px rgba(41,182,246,0.45);
+  text-decoration: none;
+}
+
+@media (max-width: 640px) {
+  .notes-topnav { padding: 0.65rem 0.85rem; }
+  .notes-topnav-links a { font-size: 0.75rem; padding: 0.25rem 0.4rem; }
+  h1 { font-size: 1.45rem; }
+  .wrap { padding: 1rem 0.85rem 2rem; }
+}
+
+/* Cards / command grids used by some notes */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1rem;
+  margin: 1rem 0 2rem;
+  padding: 0 0 1rem;
+}
+.card { background: linear-gradient(160deg, rgba(255,255,255,0.04), rgba(0,212,255,0.02)); border: 1px solid var(--line); border-radius: 14px; padding: 1.25rem 1.35rem; box-shadow: 0 8px 28px rgba(0,0,0,0.25); min-width: 0; }
+.card.wide { grid-column: 1 / -1; }
+.card h2 { margin: 0 0 0.85rem; font-size: 1.15rem; font-weight: 700; color: var(--green); border-bottom: none; padding-bottom: 0; }
+.card .desc { margin: 0 0 0.85rem; color: var(--muted); font-size: 0.92rem; }
+ul.cmds { list-style: none; margin: 0; padding: 0; }
+ul.cmds li { margin: 0; padding: 0.45rem 0; border-bottom: 1px solid rgba(255,255,255,0.04); font-size: 0.92rem; }
+ul.cmds li:last-child { border-bottom: 0; }
+ul.cmds code { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 0.86em; color: #67e8f9; background: rgba(0,212,255,0.08); padding: 0.12em 0.4em; border-radius: 5px; }
+span.ex { display: block; margin-top: 0.35rem; font-size: 0.82rem; color: var(--muted); }
+.note { margin: 0.65rem 0; padding: 0.7rem 0.9rem; border-left: 3px solid var(--accent-2); background: rgba(124,58,237,0.08); border-radius: 0 10px 10px 0; font-size: 0.9rem; }
+
+@media (max-width: 800px) {
+  .grid { grid-template-columns: 1fr; padding: 0 0.85rem 2rem; }
+}
+
+/* ===== Notes chrome: reading progress + right sticky TOC status ===== */
+.notes-progress {
+  position: fixed;
+  top: 0; left: 0;
+  height: 5px;
+  width: 0%;
+  z-index: 10000;
+  background: linear-gradient(90deg, #00d4ff, #7c3aed, #ec4899);
+  pointer-events: none;
+  box-shadow: 0 0 18px rgba(0, 212, 255, 0.65);
+  transition: width 0.06s linear;
+}
+
+/* Default TOC (mobile / narrow): compact top block */
+body.notes-article .toc.sticky-toc {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 0.85rem 1rem;
+  background: var(--bg-card);
+  margin: 0 0 1.5rem;
+}
+/* Link text already includes numbers — never show browser ol counters */
+body.notes-article .toc.sticky-toc ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+body.notes-article .toc.sticky-toc ol li {
+  margin: 0;
+  padding: 0;
+}
+body.notes-article .toc.sticky-toc a.is-active {
+  color: #00d4ff !important;
+  font-weight: 700;
+  border-left: 2px solid #00d4ff;
+  padding-left: 0.45rem !important;
+  background: rgba(0, 212, 255, 0.08);
+  border-radius: 0 6px 6px 0;
+}
+
+/* Mobile: TOC is after .notes-main in DOM — pull it above the article body */
+@media (max-width: 799.98px) {
+  body.notes-article .wrap {
+    display: flex;
+    flex-direction: column;
+  }
+  body.notes-article .wrap > .toc.sticky-toc {
+    order: -1;
+    width: 100%;
+    max-width: none;
+    margin: 0 0 1.25rem;
+  }
+  body.notes-article .wrap > .notes-main {
+    order: 0;
+    min-width: 0;
+  }
+}
+
+/* Desktop: main column + sticky right TOC status */
+@media (min-width: 800px) {
+  body.notes-article .wrap {
+    max-width: 1180px;
+    margin: 0 auto;
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) 260px !important;
+    gap: 1.75rem 2rem;
+    align-items: start;
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+  }
+  body.notes-article .wrap > .notes-main {
+    grid-column: 1;
+    min-width: 0;
+  }
+  /* fallback if page has no notes-main wrapper yet */
+  body.notes-article .wrap > :not(.toc):not(.notes-main) {
+    grid-column: 1;
+    min-width: 0;
+  }
+  body.notes-article .wrap > .toc.sticky-toc {
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+    position: sticky !important;
+    top: 4.25rem;
+    align-self: start;
+    max-height: calc(100vh - 5rem);
+    overflow-y: auto;
+    margin: 0 !important;
+    max-width: none !important;
+    width: 100%;
+    padding: 0.9rem 0.85rem;
+    border: 1px solid rgba(0, 212, 255, 0.18);
+    border-radius: 14px;
+    background: rgba(8, 12, 20, 0.88);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 8px 28px rgba(0,0,0,0.35);
+    z-index: 5;
+  }
+  body.notes-article .toc.sticky-toc h2,
+  body.notes-article .toc.sticky-toc > strong {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin: 0 0 0.55rem;
+    color: #67e8f9;
+    border: none;
+    padding: 0;
+  }
+  body.notes-article .toc.sticky-toc ol {
+    margin: 0;
+    padding: 0 0 0 0.1rem;
+    list-style: none;
+  }
+  body.notes-article .toc.sticky-toc ol li {
+    margin: 0;
+    padding: 0;
+  }
+  body.notes-article .toc.sticky-toc a {
+    display: block;
+    padding: 0.28rem 0.4rem;
+    margin: 0.1rem 0;
+    font-size: 0.78rem;
+    line-height: 1.35;
+    color: var(--muted, #9aa3b5);
+    text-decoration: none;
+    border-left: 2px solid transparent;
+    border-radius: 0 8px 8px 0;
+    background: transparent;
+    transition: color 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+  }
+  body.notes-article .toc.sticky-toc a:hover {
+    color: #e8eef8;
+    background: rgba(255,255,255,0.04);
+  }
+  body.notes-article .toc.sticky-toc a.is-active {
+    color: #00d4ff !important;
+    border-left-color: #00d4ff;
+    background: rgba(0, 212, 255, 0.1);
+    font-weight: 600;
+  }
+}
+
+
+/* Extra safety: keep TOC readable on medium desktops */
+@media (min-width: 800px) {
+  body.notes-article .wrap > .toc.sticky-toc {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+  }
+}
