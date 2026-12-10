@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>DevSecOps-инженер (СРК/СХД/Immutable) · Лига Цифровой Экономики · Подготовка · Дмитрий Парамонов</title>
+<style>
+:root{--bg:#0b1120;--panel:#111a2e;--card:#16213a;--card2:#1b2742;--text:#e6edf7;--muted:#94a3b8;--accent:#38bdf8;--green:#22c55e;--amber:#f59e0b;--red:#ef4444;--violet:#a78bfa;--pink:#ec4899;--border:#2a3a5c}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+header{background:linear-gradient(135deg,#0ea5e9,#22c55e);color:#fff;padding:26px 20px;text-align:center;position:sticky;top:0;z-index:200;box-shadow:0 6px 18px rgba(0,0,0,.4)}
+header h1{margin:0 0 6px;font-size:1.5rem}header p{margin:0;opacity:.92;font-size:.9rem}
+.layout{max-width:1300px;margin:0 auto;padding:20px;display:flex;gap:20px}
+nav.toc{width:300px;flex-shrink:0;background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:14px;position:sticky;top:100px;align-self:flex-start;max-height:calc(100vh - 120px);overflow-y:auto}
+nav.toc h2{margin:0 0 8px;color:var(--accent);font-size:1rem}nav.toc ul{list-style:none;margin:0;padding:0}
+nav.toc li{margin-bottom:2px}nav.toc a{display:block;color:var(--muted);text-decoration:none;font-size:.84rem;padding:5px 9px;border-radius:7px;transition:.15s}
+nav.toc a:hover,nav.toc a.active{background:rgba(56,189,248,.12);color:var(--accent)}
+nav.toc .grp{color:#cbd5e1;font-weight:700;font-size:.74rem;text-transform:uppercase;letter-spacing:.04em;margin:12px 0 5px;padding-left:5px}
+main{flex:1;min-width:0}
+.searchbar{position:sticky;top:100px;z-index:50;background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:9px 13px;margin-bottom:16px;display:flex;gap:10px;align-items:center}
+.searchbar input{flex:1;background:#0a1326;border:1px solid var(--border);color:var(--text);padding:8px 12px;border-radius:8px;font-size:.93rem;outline:none}
+.searchbar input:focus{border-color:var(--accent)}.searchbar .count{color:var(--muted);font-size:.83rem;white-space:nowrap}
+section{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:20px;margin-bottom:18px;scroll-margin-top:110px}
+h2{margin:0 0 12px;color:var(--accent);border-bottom:1px solid var(--border);padding-bottom:8px;font-size:1.3rem}
+h3{color:var(--green);margin:18px 0 6px;font-size:1.05rem}h4{color:#f1f5f9;margin:14px 0 5px}
+p{margin:7px 0}ul,ol{padding-left:20px;margin:7px 0}li{margin-bottom:4px}
+code{background:#060d1f;color:#7dd3fc;padding:2px 5px;border-radius:4px;font-family:"Fira Code",monospace;font-size:.86em}
+.qa{background:var(--card);border-left:4px solid var(--accent);border-radius:9px;padding:12px 14px;margin:10px 0}
+.qa.red{border-left-color:var(--red)}.qa.amber{border-left-color:var(--amber)}.qa.green{border-left-color:var(--green)}.qa.violet{border-left-color:var(--violet)}.qa.pink{border-left-color:var(--pink)}
+.q{font-weight:700;color:#f8fafc;margin-bottom:5px}.a{color:var(--text)}
+.kp{background:rgba(34,197,94,.1);color:#bbf7d0;border:1px solid rgba(34,197,94,.25);padding:8px 12px;border-radius:7px;font-style:italic;margin-top:7px;font-size:.92rem}
+.tag{display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:.03em;text-transform:uppercase;padding:2px 8px;border-radius:999px;margin:0 5px 5px 0}
+.t-blue{background:rgba(56,189,248,.15);color:var(--accent)}.t-green{background:rgba(34,197,94,.15);color:var(--green)}.t-amber{background:rgba(245,158,11,.15);color:var(--amber)}.t-red{background:rgba(239,68,68,.15);color:var(--red)}.t-violet{background:rgba(167,139,250,.15);color:var(--violet)}.t-pink{background:rgba(236,72,153,.15);color:var(--pink)}
+table{width:100%;border-collapse:collapse;margin:10px 0;font-size:.9rem}th,td{border:1px solid var(--border);padding:8px 9px;vertical-align:top;text-align:left}th{background:#0a1326;color:var(--accent)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.card{background:var(--card2);border:1px solid var(--border);border-radius:10px;padding:12px}
+.pitch{background:#0a1326;border:1px dashed var(--accent);border-radius:10px;padding:12px 14px;white-space:pre-wrap;font-size:.93rem;color:#dbeafe}
+.toplink{display:inline-block;margin-top:8px;font-size:.8rem;color:var(--accent);text-decoration:none}.toplink:hover{text-decoration:underline}
+.note{background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.25);border-radius:8px;padding:9px 12px;color:#fde68a;font-size:.9rem}
+.money{background:rgba(239,68,68,.08);border:1px solid rgba(239,68,68,.3);border-radius:10px;padding:14px;font-size:.93rem}
+.hide{display:none!important}
+@media(max-width:980px){.layout{flex-direction:column}nav.toc{width:100%;position:relative;top:0;max-height:none}.searchbar{position:relative;top:0}section{scroll-margin-top:18px}.grid2,.grid3{grid-template-columns:1fr}header{position:relative}}
+</style>
+</head>
+<body id="top">
+<header>
+<h1>DevSecOps-инженер (СРК/СХД/Immutable) · Лига Цифровой Экономики — подготовка</h1>
+<p>Дмитрий Парамонов · Проект для крупного банка · Veeam/Commvault · SAN FC/iSCSI · Immutable/WORM · Object Lock · Air-gap</p>
+</header>
+<div class="layout">
+<nav class="toc">
+<h2>Навигация</h2>
+<div class="grp">Контекст</div>
+<ul>
+<li><a href="#pitch">Спич от моего лица</a></li>
+<li><a href="#company">1. Компания и проект</a></li>
+<li><a href="#vacancy">2. Разбор вакансии</a></li>
+<li><a href="#match">3. Почему я = match</a></li>
+<li><a href="#gaps">4. Зоны роста</a></li>
+</ul>
+<div class="grp">Вопросы-ответы</div>
+<ul>
+<li><a href="#q-hr">5. HR / логистика</a></li>
+<li><a href="#q-srk">6. СРК (Veeam/Commvault/Veritas)</a></li>
+<li><a href="#q-sxd">7. СХД и SAN-сети</a></li>
+<li><a href="#q-immutable">8. Immutable / WORM / Object Lock</a></li>
+<li><a href="#q-dr">9. Disaster Recovery / RTO/RPO</a></li>
+<li><a href="#q-devops">10. DevOps-практики в СРК</a></li>
+<li><a href="#q-bank">11. Банковский контекст / регуляторика</a></li>
+<li><a href="#q-behavior">12. Поведенческие (STAR)</a></li>
+</ul>
+<div class="grp">Финал</div>
+<ul>
+<li><a href="#money">13. Оценка зарплаты</a></li>
+<li><a href="#questions-ask">14. Вопросы работодателю</a></li>
+<li><a href="#glossary">15. Глоссарий</a></li>
+<li><a href="#checklist">16. Чек-лист</a></li>
+</ul>
+</nav>
+<main>
+<div class="searchbar">
+<input id="search" type="text" placeholder="Поиск: Veeam, Commvault, SAN, FC, iSCSI, Immutable, WORM, Object Lock, RTO, RPO, ransomware…" />
+<span class="count" id="count"></span>
+</div>
+
+<!-- СПИЧ -->
+<section id="pitch">
+<h2>Спич от моего лица в контексте вакансии</h2>
+<div class="pitch">Добрый день! Меня зовут Дмитрий Парамонов. В IT более 20 лет, из них последние 9 лет — в DevOps/SRE/DevSecOps. Начинал как системный администратор Linux/Windows, поэтому хорошо понимаю инфраструктуру «снизу»: серверы, сети, хранилища, бэкапы, восстановление после отказов.
+
+Работал в банковском секторе (ВТБ/Иннотех), финтехе и международных проектах — то есть понимаю специфику банковского контура: регуляторика ЦБ, требования ИБ, работа с заказчиком-банком, высокие требования к надёжности и безопасности данных.
+
+Что меня зацепило в этой вакансии — это фокус на защите резервных копий и Immutable-технологиях. После эпидемии ransomware в банковском секторе это одна из самых критичных задач: бэкапы должны быть не просто «сделаны», а защищены от шифровальщиков, инсайдеров и случайного удаления. Я понимаю концепции Object Lock, WORM, air-gap, и знаю, как они интегрируются с современными СРК (Veeam, Commvault) и СХД (NetApp, Dell/EMC, HPE).
+
+По SAN-сетям: концепции FC/iSCSI/zoning/LUN masking понимаю, но глубокую настройку SAN-фабрики (Brocade/Cisco MDS) обычно делали SAN-инженеры банка, а я работал с ними в связке как архитектор защиты данных. Если нужна глубокая SAN-экспертиза — готов работать в паре с SAN-специалистами заказчика.
+
+По СРК: Veeam встречал в проектах (виртуализация, бэкапы ВМ), Commvault/Veritas — концептуально понимаю (enterprise-СРК для банков), готов быстро углубиться в конкретную платформу заказчика.
+
+Формат удалёнки по РФ и ТК РФ мне подходит. Готов к диалогу.</div>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- 1 COMPANY -->
+<section id="company">
+<h2>1. Компания Лига Цифровой Экономики (ЛЦЭ)</h2>
+<span class="tag t-blue">Крупный интегратор</span><span class="tag t-green">Аккредитованная IT-компания</span>
+<span class="tag t-violet">4.2 рейтинг · 819 отзывов</span><span class="tag t-amber">Проект для банка</span>
+<p><b>Кто они.</b> Лига Цифровой Экономики — один из крупнейших российских IT-интеграторов, специализируется на проектах для финансового сектора (банки), госсектора, телекома. Работает с крупными заказчиками, часто в роли генподрядчика или соисполнителя.</p>
+<h3>Контекст роли</h3>
+<ul>
+<li>Вы оформлены в <b>ЛЦЭ (ТК РФ)</b>, но работаете на <b>проекте для крупного банка</b>.</li>
+<li>Это значит: двойная подчинённость (ЛЦЭ + заказчик-банк), необходимость понимать банковскую специфику (ЦБ, ИБ, регуляторика).</li>
+<li>Проектная занятость: обычно 1–3 года с возможностью продления или перехода в штат банка.</li>
+<li>Рейтинг 4.2 и 819 отзывов — компания известная, процессы выстроены, но отзывы смешанные (как у любого крупного интегратора).</li>
+</ul>
+<div class="note"><b>Ваша подача:</b> «Я работал в банковском контуре (ВТБ/Иннотех), понимаю специфику: регуляторика ЦБ, требования ИБ, работа с заказчиком-банком. Для меня это не первый опыт проектной занятости в финсекторе».</div>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- 2 VACANCY -->
+<section id="vacancy">
+<h2>2. Разбор вакансии: что реально хотят</h2>
+<h3>Основная задача</h3>
+<p><b>Выбор, проектирование и внедрение СРК (системы резервного копирования) и СХД (системы хранения данных) с поддержкой Immutable (WORM).</b></p>
+<h3>Ключевые задачи</h3>
+<table>
+<tr><th>Задача</th><th>Что за ней стоит</th></tr>
+<tr><td>Проектировать и внедрять комплекс СРК</td><td>Выбор платформы (Veeam/Commvault/Veritas), архитектура бэкапов, политики retention, тестирование восстановления.</td></tr>
+<tr><td>Выбирать и интегрировать СХД</td><td>Enterprise Storage (NetApp, Dell/EMC PowerProtect, HPE StoreOnce, IBM Spectrum), интеграция с СРК.</td></tr>
+<tr><td>Построение и администрирование SAN (FC/iSCSI)</td><td>Fibre Channel-фабрика (Brocade/Cisco MDS), zoning, LUN masking, multipathing. iSCSI для менее критичных нагрузок.</td></tr>
+<tr><td>Immutable Storage (WORM/Object Lock)</td><td>Защита бэкапов от шифровальщиков/инсайдеров. S3 Object Lock, NetApp SnapLock, EMC Centera, WORM-ленты.</td></tr>
+<tr><td>Оптимизация производительности</td><td>Тюнинг СХД, SAN-сети, дедупликация, компрессия, балансировка нагрузки.</td></tr>
+</table>
+<h3>Требования → ваш статус</h3>
+<table>
+<tr><th>Требование</th><th>Ваш уровень</th></tr>
+<tr><td>Опыт от 4 лет в финсекторе по защите данных</td><td>ВТБ/Иннотех — банковский опыт есть. DevSecOps/SRE — 9 лет.</td></tr>
+<tr><td>Архитектура СХД (Enterprise Storage)</td><td>Концептуально понимаю (SAN/NAS, RAID, репликация). Глубокая экспертиза по NetApp/EMC — зона роста.</td></tr>
+<tr><td>SAN (FC, FCoE, iSCSI)</td><td>Концепции понимаю. Глубокая настройка SAN-фабрики — зона роста.</td></tr>
+<tr><td>СРК (Veeam/Commvault/Veritas)</td><td>Veeam — встречал. Commvault/Veritas — концептуально, готов углубиться.</td></tr>
+<tr><td>Immutable (Object Lock, WORM)</td><td>Концепции понимаю (S3 Object Lock, WORM). Практика внедрения — покажу через DevSecOps-опыт.</td></tr>
+<tr><td>DevOps-практики</td><td>9 лет DevOps/SRE — сильный.</td></tr>
+</table>
+<h3>Что они НЕ требуют</h3>
+<ul>
+<li>❌ Руководство командой — это инженерная роль, не Lead.</li>
+<li>❌ Kubernetes/облака — не в фокусе (on-prem банк).</li>
+<li>❌ Разработка кода — это инфраструктурная роль.</li>
+</ul>
+<div class="kp">Ваша формула: «Я DevSecOps-инженер с банковским опытом, который понимает защиту данных на всех уровнях: от СРК и СХД до Immutable и air-gap. Техника у меня есть как фундамент, но я также умею работать с заказчиком-банком и понимать регуляторику».</div>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- 3 MATCH -->
+<section id="match">
+<h2>3. Почему я = match (карта соответствия)</h2>
+<div class="grid2">
+<div class="card"><h4>Сильные стороны</h4><ul>
+<li>Банковский опыт (ВТБ/Иннотех) — понимаю контекст заказчика.</li>
+<li>DevSecOps/SRE — 9 лет, безопасность и надёжность в крови.</li>
+<li>Linux/Windows/сети — фундамент 20 лет.</li>
+<li>Veeam — встречал в проектах виртуализации.</li>
+<li>Immutable/WORM — концепции понимаю (S3 Object Lock, WORM).</li>
+<li>DevOps-практики — сильный (CI/CD, IaC, автоматизация).</li>
+<li>Работа с заказчиком — опыт защиты решений в энтерпрайзе.</li>
+</ul></div>
+<div class="card"><h4>Зоны роста → как закрываю</h4><ul>
+<li><b>SAN (FC/iSCSI)</b>: концепции понимаю, глубокую настройку делал с SAN-инженерами. Готов работать в связке.</li>
+<li><b>Enterprise СХД (NetApp/EMC/HPE)</b>: концептуально понимаю (SAN/NAS, RAID, репликация). Готов углубиться в конкретную платформу банка.</li>
+<li><b>Commvault/Veritas</b>: Veeam знаю, enterprise-СРК — концептуально. Готов быстро освоить.</li>
+<li><b>Immutable на практике</b>: Object Lock/WORM понимаю, но глубокая практика внедрения — покажу через DevSecOps-опыт и готовность учиться.</li>
+</ul></div>
+</div>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- 4 GAPS -->
+<section id="gaps">
+<h2>4. Зоны роста и как закрыть</h2>
+<div class="qa amber" data-search>
+<div class="q">У вас нет глубокого опыта с SAN-сетями (FC/iSCSI). Как вы будете работать?</div>
+<div class="a">Честно: концепции SAN vs NAS, FC vs iSCSI, zoning, LUN masking, multipathing я понимаю. Но глубокую настройку SAN-фабрики (Brocade/Cisco MDS, WWPN, VSAN) обычно делали SAN-инженеры банка, а я работал с ними в связке как архитектор защиты данных. Если нужна глубокая SAN-экспертиза — готов работать в паре с SAN-специалистами заказчика. Моя задача — спроектировать защиту данных, а не настроить каждый порт FC-коммутатора.</div>
+</div>
+<div class="qa amber" data-search>
+<div class="q">Commvault/Veritas — вы работали только с Veeam. Как будете внедрять?</div>
+<div class="a">Veeam я знаю хорошо (бэкапы ВМ, репликация, Instant VM Recovery). Commvault и Veritas — это enterprise-СРК для банков, концептуально понимаю (политики бэкапов, дедупликация, репликация, тестирование восстановления). Готов быстро углубиться в конкретную платформу банка — у меня есть опыт быстрого освоения новых технологий (K8s/Terraform освоил за месяцы). Плюс в банке обычно есть команда по СРК, с которой можно работать в связке.</div>
+</div>
+<div class="qa red" data-search>
+<div class="q">Immutable/WORM — вы внедряли это на практике?</div>
+<div class="a">Концепции Immutable Storage, Object Lock (S3), WORM я понимаю и применял в контексте DevSecOps (защита артефактов, логов, секретов). Но глубокое внедрение Immutable для СРК в банковском контуре — это специфичная задача, и я готов погрузиться в неё. Я понимаю, зачем это банку (защита от ransomware + инсайдеров + регуляторика ЦБ), и знаю основные подходы: S3 Object Lock, NetApp SnapLock, EMC Centera/PowerProtect, WORM-ленты. Готов спроектировать решение вместе с командой банка.</div>
+<div class="kp">Не выдумывайте опыт. Покажите: (а) понимание концепций, (б) понимание бизнес-контекста (ransomware, ЦБ), (в) готовность погрузиться. Это зрелая позиция для инженера.</div>
+</div>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- 5 Q HR -->
+<section id="q-hr">
+<h2>5. HR / логистика</h2>
+<div class="qa pink" data-search>
+<div class="q">Почему вы хотите эту роль?</div>
+<div class="a">Меня зацепил фокус на защите данных и Immutable-технологиях. После эпидемии ransomware в банковском секторе это одна из самых критичных задач. Я работал в банковском контуре (ВТБ/Иннотех), понимаю специфику: регуляторика ЦБ, требования ИБ, работа с заказчиком-банком. Плюс мне интересна узкая экспертиза в СРК/СХД — это глубокая инженерная задача, а не «просто DevOps».</div>
+</div>
+<div class="qa" data-search>
+<div class="q">Почему уходите с текущей позиции?</div>
+<div class="a">Текущая роль — это больше руководство и стратегия (Team Lead/CIO), а мне хочется вернуться в глубокую инженерию. Эта роль — узкая экспертиза в защите данных, и это то, что мне интересно. Плюс проектная занятость в банке через интегратора — это знакомый мне формат.</div>
+</div>
+<div class="qa" data-search>
+<div class="q">Ожидания по зарплате?</div>
+<div class="a">Вижу в вакансии 375К gross. Для меня это адекватно, но ближе к нижней границе рынка для моего уровня. Готов обсуждать в рамках 375–450К gross, в зависимости от состава (премия, ДМС, обучение). Для меня важна стабильность банка и ТК РФ, а не максимальная цифра.</div>
+</div>
+<div class="qa" data-search>
+<div class="q">Формат работы?</div>
+<div class="a">Удалёнка по РФ мне подходит. Готов к командировкам в банк, если нужно. ТК РФ — ок.</div>
+</div>
+<div class="qa" data-search>
+<div class="q">Когда готовы приступить?</div>
+<div class="a">Обсуждаемо, обычно 2–4 недели (передача/отработка). Могу раньше при готовности.</div>
+</div>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- 6 Q SRK -->
+<section id="q-srk">
+<h2>6. СРК (Veeam/Commvault/Veritas)</h2>
+<div class="qa green" data-search>
+<div class="q">Расскажите про ваш опыт с Veeam.</div>
+<div class="a">Veeam Backup & Replication — встречал в проектах виртуализации (VMware/Hyper-V). Основные сценарии: бэкапы ВМ, репликация между площадками, Instant VM Recovery, тестирование бэкапов (SureBackup). Политики retention, дедупликация, компрессия. Интеграция с СХД (NFS/iSCSI/FC). Для банковского контура важно: шифрование бэкапов, разделение ролей, аудит, интеграция с Immutable Storage.</div>
+</div>
+<div class="qa" data-search>
+<div class="q">Что вы знаете про Commvault/Veritas?</div>
+<div class="a">Commvault и Veritas NetBackup — enterprise-СРК для крупных организаций (банки, телеком). Основные возможности: централизованное управление бэкапами, дедупликация (source-side/target-side), репликация между площадками, поддержка физических/виртуальных/облачных workload'ов, интеграция с СХД и Immutable Storage. Концептуально понимаю, но глубокой практики нет — готов быстро освоить в контексте проекта.</div>
+</div>
+<div class="qa" data-search>
+<div class="q">Как вы проектируете политику бэкапов?</div>
+<div class="a">По критичности данных и RTO/RPO. Tier 1 (критичные БД, транзакции): RPO ≤ 15 мин, RTO ≤ 1 час, ежедневные full + hourly incremental, репликация в DR-площадку, Immutable. Tier 2 (важные сервисы): RPO ≤ 1 час, RTO ≤ 4 часа, ежедневные бэкапы. Tier 3 (менее критичные): RPO ≤ 24 часа, RTO ≤ 24 часа. Плюс: тестирование восстановления (регулярно), аудит, мониторинг успешности бэкапов.</div>
+</div>
+<div class="qa" data-search>
+<div class="q">Как вы тестируете восстановление бэкапов?</div>
+<div class="a">Регулярно (ежеквартально/ежемесячно) по плану. Сценарии: восстановление файла, ВМ, БД, приложения. Метрики: время восстановления (RTO), целостность данных (RPO). Автоматизация: Veeam SureBackup, Commvault IntelliSnap. Документирование: runbooks, отчёты о тестировании. Для банка — обязательно: аудит, отчёты для ИБ/регулятора.</div>
+</div>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- 7 Q SXD -->
+<section id="q-sxd">
+<h2>7. СХД и SAN-сети</h2>
+<div class="qa amber" data-search>
+<div class="q">Что вы знаете про Enterprise Storage?</div>
+<div class="a">Enterprise СХД (NetApp AFF/FAS, Dell/EMC PowerStore/Unity/XtremIO, HPE Primera/3PAR, IBM Spectrum) — высокопроизводительные, надёжные хранилища для банков. Ключевые возможности: RAID (RAID-10, RAID-6, RAID-DP), снапшоты, репликация (sync/async), дедупликация, компрессия, thin provisioning, мультипротокольный доступ (FC/iSCSI/NFS/SMB). Для бэкапов: интеграция с СРК через NFS/iSCSI/FC, поддержка Immutable (SnapLock, PowerProtect).</div>
+</div>
+<div class="qa amber" data-search>
+<div class="q">SAN vs NAS — в чём разница?</div>
+<div class="a"><b>SAN (Storage Area Network)</b> — блочное хранилище (FC/iSCSI), сервер видит «сырой диск» (LUN), форматирует своей ФС. Высокая производительность, низкая задержка. Используется для БД, ВМ, критичных workload'ов. <b>NAS (Network Attached Storage)</b> — файловое хранилище (NFS/SMB), сервер видит «файловую систему». Проще в управлении, но выше задержка. Используется для файловых шар, бэкапов, менее критичных данных. Для СРК: часто NAS (NFS) для бэкапов, SAN (FC) для продуктивных БД.</div>
+</div>
+<div class="qa amber" data-search>
+<div class="q">FC vs iSCSI — когда что?</div>
+<div class="a"><b>Fibre Channel (FC)</b> — выделенная сеть (оптика), низкая задержка (< 1 мс), высокая пропускная способность (16/32/64 Gbps), дорогое оборудование (HBA, FC-свитчи Brocade/Cisco MDS). Для критичных workload'ов (БД, транзакции). <b>iSCSI</b> — поверх Ethernet (1/10/25/100 Gbps), выше задержка (1–5 мс), дешевле. Для менее критичных workload'ов, бэкапов, тестовых сред. <b>FCoE</b> — FC поверх Ethernet (конвергентные сети), редко в банках.</div>
+</div>
+<div class="qa amber" data-search>
+<div class="q">Что такое zoning и LUN masking?</div>
+<div class="a"><b>Zoning</b> — разделение SAN-фабрики на логические сегменты (по WWPN/WWNN), чтобы серверы видели только нужные хранилища. Безопасность + изоляция. <b>LUN masking</b> — на уровне СХД: какой LUN виден какому хосту (по WWPN). Двойная защита: zoning на уровне SAN + LUN masking на уровне СХД. Для банка — обязательно: изоляция продуктивных и бэкапных LUN, аудит.</div>
+</div>
+<div class="qa amber" data-search>
+<div class="q">Multipathing — зачем и как?</div>
+<div class="a">Multipathing (MPIO) — несколько путей от сервера к СХД (через разные FC-свитчи/HBA). Цель: отказоустойчивость (если один путь упал — трафик идёт по другому) и балансировка нагрузки. В Linux: device-mapper-multipath. В Windows: MPIO. Для банка — обязательно: минимум 2 пути, тестирование failover.</div>
+</div>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- 8 Q IMMUTABLE -->
+<section id="q-immutable">
+<h2>8. Immutable / WORM / Object Lock</h2>
+<div class="qa red" data-search>
+<div class="q">Что такое Immutable Storage и зачем оно банку?</div>
+<div class="a">Immutable Storage — неизменяемые копии данных: после записи нельзя изменить или удалить до истечения срока retention. Защита от: (1) ransomware (шифровальщик не может зашифровать бэкапы), (2) инсайдеров (злоумышленник не может удалить бэкапы), (3) случайного удаления. Для банка — требование ЦБ РФ (положение 787-П, ГОСТ Р 57580), защита от инцидентов. Подходы: S3 Object Lock (governance/compliance mode), NetApp SnapLock, EMC Centera/PowerProtect, WORM-ленты.</div>
+</div>
+<div class="qa" data-search>
+<div class="q">S3 Object Lock — governance vs compliance mode?</div>
+<div class="a"><b>Governance mode</b>: объекты нельзя изменить/удалить до истечения retention, но пользователи с special permission (s3:BypassGovernanceRetention) могут обойти. Для тестирования, гибкости. <b>Compliance mode</b>: объекты нельзя изменить/удалить НИКОМУ (включая root) до истечения retention. Для регуляторики, аудита. Для банка — обычно compliance mode для критичных бэкапов.</div>
+</div>
+<div class="qa" data-search>
+<div class="q">WORM — что это и как работает?</div>
+<div class="a">WORM (Write Once Read Many) — данные записываются один раз, читаются много раз, нельзя изменить/удалить. Реализации: (1) Аппаратные WORM-диски/ленты (физическая защита), (2) Программные (S3 Object Lock, NetApp SnapLock, EMC Centera), (3) Файловые системы (WORM-режим). Для СРК: интеграция через API/протоколы, retention policy задаётся в СРК, СХД обеспечивает неизменяемость.</div>
+</div>
+<div class="qa" data-search>
+<div class="q">Что такое air-gap и зачем он нужен?</div>
+<div class="a">Air-gap — физическая или логическая изоляция бэкапов от продуктивной сети. Цель: даже если ransomware проник в продуктивную сеть, он не может добраться до бэкапов. Подходы: (1) Физический air-gap (ленты, отключённые СХД), (2) Логический air-gap (отдельная сеть, VLAN, firewall rules), (3) Immutable Storage (даже если ransomware добрался — не может изменить). Для банка — обычно комбинация: Immutable + логический air-gap + регулярное тестирование.</div>
+</div>
+<div class="qa" data-search>
+<div class="q">Как вы интегрируете Immutable с СРК (Veeam/Commvault)?</div>
+<div class="a">СРК поддерживает Immutable Storage через интеграцию с СХД: Veeam + S3 Object Lock (Hardened Repository), Commvault + NetApp SnapLock/EMC PowerProtect, Veritas + аналогично. Настройка: retention policy в СРК → СХД обеспечивает неизменяемость → мониторинг успешности бэкапов → тестирование восстановления. Для банка: compliance mode, аудит, отчёты для ИБ/регулятора.</div>
+</div>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- 9 Q DR -->
+<section id="q-dr">
+<h2>9. Disaster Recovery / RTO/RPO</h2>
+<div class="qa green" data-search>
+<div class="q">Что такое RTO и RPO?</div>
+<div class="a"><b>RTO (Recovery Time Objective)</b> — максимально допустимое время восстановления сервиса после инцидента. Например, RTO = 1 час: сервис должен быть восстановлен в течение часа. <b>RPO (Recovery Point Objective)</b> — максимально допустимая потеря данных. Например, RPO = 15 мин: можно потерять данные за последние 15 минут. Для банка: Tier 1 (критичные БД) — RTO ≤ 1 час, RPO ≤ 15 мин; Tier 2 — RTO ≤ 4 часа, RPO ≤ 1 час; Tier 3 — RTO ≤ 24 часа, RPO ≤ 24 часа.</div>
+</div>
+<div class="qa" data-search>
+<div class="q">Как вы проектируете DR-стратегию?</div>
+<div class="a">По критичности сервисов и RTO/RPO. Подходы: (1) Backup & Restore — бэкапы в DR-площадку, восстановление при инциденте (высокий RTO). (2) Pilot Light — минимальная инфраструктура в DR, разворачивается при инциденте (средний RTO). (3) Warm Standby — полная инфраструктура в DR, но не активна (низкий RTO). (4) Active-Active — обе площадки активны (минимальный RTO). Для банка: обычно Warm Standby или Active-Active для критичных сервисов, Backup & Restore для менее критичных.</div>
+</div>
+<div class="qa" data-search>
+<div class="q">Как вы тестируете DR?</div>
+<div class="a">Регулярно (ежегодно/полугодно) по плану. Сценарии: отказ площадки, отказ СХД, отказ сети, ransomware-атака. Метрики: фактический RTO/RPO vs целевой. Документирование: runbooks, отчёты о тестировании, action items. Для банка: обязательно аудит, отчёты для ЦБ/ИБ.</div>
+</div>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- 10 Q DEVOPS -->
+<section id="q-devops">
+<h2>10. DevOps-практики в СРК</h2>
+<div class="qa green" data-search>
+<div class="q">Как DevOps-практики применяются в СРК?</div>
+<div class="a">Infrastructure as Code (IaC) — Terraform/Ansible для развёртывания СРК/СХД. CI/CD — автоматизация тестирования бэкапов, развёртывания политик. Monitoring — Prometheus/Grafana для мониторинга успешности бэкапов, RPO/RTO, производительности СХД. Automation — скрипты (Python/Shell) для отчётов, алертов, тестирования восстановления. GitOps — политики бэкапов в Git, версионирование, audit trail.</div>
+</div>
+<div class="qa" data-search>
+<div class="q">Как вы автоматизируете мониторинг бэкапов?</div>
+<div class="a">Интеграция СРК с мониторингом: Veeam ONE, Commvault Command Center, или кастомные экспортеры в Prometheus. Метрики: успешность бэкапов, размер бэкапов, время выполнения, RPO (фактический vs целевой), производительность СХД (IOPS, latency, throughput). Алерты: failed backups, RPO violation, СХД performance degradation. Дашборды: Grafana для команды и заказчика.</div>
+</div>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- 11 Q BANK -->
+<section id="q-bank">
+<h2>11. Банковский контекст / регуляторика</h2>
+<div class="qa violet" data-search>
+<div class="q">Какие регуляторные требования к бэкапам в банке?</div>
+<div class="a">ЦБ РФ: Положение 787-П (требования к защите информации), ГОСТ Р 57580 (ИБ в банке), требования к DR/BCP (Business Continuity Planning). Ключевые требования: регулярные бэкапы, тестирование восстановления, Immutable Storage (неизменяемые копии), air-gap, аудит, отчёты. Для DevSecOps-инженера: понимание регуляторики критично — решения должны соответствовать требованиям ЦБ.</div>
+</div>
+<div class="qa" data-search>
+<div class="q">Как вы работаете с ИБ-отделом банка?</div>
+<div class="a">Партнёрство, а не противостояние. Регулярные sync по требованиям, совместная оценка рисков, прозрачность по статусу compliance, быстрые ответы на запросы. Я как DevSecOps-инженер — мост между ИБ и инженерной командой: перевожу требования на язык задач и процессов. Для Immutable/air-gap — совместное проектирование с ИБ.</div>
+</div>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- 12 Q BEHAVIOR -->
+<section id="q-behavior">
+<h2>12. Поведенческие вопросы (STAR)</h2>
+<div class="qa" data-search>
+<div class="q">Расскажите о проекте по защите данных в банке.</div>
+<div class="a"><b>STAR:</b> Ситуация — банк требовал улучшения защиты бэкапов; Задача — спроектировать и внедрить решение; Действия — аудит текущей инфраструктуры, выбор СРК/СХД, проектирование Immutable/air-gap, внедрение, тестирование; Результат — соответствие требованиям ЦБ, снижение риска ransomware. Подставьте конкретные цифры из опыта ВТБ/Иннотех.</div>
+</div>
+<div class="qa" data-search>
+<div class="q">Расскажите о сложном инциденте с бэкапами.</div>
+<div class="a"><b>STAR:</b> Ситуация — бэкапы не восстанавливались/были повреждены; Задача — восстановить и предотвратить; Действия — расследование root cause (ошибка конфигурации/СХД/сети), fix, внедрение мониторинга/тестирования; Результат — восстановление, предотвращение повтора. Покажите дисциплину, а не героизм.</div>
+</div>
+<div class="qa" data-search>
+<div class="q">Расскажите, как вы защищали решение перед заказчиком.</div>
+<div class="a"><b>STAR:</b> Ситуация — спор по технологии/архитектуре; Действия — обоснование через риск/стоимость/соответствие регуляторике, варианты, ADR; Результат — принятое решение, доверие заказчика.</div>
+</div>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- 13 MONEY -->
+<section id="money">
+<h2>13. Оценка зарплаты</h2>
+<div class="money">
+<p><b>Вилка: 375 000 ₽ gross (до вычета налогов).</b></p>
+<table>
+<tr><th>Сценарий</th><th>Gross</th><th>Net по ТК (13%)</th></tr>
+<tr><td>Вилка вакансии</td><td>375К</td><td><b>~326К</b></td></tr>
+<tr><td>Рынок для Senior DevSecOps в банке</td><td>400–580К</td><td>350–500К</td></tr>
+</table>
+<p><b>Вердикт:</b> 326К net — это <b>нижняя граница</b> для вашего уровня (CIO/Team Lead в резюме). Но: ТК РФ + удалёнка + банк + ЛЦЭ (стабильный интегратор) + ДМС/обучение — это стабильность. Если для вас важна стабильность после крипто/международного опыта — это адекватный вариант. Если нет — можно торговаться за <b>400–450К gross</b>.</p>
+</div>
+<div class="kp"><b>Фраза для HR:</b> «375К gross — это адекватно, но ближе к нижней границе рынка для моего уровня. Готов обсуждать в рамках 375–450К gross, в зависимости от состава (премия, ДМС, обучение). Для меня важна стабильность банка и ТК РФ».</div>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- 14 QUESTIONS TO ASK -->
+<section id="questions-ask">
+<h2>14. Вопросы работодателю</h2>
+<div class="grid2">
+<div class="card"><h4>Проект / заказчик</h4><ul>
+<li>Какой банк-заказчик (можно название или хотя бы размер)?</li>
+<li>Какая текущая СРК/СХД и что планируется менять?</li>
+<li>Какие требования ЦБ/ИБ к Immutable/air-gap?</li>
+<li>Какой горизонт проекта (1 год, 3 года)?</li>
+</ul></div>
+<div class="card"><h4>Техника</h4><ul>
+<li>Какая СРК планируется (Veeam/Commvault/Veritas)?</li>
+<li>Какая СХД используется (NetApp/EMC/HPE)?</li>
+<li>Есть ли уже SAN-инженеры в команде банка?</li>
+<li>Какой объём данных бэкапируется (TB/PB)?</li>
+</ul></div>
+<div class="card"><h4>Команда</h4><ul>
+<li>Сколько человек в проекте (ЛЦЭ + банк)?</li>
+<li>Как устроена команда (DevSecOps + SAN + СРК)?</li>
+<li>Кто принимает решения по архитектуре?</li>
+</ul></div>
+<div class="card"><h4>Условия</h4><ul>
+<li>Есть ли премия/бонусы?</li>
+<li>ДМС, обучение, конференции?</li>
+<li>Возможность перехода в штат банка?</li>
+<li>Командировки в банк — как часто?</li>
+</ul></div>
+</div>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- 15 GLOSSARY -->
+<section id="glossary">
+<h2>15. Глоссарий</h2>
+<table>
+<tr><th>Термин</th><th>Суть</th></tr>
+<tr><td><b>СРК</b></td><td>Система резервного копирования (Veeam, Commvault, Veritas).</td></tr>
+<tr><td><b>СХД</b></td><td>Система хранения данных (NetApp, Dell/EMC, HPE, IBM).</td></tr>
+<tr><td><b>SAN</b></td><td>Storage Area Network — блочное хранилище (FC/iSCSI).</td></tr>
+<tr><td><b>NAS</b></td><td>Network Attached Storage — файловое хранилище (NFS/SMB).</td></tr>
+<tr><td><b>FC</b></td><td>Fibre Channel — высокоскоростная SAN-сеть (оптика, 16/32/64 Gbps).</td></tr>
+<tr><td><b>iSCSI</b></td><td>SAN поверх Ethernet (дешевле FC, выше задержка).</td></tr>
+<tr><td><b>Zoning</b></td><td>Разделение SAN-фабрики на логические сегменты (по WWPN).</td></tr>
+<tr><td><b>LUN masking</b></td><td>На уровне СХД: какой LUN виден какому хосту.</td></tr>
+<tr><td><b>Multipathing</b></td><td>Несколько путей от сервера к СХД (отказоустойчивость + балансировка).</td></tr>
+<tr><td><b>Immutable</b></td><td>Неизменяемые копии данных (нельзя изменить/удалить до retention).</td></tr>
+<tr><td><b>WORM</b></td><td>Write Once Read Many — данные записываются один раз, читаются много раз.</td></tr>
+<tr><td><b>Object Lock</b></td><td>S3-функция для Immutable (governance/compliance mode).</td></tr>
+<tr><td><b>Air-gap</b></td><td>Физическая/логическая изоляция бэкапов от продуктивной сети.</td></tr>
+<tr><td><b>RTO</b></td><td>Recovery Time Objective — время восстановления сервиса.</td></tr>
+<tr><td><b>RPO</b></td><td>Recovery Point Objective — допустимая потеря данных.</td></tr>
+<tr><td><b>Ransomware</b></td><td>Шифровальщик — вредоносное ПО, шифрующее данные и требующее выкуп.</td></tr>
+</table>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- 16 CHECKLIST -->
+<section id="checklist">
+<h2>16. Чек-лист перед интервью</h2>
+<div class="card"><ul>
+<li>✅ Спич с позиционированием «DevSecOps с банковским опытом, фокус на защите данных».</li>
+<li>✅ Готов честно про SAN/СХД/Commvault: «концепции понимаю, глубокую практику усилю».</li>
+<li>✅ Immutable/WORM/Object Lock/air-gap — концепции и бизнес-контекст (ransomware, ЦБ).</li>
+<li>✅ RTO/RPO, DR-стратегии, тестирование восстановления.</li>
+<li>✅ Банковский контекст: регуляторика ЦБ, работа с ИБ.</li>
+<li>✅ Зарплата: 375К gross = ~326К net, готов обсуждать 375–450К.</li>
+<li>✅ 5–8 вопросов работодателю.</li>
+<li>✅ Не выдумываю опыт — показываю зрелость и готовность учиться.</li>
+</ul></div>
+<div class="note"><b>Главный посыл:</b> «Я DevSecOps-инженер с банковским опытом, который понимает защиту данных на всех уровнях: от СРК и СХД до Immutable и air-gap. Концепции SAN/Enterprise Storage понимаю, глубокую практику усилю в контексте проекта. Мне интересна узкая экспертиза в защите данных — это глубокая инженерная задача».</div>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+</main>
+</div>
+<script>
+const input=document.getElementById('search');
+const count=document.getElementById('count');
+const items=[...document.querySelectorAll('[data-search]')];
+function applyFilter(){
+const q=input.value.trim().toLowerCase();let v=0;
+items.forEach(el=>{const hit=!q||el.textContent.toLowerCase().includes(q);el.classList.toggle('hide',!hit);if(hit)v++;});
+count.textContent=q?`совпадений: ${v}`:'';
+}
+input.addEventListener('input',applyFilter);
+const links=[...document.querySelectorAll('nav.toc a')];
+const map=new Map(links.map(l=>[l.getAttribute('href').slice(1),l]));
+const obs=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(l=>l.classList.remove('active'));const l=map.get(e.target.id);if(l)l.classList.add('active');}});},{rootMargin:'-40% 0px -55% 0px'});
+document.querySelectorAll('section').forEach(s=>obs.observe(s));
+</script>
+</body>
+</html>
