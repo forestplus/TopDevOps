@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Senior DevOps · IT Smart Finance (АйтиСФ) · Подготовка · Дмитрий Парамонов</title>
+<style>
+:root{--bg:#0b1120;--panel:#111a2e;--card:#16213a;--card2:#1b2742;--text:#e6edf7;--muted:#94a3b8;--accent:#38bdf8;--green:#22c55e;--amber:#f59e0b;--red:#ef4444;--violet:#a78bfa;--pink:#ec4899;--border:#2a3a5c}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+header{background:linear-gradient(135deg,#0ea5e9,#22c55e);color:#fff;padding:26px 20px;text-align:center;position:sticky;top:0;z-index:200;box-shadow:0 6px 18px rgba(0,0,0,.4)}
+header h1{margin:0 0 6px;font-size:1.5rem}header p{margin:0;opacity:.92;font-size:.9rem}
+.layout{max-width:1300px;margin:0 auto;padding:20px;display:flex;gap:20px}
+nav.toc{width:300px;flex-shrink:0;background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:14px;position:sticky;top:100px;align-self:flex-start;max-height:calc(100vh - 120px);overflow-y:auto}
+nav.toc h2{margin:0 0 8px;color:var(--accent);font-size:1rem}nav.toc ul{list-style:none;margin:0;padding:0}
+nav.toc li{margin-bottom:2px}nav.toc a{display:block;color:var(--muted);text-decoration:none;font-size:.84rem;padding:5px 9px;border-radius:7px;transition:.15s}
+nav.toc a:hover,nav.toc a.active{background:rgba(56,189,248,.12);color:var(--accent)}
+nav.toc .grp{color:#cbd5e1;font-weight:700;font-size:.74rem;text-transform:uppercase;letter-spacing:.04em;margin:12px 0 5px;padding-left:5px}
+main{flex:1;min-width:0}
+.searchbar{position:sticky;top:100px;z-index:50;background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:9px 13px;margin-bottom:16px;display:flex;gap:10px;align-items:center}
+.searchbar input{flex:1;background:#0a1326;border:1px solid var(--border);color:var(--text);padding:8px 12px;border-radius:8px;font-size:.93rem;outline:none}
+.searchbar input:focus{border-color:var(--accent)}.searchbar .count{color:var(--muted);font-size:.83rem;white-space:nowrap}
+section{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:20px;margin-bottom:18px;scroll-margin-top:110px}
+h2{margin:0 0 12px;color:var(--accent);border-bottom:1px solid var(--border);padding-bottom:8px;font-size:1.3rem}
+h3{color:var(--green);margin:18px 0 6px;font-size:1.05rem}h4{color:#f1f5f9;margin:14px 0 5px}
+p{margin:7px 0}ul,ol{padding-left:20px;margin:7px 0}li{margin-bottom:4px}
+code{background:#060d1f;color:#7dd3fc;padding:2px 5px;border-radius:4px;font-family:"Fira Code",monospace;font-size:.86em}
+pre{background:#060d1f;border:1px solid var(--border);border-radius:8px;padding:12px;overflow-x:auto;font-family:"Fira Code",monospace;font-size:.8rem;color:#d1fae5;margin:8px 0;line-height:1.45}
+.qa{background:var(--card);border-left:4px solid var(--accent);border-radius:9px;padding:12px 14px;margin:10px 0}
+.qa.red{border-left-color:var(--red)}.qa.amber{border-left-color:var(--amber)}.qa.green{border-left-color:var(--green)}.qa.violet{border-left-color:var(--violet)}.qa.pink{border-left-color:var(--pink)}
+.q{font-weight:700;color:#f8fafc;margin-bottom:5px}.a{color:var(--text)}
+.kp{background:rgba(34,197,94,.1);color:#bbf7d0;border:1px solid rgba(34,197,94,.25);padding:8px 12px;border-radius:7px;font-style:italic;margin-top:7px;font-size:.92rem}
+.tag{display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:.03em;text-transform:uppercase;padding:2px 8px;border-radius:999px;margin:0 5px 5px 0}
+.t-blue{background:rgba(56,189,248,.15);color:var(--accent)}.t-green{background:rgba(34,197,94,.15);color:var(--green)}.t-amber{background:rgba(245,158,11,.15);color:var(--amber)}.t-red{background:rgba(239,68,68,.15);color:var(--red)}.t-violet{background:rgba(167,139,250,.15);color:var(--violet)}.t-pink{background:rgba(236,72,153,.15);color:var(--pink)}
+table{width:100%;border-collapse:collapse;margin:10px 0;font-size:.9rem}th,td{border:1px solid var(--border);padding:8px 9px;vertical-align:top;text-align:left}th{background:#0a1326;color:var(--accent)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.card{background:var(--card2);border:1px solid var(--border);border-radius:10px;padding:12px}
+.pitch{background:#0a1326;border:1px dashed var(--accent);border-radius:10px;padding:12px 14px;white-space:pre-wrap;font-size:.93rem;color:#dbeafe}
+.toplink{display:inline-block;margin-top:8px;font-size:.8rem;color:var(--accent);text-decoration:none}.toplink:hover{text-decoration:underline}
+.note{background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.25);border-radius:8px;padding:9px 12px;color:#fde68a;font-size:.9rem}
+.money{background:rgba(239,68,68,.08);border:1px solid rgba(239,68,68,.3);border-radius:10px;padding:14px;font-size:.93rem}
+.hide{display:none!important}
+@media(max-width:980px){.layout{flex-direction:column}nav.toc{width:100%;position:relative;top:0;max-height:none}.searchbar{position:relative;top:0}section{scroll-margin-top:18px}.grid2,.grid3{grid-template-columns:1fr}header{position:relative}}
+</style>
+</head>
+<body id="top">
+<header>
+<h1>Senior DevOps Engineer · IT Smart Finance (АйтиСФ) — полная подготовка</h1>
+<p>Дмитрий Парамонов · Финтех с лицензией ЦБ · K8s (Werf/Helm) · GitLab CI · PostgreSQL · Yandex.Cloud/Selectel · Новосибирск 7:00 МСК</p>
+</header>
+<div class="layout">
+<nav class="toc">
+<h2>Навигация</h2>
+<div class="grp">Контекст</div>
+<ul>
+<li><a href="#pitch">Спич от моего лица</a></li>
+<li><a href="#company">1. Компания и проект</a></li>
+<li><a href="#vacancy">2. Разбор вакансии</a></li>
+<li><a href="#match">3. Почему я = match</a></li>
+<li><a href="#gaps">4. Зоны роста</a></li>
+</ul>
+<div class="grp">HR и логистика</div>
+<ul>
+<li><a href="#q-hr">5. HR / часовой пояс / оформление</a></li>
+</ul>
+<div class="grp">Технические вопросы</div>
+<ul>
+<li><a href="#q-k8s">6. Kubernetes + Werf/Helm</a></li>
+<li><a href="#q-gitlab">7. GitLab CI</a></li>
+<li><a href="#q-pg">8. PostgreSQL</a></li>
+<li><a href="#q-docker">9. Docker</a></li>
+<li><a href="#q-linux">10. Linux / сети</a></li>
+<li><a href="#q-mon">11. Мониторинг (Prometheus/Loki/OpenSearch)</a></li>
+<li><a href="#q-cloud">12. Облака (Yandex.Cloud/Selectel)</a></li>
+<li><a href="#q-maven">13. Maven / Java-сборка</a></li>
+<li><a href="#q-ha">14. Отказоустойчивость / бэкапы</a></li>
+<li><a href="#q-bank">15. Надзорные органы / комплаенс</a></li>
+<li><a href="#q-lead">16. Менторство второго инженера</a></li>
+<li><a href="#q-behavior">17. Поведенческие (STAR)</a></li>
+</ul>
+<div class="grp">Финал</div>
+<ul>
+<li><a href="#money">18. Оценка зарплаты</a></li>
+<li><a href="#roadmap">19. План 30/60/90</a></li>
+<li><a href="#questions-ask">20. Вопросы работодателю</a></li>
+<li><a href="#glossary">21. Глоссарий</a></li>
+<li><a href="#checklist">22. Чек-лист</a></li>
+</ul>
+</nav>
+<main>
+<div class="searchbar">
+<input id="search" type="text" placeholder="Поиск: Werf, Helm, GitLab CI, PostgreSQL, 7 утра, ЦБ, Selectel, Maven, бэкапы…" />
+<span class="count" id="count"></span>
+</div>
+
+<!-- СПИЧ -->
+<section id="pitch">
+<h2>Спич от моего лица в контексте вакансии</h2>
+<div class="pitch">Добрый день! Меня зовут Дмитрий Парамонов. В IT более 20 лет. Начинал инженером технической поддержки и системным администратором — ставил Linux-серверы с нуля, настраивал сети, DNS, прокси, бэкапы, восстанавливал после отказов. Это фундамент, на котором всё построено.
+
+Последние 9 лет — DevOps/SRE/DevSecOps. Строил CI/CD (GitLab CI, Jenkins), контейнеризацию (Docker, Kubernetes/OpenShift, Helm), мониторинг (Prometheus, Grafana, VictoriaMetrics, Zabbix, Loki/OpenSearch), автоматизацию (Ansible, Python, Bash), управление секретами и бэкапы. Работал в энтерпрайзе — банк (ВТБ/Иннотех), финтех, крипто (международный опыт в ОАЭ), где критичны надёжность, безопасность и комплаенс.
+
+Вашу вакансию я прочитал внимательно и вижу точное совпадение по стеку: Kubernetes с Helm, GitLab CI от 2 лет, PostgreSQL, Docker, Linux Debian/Ubuntu, Bash/Python, Prometheus/Grafana/Zabbix/Loki/OpenSearch, облака (Yandex.Cloud/Selectel), понимание Maven для Java-сборки. Плюс у меня есть то, что у вас «желательно»: опыт миграции в Kubernetes и, что важно для компании с лицензией ЦБ, — понимание работы в банковском контуре с надзорными требованиями.
+
+Отдельно про формат: я понимаю, что команда в Новосибирске и рабочий день начинается в 7:00 по МСК. Для меня это комфортно в гибком варианте — я готов сместить своё окно на 7:00–16:00 МСК, чтобы пересекаться с командой в первой половине дня. Это ровно то, что вы предлагаете как «гибкое начало и окончание дня».
+
+По роли: я вижу, что это Senior с элементами наставничества — постановка задач второму инженеру, передача экспертизы. Мне это близко: у меня есть опыт руководства и менторства, но я иду именно как старший инженер-практик, который усиливает команду руками и головой, а не как менеджер. Мне интересна инженерная глубина и продукт финтеха, где решения влияют на реальных людей и деньги.</div>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- 1 COMPANY -->
+<section id="company">
+<h2>1. Компания IT Smart Finance (АйтиСФ)</h2>
+<span class="tag t-blue">с 2014 года</span><span class="tag t-green">международный финтех</span>
+<span class="tag t-violet">РФ + Казахстан</span><span class="tag t-amber">лицензия ЦБ РФ</span>
+<span class="tag t-pink">рейтинг 4.5 · 144 отзыва</span><span class="tag t-blue">Открытый работодатель</span>
+<p><b>Кто они.</b> Международная финансовая компания, основана в 2014 году. Команды в России и Казахстане. Создаёт собственные продукты по онлайн-кредитованию и инвестициям. Стабильная компания с лицензией ЦБ РФ — это значит регуляторика, требования к защите данных, комплаенс. Финалист рейтинга работодателей hh.ru, «Открытый работодатель» — ценят отзывы, значит культура не токсичная.</p>
+<h3>Что это значит для Senior DevOps</h3>
+<ul>
+<li><b>Собственные продукты</b> (не аутсорс) → вы работаете на свой продукт, видимость результата, долгая жизнь сервисов.</li>
+<li><b>Онлайн-кредитование + инвестиции</b> → транзакционные нагрузки, БД (PostgreSQL), скоринг, высокая доступность, деньги.</li>
+<li><b>Лицензия ЦБ РФ</b> → комплаенс, 152-ФЗ, требования к логированию, хранению, изоляции контуров, аудиту. Ваш опыт в банке = прямой плюс.</li>
+<li><b>Казахстан</b> → международный контур, возможно отдельные требования к ПДн, часовой пояс +2/+3 к МСК (Нур-Султан/Алматы), английский/локализация.</li>
+<li><b>Новосибирск</b> → команда в UTC+7, начало дня 7:00 МСК. Это про часовой пояс, а не про офис.</li>
+</ul>
+<div class="note"><b>Ключевой контекст:</b> это продуктовый финтех с лицензией ЦБ — то есть надёжность и комплаенс не «желательно», а обязательно. Ваш банковский опыт (ВТБ/Иннотех) здесь весит больше, чем у кандидата из «чистого» стартапа.</div>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- 2 VACANCY -->
+<section id="vacancy">
+<h2>2. Разбор вакансии: что реально хотят</h2>
+<h3>Задачи → перевод в ожидания</h3>
+<table>
+<tr><th>Формулировка</th><th>Что за ней стоит</th></tr>
+<tr><td>Внедрение/настройка/интеграция DevOps-инструментов</td><td>Не «поддерживать готовое», а строить и интегрировать: K8s, GitLab CI, мониторинг, бэкапы.</td></tr>
+<tr><td>Мониторинг, стабильность, поиск неисправностей</td><td>Prometheus/Grafana/Zabbix/Loki/OpenSearch + troubleshooting в проде.</td></tr>
+<tr><td>Сопровождение всего жизненного цикла</td><td>От кода до прода — то есть вы в контакте с разработкой, а не «за стеной».</td></tr>
+<tr><td>Автоматизация CI/CD + оптимизация pipeline</td><td>GitLab CI: ускорение, кэш, параллелизм, надёжность деплоя.</td></tr>
+<tr><td>Постановка задач второму devops-инженеру</td><td><b>Вы старший в паре из 2.</b> Менторство + координация, но не менеджер.</td></tr>
+<tr><td>Стратегия развития devops-практик</td><td>Влияние на то, как команда работает: стандарты, процессы, инструменты.</td></tr>
+<tr><td>Инциденты на prod/stage/dev/qa</td><td>Много стендов → нужна дисциплина окружений и изоляции.</td></tr>
+<tr><td>Организация бэкапов</td><td>PostgreSQL + K8s-состояние + тест восстановления. Для финтеха критично.</td></tr>
+<tr><td>Документация, обучение, передача экспертизы</td><td>Runbooks, ADR, onboarding второго инженера.</td></tr>
+</table>
+<h3>Требования → ваш статус</h3>
+<table>
+<tr><th>Требование</th><th>Ваш уровень</th></tr>
+<tr><td>DevOps от 3 лет</td><td><b>9 лет</b> — с запасом.</td></tr>
+<tr><td>PostgreSQL</td><td><b>Сильный</b> — эксплуатация, бэкапы, HA.</td></tr>
+<tr><td>Docker/Docker Compose</td><td><b>Сильный</b> — 9 лет.</td></tr>
+<tr><td>Kubernetes (Werf/Helm)</td><td><b>Helm/K8s сильный</b>; Werf — концепция, освоит.</td></tr>
+<tr><td>GitLab CI от 2 лет</td><td><b>Сильный</b> — основной опыт CI/CD.</td></tr>
+<tr><td>Linux Debian/Ubuntu</td><td><b>Сильный</b> — 20 лет.</td></tr>
+<tr><td>Отказоустойчивая инфраструктура</td><td><b>Сильный</b> — HA, DR, multi-node.</td></tr>
+<tr><td>Bash/Python</td><td><b>Сильный</b> — скрипты, автоматизация.</td></tr>
+<tr><td>Maven</td><td><b>Понимаю</b> — сборка Java, артефакты.</td></tr>
+<tr><td>Prometheus/Grafana/Zabbix/Loki/OpenSearch</td><td><b>Сильный</b> — весь стек в опыте.</td></tr>
+<tr><td>Облака Yandex.Cloud/Selectel</td><td><b>Есть база</b> — IaC/K8s, изучу специфику.</td></tr>
+<tr><td>Миграция в K8s (плюс)</td><td><b>Есть</b> — опыт переноса инфраструктур.</td></tr>
+<tr><td>Сети / межсетевое взаимодействие</td><td><b>Сильный</b> — из sysadmin + K8s CNI.</td></tr>
+<tr><td>Надзорные органы (плюс)</td><td><b>Есть</b> — банк, регуляторика, ИБ.</td></tr>
+</table>
+<h3>Что они НЕ требуют (важно для калибровки)</h3>
+<ul>
+<li>❌ Не нужен Team Lead/Manager — это Senior Engineer с менторством.</li>
+<li>❌ Не нужен deep ML/AI.</li>
+<li>❌ Не нужен 24/7 on-call hero — есть гибкий график и команда.</li>
+</ul>
+<div class="kp">Ваша формула: «Я Senior DevOps с 9-летним опытом и банковским бэкграундом, который точно попадает в ваш стек (K8s/Helm, GitLab CI, PostgreSQL, Prometheus/Loki/OpenSearch, Yandex.Cloud). Я готов быть старшим в паре — вести технически и наставлять, но не претендую на роль менеджера. Мне интересна инженерная глубина в продукте финтеха с лицензией ЦБ».</div>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- 3 MATCH -->
+<section id="match">
+<h2>3. Почему я = match (карта соответствия)</h2>
+<div class="grid2">
+<div class="card"><h4>Сильные стороны</h4><ul>
+<li>Точное попадание в стек: K8s+Helm, GitLab CI, PostgreSQL, Docker, Linux, Prometheus/Grafana/Zabbix/Loki/OpenSearch.</li>
+<li>Банковский опыт (ВТБ/Иннотех) → понимание комплаенса и надзорных требований.</li>
+<li>Отказоустойчивость и бэкапы — не «делал», а проектировал.</li>
+<li>Менторство и передача экспертизы — опыт наставничества, buddy.</li>
+<li>ITSM/ITIL (GLPI) — процессы, документация, runbooks.</li>
+<li>Международный опыт + английский — контур Казахстана.</li>
+</ul></div>
+<div class="card"><h4>Зоны роста → как закрываю</h4><ul>
+<li><b>Werf</b> — не основной инструмент; знаю Helm/K8s, концепцию Werf понимаю, освою за недели.</li>
+<li><b>Yandex.Cloud/Selectel</b> — база через IaC/K8s; специфику консолей изучу быстро.</li>
+<li><b>Мaven</b> — понимаю сборку Java; углублю в контексте их пайплайнов.</li>
+<li><b>Часовой пояс 7:00 МСК</b> — решается смещением окна 7:00–16:00 МСК (гибкий график).</li>
+<li><b>Роль «Senior, не Lead»</b> — показать зрелость без «менеджерского размаха».</li>
+</ul></div>
+</div>
+<div class="note"><b>Важно:</b> ваш опыт CIO/Team Lead — это и плюс (зрелость, менторство), и риск (могут решить, что вы «переедете» позицию). На интервью сознательно смещайте акцент на «старший инженер-практик, который усиливает пару», а не на «руководитель, который хочет команду побольше».</div>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- 4 GAPS -->
+<section id="gaps">
+<h2>4. Зоны роста и как закрыть</h2>
+<div class="qa amber" data-search>
+<div class="q">Вы работали с Werf?</div>
+<div class="a">Прямого боевого опыта с Werf у меня меньше, чем с Helm, но концепцию я понимаю: Werf — это git-based сборка и деплой в Kubernetes поверх Docker, с логикой, близкой к Helm, но с привязкой к git-истории и умным пересбором только изменённых образов. У меня сильный Helm и Kubernetes, поэтому переход на Werf — это вопрос недель, а не месяцев. Я быстро осваиваю инструменты, когда понимаю их модель: так я зашёл в K8s и Terraform.</div>
+</div>
+<div class="qa amber" data-search>
+<div class="q">Yandex.Cloud / Selectel — ваш основной опыт?</div>
+<div class="a">Мой основной облачный опыт — через IaC (Terraform/Ansible) и Kubernetes, а не через конкретные консоли провайдеров. Принципы (VPC, IAM, managed-БД, объектное хранилище, мониторинг) переносимы между Yandex.Cloud, Selectel и AWS. Специфику их сервисов (например, Managed PostgreSQL/Redis в Yandex.Cloud, VDS/объектные хранилища в Selectel) я изучу в контексте проекта — это не фундаментальная сложность.</div>
+</div>
+<div class="qa red" data-search>
+<div class="q">Вас не смутит, что вы будете старшим в паре из двух человек, а не руководителем большой команды?</div>
+<div class="a">Нет, это осознанный выбор. Я уже был в руководящих ролях и сейчас хочу вернуться в инженерную практику — делать руками, решать задачи, влиять на продукт. Роль старшего в паре — это ровно то: я веду технически, наставляю второго инженера, влияю на стратегию devops-практик, но остаюсь инженером, а не менеджером с отчётами. Мне это близко.</div>
+<div class="kp">Это ключевой «калибровочный» вопрос. Отвечайте спокойно и без «мне скучно без команды из 10» — иначе они решат, что вы уйдёте.</div>
+</div>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- 5 Q HR -->
+<section id="q-hr">
+<h2>5. HR / часовой пояс / оформление</h2>
+<div class="qa pink" data-search>
+<div class="q">Как вы относитесь к началу рабочего дня в 7:00 по МСК?</div>
+<div class="a">Спокойно, при условии гибкого окна. Я готов сместить свой рабочий день на 7:00–16:00 МСК: пересекаться с командой в первой половине дня, закрывать задачи к обеду по МСК. Это полностью соответствует вашему «гибкому началу и окончанию дня». Главное для меня — синхронизация с командой в часы, когда есть общие задачи и инциденты, а не жёсткое сидение с 9 до 18.</div>
+</div>
+<div class="qa" data-search>
+<div class="q">Почему уходите с текущей позиции?</div>
+<div class="a">Текущая роль — больше руководство и стратегия. Мне хочется вернуться в глубокую инженерию, к стеку, который я люблю: Kubernetes, CI/CD, мониторинг, надёжность. Ваша вакансия даёт именно это — инженерную глубину плюс элемент наставничества, без менеджмента ради менеджмента.</div>
+</div>
+<div class="qa" data-search>
+<div class="q">Ожидания по доходу?</div>
+<div class="a">Вилка в вакансии не указана — подскажите, пожалуйста, бюджет на позицию? Для Senior DevOps в финтехе с лицензией ЦБ на удалёнке я ориентируюсь на 420–460К gross, готов обсуждать с учётом грейдовой системы, премии и соцпакета (ДМС, спорт, такси, обучение). Для меня важна не только цифра, но и продукт, команда и стабильность.</div>
+</div>
+<div class="qa" data-search>
+<div class="q">Формат работы?</div>
+<div class="a">Полная удалёнка мне подходит. Гибрид/офис в Новосибирске — обсуждаемо при необходимости, но удалёнка предпочтительнее. Часовой пояс МСК-окно решаем.</div>
+</div>
+<div class="qa" data-search>
+<div class="q">Когда готовы приступить?</div>
+<div class="a">Обсуждаемо, обычно 2–4 недели (передача/отработка). Могу раньше при готовности.</div>
+</div>
+<div class="qa" data-search>
+<div class="q">Оформление — только ТК РФ?</div>
+<div class="a">Да, в вакансии ТК РФ, и меня это устраивает. «Белая» зарплата, ДМС, отпуск — для меня это плюс, а не компромисс.</div>
+</div>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- 6 Q K8S -->
+<section id="q-k8s">
+<h2>6. Kubernetes + Werf/Helm</h2>
+<div class="qa green" data-search>
+<div class="q">Как устроена архитектура Kubernetes? Как обеспечиваете HA?</div>
+<div class="a">Control plane: API Server, etcd (кворум 3/5), Scheduler, Controller Manager. Worker: kubelet, kube-proxy, CRI (containerd). HA: multi-master, etcd-кворум, pod anti-affinity, PDB, HPA/VPA, multi-node/multi-AZ, бэкапы etcd (Velero/snapshot), GitOps для воспроизводимости. В OpenShift/OKD — операторы и Machine Config.</div>
+</div>
+<div class="qa" data-search>
+<div class="q">Что такое Helm и чем Werf отличается?</div>
+<div class="a">Helm — пакетный менеджер K8s: чарты (шаблоны манифестов) + values, релизы, rollback. Werf — инструмент сборки и деплоя в K8s, ориентированный на git: собирает Docker-образы в CI, умно пересобирает только изменённое, деплоит в кластер, умеет cleanup и привязку к git-истории. Werf ближе к «CI/CD-оркестратору для K8s», Helm — к «пакетированию». Они не конфликтуют: Werf может использовать Helm-чарты. У меня сильный Helm; Werf — знакомая модель, освою быстро.</div>
+</div>
+<div class="qa" data-search>
+<div class="q">Как вы организуете окружения dev/stage/prod в K8s?</div>
+<div class="a">Отдельные namespace или отдельные кластеры (для финтеха с лицензией ЦБ — изоляция контуров обязательна). Конфигурация через values/GitOps, секреты через Vault/External Secrets, сетевые политики (NetworkPolicy) между окружениями, RBAC, отдельные credentials. Деплой в prod — через approval и canary/rolling с health-checks и rollback.</div>
+</div>
+<div class="qa" data-search>
+<div class="q">Как вы troubleshooting'ите под, который CrashLoopBackOff?</div>
+<div class="a"><code>kubectl describe pod</code> (events), <code>kubectl logs --previous</code> (логи упавшего контейнера), проверить exit code, ресурсы (limits), readiness/liveness, конфиг/секреты, зависимости (БД/очереди). Частые причины: нехватка памяти (OOMKilled), неверный конфиг, недоступная БД, ошибка миграции. Для финтеха — особенно проверить миграции БД и секреты.</div>
+</div>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- 7 Q GITLAB -->
+<section id="q-gitlab">
+<h2>7. GitLab CI</h2>
+<div class="qa green" data-search>
+<div class="q">Как вы ускорите медленный GitLab CI pipeline?</div>
+<div class="a">Кэш зависимостей (Maven <code>.m2</code>, node_modules) через <code>cache:key</code>; параллелизм (<code>parallel:matrix</code>, разбивка тестов); Docker layer caching (<code>--cache-from</code>); запуск только изменённых частей (<code>rules:changes</code>); self-hosted runners с нужными ресурсами; вынос тяжёлых шагов (сканирование) в nightly, если не критично на каждый MR. Плюс artifacts вместо повторной сборки.</div>
+</div>
+<div class="qa" data-search>
+<div class="q">Как обеспечить безопасный деплой в prod через GitLab CI?</div>
+<div class="a">Protected branches (main — только через MR + review), <code>environment: production</code> с required approvals, environment-scoped secrets (не repo-level), self-hosted runner в изолированной зоне, health-check после деплоя с автоткатом, audit log. Для финтеха — разделение контуров и запрет доступа к prod-данным из CI.</div>
+</div>
+<div class="qa" data-search>
+<div class="q">Что такое pipeline as code и какие best practices?</div>
+<div class="a">Вся логика CI/CD в <code>.gitlab-ci.yml</code>, версионируется в Git. Best practices: шаблоны через <code>include</code> (единые пайплайны для всех сервисов), дедупликация, явные stages, rules вместо only/except, кэш и артефакты, security-сканирование (SAST/DAST/Dependency/Container), environment approvals, rollback-джобы. Для пары инженеров — единый шаблон пайплайна = меньше дрейфа и быстрее онбординг второго.</div>
+</div>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- 8 Q PG -->
+<section id="q-pg">
+<h2>8. PostgreSQL</h2>
+<div class="qa green" data-search>
+<div class="q">Как вы обеспечиваете HA для PostgreSQL в финтехе?</div>
+<div class="a">Streaming replication + Patroni (или аналог) для автоматического failover с кворумом, защита от split-brain. Connection pooling (pgBouncer). Бэкапы: pg_basebackup + WAL-архивация (PITR), хранение в объектном хранилище (S3/Selectel). Мониторинг: репликационный лаг, размер БД, slow queries, connection count. Для транзакций — write-ahead, корректные таймауты и идемпотентность на уровне приложения.</div>
+</div>
+<div class="qa" data-search>
+<div class="q">Как диагностируете медленный запрос в PostgreSQL?</div>
+<div class="a"><code>EXPLAIN (ANALYZE, BUFFERS)</code> — план и узкие места; <code>pg_stat_statements</code> — топ запросов; индексы (missing/unused), последовательные сканы, блокировки (<code>pg_locks</code>), autovacuum, connection pool exhaustion. Fix: индексы, переписать запрос, пул соединений, тюнинг shared_buffers/work_mem, партиционирование для больших таблиц.</div>
+</div>
+<div class="qa" data-search>
+<div class="q">Как организовываете бэкапы PostgreSQL?</div>
+<div class="a">Полный бэкап (pg_basebackup / pg_dump) + непрерывная WAL-архивация для PITR (point-in-time recovery). Хранение в отдельном контуре/объектном хранилище, шифрование, retention. Обязательное регулярное тестирование восстановления (ежеквартально). Для финтеха —Immutable-копии бэкапов (защита от ransomware) и аудит.</div>
+</div>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- 9 Q DOCKER -->
+<section id="q-docker">
+<h2>9. Docker</h2>
+<div class="qa green" data-search>
+<div class="q">Как оптимизируете Dockerfile и образы?</div>
+<div class="a">Multi-stage build (зависимости сборки не в финальном образе), лёгкий base (alpine/distroless), порядок инструкций для кэша слоёв (COPY package.json до COPY .), .dockerignore, непривилегированный пользователь (<code>USER</code>), HEALTHCHECK, минимизация слоёв, сканирование образов на CVE. Для Java-приложений — jlink/jib вместо жирных образов, если уместно.</div>
+</div>
+<div class="qa" data-search>
+<div class="q">Docker Compose vs Kubernetes — когда что?</div>
+<div class="a">Compose — локальная разработка и простые многоконтейнерные окружения (один хост). K8s — production, оркестрация, масштабирование, self-healing, HA. В их стеке Compose для dev/тестов, K8s (Werf/Helm) для stage/prod. Задача Senior — обеспечить паритет окружений, чтобы «работает в Compose = работает в K8s» (конфиги, секреты, сети).</div>
+</div>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- 10 Q LINUX -->
+<section id="q-linux">
+<h2>10. Linux / сети</h2>
+<div class="qa green" data-search>
+<div class="q">Сервер «тормозит» — ваши действия?</div>
+<div class="a">Системно: <code>top/htop</code> → <code>iostat -x 1</code> (I/O wait) → <code>vmstat 1</code> (swap) → <code>free -h</code> → <code>df -h</code>/<code>df -i</code> (место/inode) → <code>ss -s</code> (соединения) → <code>dmesg/journalctl -p err</code> → <code>strace/perf</code> → <code>tcpdump</code>. Иду от симптома к root cause: CPU → RAM → Disk I/O → Network → App. Не угадываю — измеряю.</div>
+</div>
+<div class="qa" data-search>
+<div class="q">Межсетевое взаимодействие в K8s — как устроено?</div>
+<div class="a">CNI (Calico/Cilium/Flannel) даёт каждому pod IP (flat network). Service (ClusterIP/NodePort/LoadBalancer) для доступа. Ingress (Nginx/Traefik) для HTTP-маршрутизации + TLS. NetworkPolicy — firewall на уровне pod/namespace (по умолчанию deny для критичных контуров). Для финтеха — изоляция prod/stage, запрет меж-namespace трафика без нужды, DNS-резолвинг через CoreDNS.</div>
+</div>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- 11 Q MON -->
+<section id="q-mon">
+<h2>11. Мониторинг (Prometheus/Grafana/Zabbix/Loki/OpenSearch)</h2>
+<div class="qa green" data-search>
+<div class="q">Как вы строите мониторинг для продукта финтеха?</div>
+<div class="a">Слои: метрики (Prometheus/VictoriaMetrics + Grafana), логи (Loki или OpenSearch/ELK), трейсинг (OTel/Jaeger) для сквозной трассировки транзакций, бизнес-метрики (успешность заявок/платежей, latency, отказы), SLO/error budget, синтетика из регионов, алерты (Alertmanager) на симптомы с runbook-ссылками. Zabbix — для классической инфраструктуры/железа, если исторически используется. Цель — не 1000 алертов, а те, что требуют действия.</div>
+</div>
+<div class="qa" data-search>
+<div class="q">Loki vs OpenSearch — когда что?</div>
+<div class="a">Loki — лёгкий лог-стек (индексируются только метки, дёшево, Grafana-native), хорош для структурированных логов и корреляции с метриками. OpenSearch/ELK — полнотекстовый поиск, агрегации, тяжёлый, но мощный для аналитики и сложных запросов по логам. В их стеке оба — значит, вероятно, Loki для runtime-логов и OpenSearch для аналитики/поиска. Я умею оба, выбираю по задаче и стоимости.</div>
+</div>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- 12 Q CLOUD -->
+<section id="q-cloud">
+<h2>12. Облака (Yandex.Cloud / Selectel)</h2>
+<div class="qa amber" data-search>
+<div class="q">Как вы работаете с Yandex.Cloud / Selectel?</div>
+<div class="a">Через IaC (Terraform/Ansible) и Kubernetes, а не кликами в консоли. Yandex.Cloud: Managed K8s, Managed PostgreSQL/Redis, VPC, IAM, Object Storage, Lockbox (секреты), Monitoring. Selectel: VDS, облачные серверы, объектное хранилище (S3-совместимое), выделенные серверы, Kubernetes. Принципы (сеть, IAM least-privilege, managed-БД, хранилище, мониторинг) переносимы; специфику провайдеров изучаю быстро на практике.</div>
+</div>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- 13 Q MAVEN -->
+<section id="q-maven">
+<h2>13. Maven / Java-сборка</h2>
+<div class="qa amber" data-search>
+<div class="q">Что вы понимаете под «системы сборки Maven»?</div>
+<div class="a">Maven — сборщик Java-проектов: <code>pom.xml</code> описывает зависимости, плагины, lifecycle (compile/test/package/install/deploy). Артефакты (jar/war) публикуются в репозиторий (Nexus/Artifactory). В CI: <code>mvn clean verify</code> с кэшем <code>.m2</code>, сборка Docker-образа из артефакта, деплой в K8s. Я понимаю этот процесс и готов встроить Java-сборку в GitLab CI (кэш зависимостей, многопоточная сборка, публикация артефактов). Глубину «магии» Maven (кастомные плагины, профили) углублю в контексте их проектов.</div>
+</div>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- 14 Q HA -->
+<section id="q-ha">
+<h2>14. Отказоустойчивость / бэкапы</h2>
+<div class="qa green" data-search>
+<div class="q">Как вы строите отказоустойчивую инфраструктуру?</div>
+<div class="a">No single point of failure: репликация БД (PostgreSQL), multi-node K8s с PDB/anti-affinity, балансировка (Nginx/Ingress + Keepalived/VIP), репликация между площадками, бэкапы с PITR и Immutable-копиями, мониторинг + алерты на симптомы, runbooks, регулярные DR-тесты и failover-учения. Для финтеха — изоляция контуров и защита от ransomware (air-gap/immutable).</div>
+</div>
+<div class="qa" data-search>
+<div class="q">Как вы организуете бэкапы «на всех стендах»?</div>
+<div class="a">Разные политики по критичности: prod — ежедневный full + непрерывная WAL/инкрементал + PITR + Immutable + off-site; stage/dev/qa — реже, с коротким retention. Автоматизация через СРК/скрипты, мониторинг успешности (алерт на failed backup), регулярное тестирование восстановления. Для prod — шифрование, контроль доступа, аудит (требование комплаенса).</div>
+</div>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- 15 Q BANK -->
+<section id="q-bank">
+<h2>15. Надзорные органы / комплаенс (ваш козырь)</h2>
+<div class="qa violet" data-search>
+<div class="q">У вас есть опыт взаимодействия с надзорными требованиями?</div>
+<div class="a">Да. Я работал в банковском контуре (ВТБ/Иннотех) — это значит: требования ЦБ РФ к защите информации, 152-ФЗ (персональные данные, локализация), ИБ-политики, разделение контуров, логирование и аудит, требования к хранению и резервированию, участие в согласовании изменений с ИБ. Я понимаю, что в компании с лицензией ЦБ инфраструктурные решения — это не только надёжность, но и соответствие регуляторике. Для Казахстана — свои требования к ПДн (закон о персональных данных РК), это тоже учитываю.</div>
+<div class="kp">Это ваш главный дифференциатор среди «чистых» DevOps-кандидатов. Подчеркните: «я не боюсь ИБ-отдела — я умею с ним работать и встраивать требования в процессы».</div>
+</div>
+<div class="qa" data-search>
+<div class="q">Как вы встраиваете комплаенс в CI/CD и инфраструктуру?</div>
+<div class="a">Shift-left: ИБ участвует на этапе проектирования, а не на приёмке. Security-гейты в CI (SAST/DAST/сканирование образов/зависимостей), секреты только из Vault/Secrets Manager (не в Git), изоляция контуров, audit trail изменений,Immutable-логи и бэкапы, контроль доступа (RBAC/least-privilege), отчётность для регулятора. Я как DevSecOps-практик делаю безопасность частью конвейера, а не тормозом.</div>
+</div>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- 16 Q LEAD -->
+<section id="q-lead">
+<h2>16. Менторство второго инженера</h2>
+<div class="qa green" data-search>
+<div class="q">Как вы будете ставить задачи второму devops-инженеру?</div>
+<div class="a">Как старший в паре, а не как начальник: прозрачный бэклог, приоритизация по риску/ценности, чёткие критерии приёмки, разделение зон (например, он — мониторинг/бэкапы, я — K8s/CI/CD-стратегия, с ротацией для роста). Регулярные синхронизации, code/infra-review, помощь со сложными инцидентами (эскалация). Я задаю направление и снимаю блокеры, а не микроменеджерю.</div>
+</div>
+<div class="qa" data-search>
+<div class="q">Как вы передаёте экспертизу и пишете документацию?</div>
+<div class="a">Runbooks по типовым операциям и инцидентам, ADR для архитектурных решений, стандарты эксплуатации, onboarding-гайд для второго инженера, внутренние митапы/демо. Документация — не «для галочки», а чтобы команда работала без меня в рутине (снижение bus-factor). Я так делал при внедрении ITSM/ITIL на базе GLPI.</div>
+</div>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- 17 Q BEHAVIOR -->
+<section id="q-behavior">
+<h2>17. Поведенческие (STAR)</h2>
+<div class="qa" data-search>
+<div class="q">Расскажите о сложном инциденте на prod.</div>
+<div class="a"><b>STAR:</b> деградация сервиса; роль — подтвердить, оценить impact, стабилизировать (rollback/restart/failover), найти root cause, blameless-постмортем, предотвратить повтор через автоматизацию/мониторинг. Покажите дисциплину, а не героизм.</div>
+</div>
+<div class="qa" data-search>
+<div class="q">Расскажите о миграции в Kubernetes.</div>
+<div class="a"><b>STAR:</b> ситуация (легаси-деплой, ручные операции); задача — перенос в K8s; действия — аудит, проектирование кластера/CI/CD, волновая миграция сервисов, тесты, rollback-план; результат — стабильность, скорость доставки, снижение ручного труда.</div>
+</div>
+<div class="qa" data-search>
+<div class="q">Расскажите, как вы обучали/наставляли коллегу.</div>
+<div class="a"><b>STAR:</b> ситуация (junior/middle в зоне роста); действия — buddy, задачи на грани компетенций, review, 1-on-1; результат — человек стал самостоятельным, bus-factor снижен.</div>
+</div>
+<div class="qa" data-search>
+<div class="q">Расскажите о провале.</div>
+<div class="a">Blameless: что пошло не так, корневая причина в процессе/системе, что изменили. Честность и обучение важнее «идеальной истории».</div>
+</div>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- 18 MONEY -->
+<section id="money">
+<h2>18. Оценка зарплаты</h2>
+<div class="money">
+<p><b>Вилка в вакансии не указана.</b> Спросите бюджет первым.</p>
+<table>
+<tr><th>Сценарий</th><th>Gross</th><th>Net по ТК (13%)</th></tr>
+<tr><td>Вероятный бюджет компании (Новосибирск/финтех)</td><td>380–450К</td><td>~330–390К</td></tr>
+<tr><td>Рынок для вашего профиля (Senior+)</td><td>420–520К</td><td>365–450К</td></tr>
+<tr><td><b>Ориентир для торга</b></td><td><b>420–460К</b></td><td>~365–400К</td></tr>
+</table>
+<p><b>Учитывайте соцпакет целиком:</b> ДМС со стоматологией, корпоративное такси, спорт, курсы английского, компенсация обучения/конференций, ИПР — это существенная добавленная стоимость, которую не пересчитать деньгами. При равной цифре «здесь» vs «там» — соцпакет и стабильность (лицензия ЦБ, 10+ лет на рынке) перевешивают.</p>
+</div>
+<div class="kp"><b>Фраза для HR:</b> «Подскажите, какой бюджет на позицию? Для Senior DevOps в финтехе с лицензией ЦБ я ориентируюсь на 420–460К gross, готов обсуждать с учётом грейда, премии и соцпакета. Для меня важна не только цифра, но и продукт, команда и стабильность».</div>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- 19 ROADMAP -->
+<section id="roadmap">
+<h2>19. План 30 / 60 / 90 дней</h2>
+<div class="grid3">
+<div class="card"><h4>0–30 дней</h4><ul>
+<li>Погружение в продукт, архитектуру, контуры dev/stage/prod.</li>
+<li>Аудит CI/CD (GitLab), K8s, мониторинга, бэкапов.</li>
+<li>Знакомство с командой разработки, ИБ, вторым инженером.</li>
+<li>Изучение специфики Werf/Yandex.Cloud/Selectel.</li>
+<li>Первые quick wins (фиксы, алерты, документация).</li>
+</ul></div>
+<div class="card"><h4>31–60 дней</h4><ul>
+<li>Стандарты CI/CD (шаблоны пайплайнов).</li>
+<li>Наладка мониторинга/алертов, runbooks по топ-инцидентам.</li>
+<li>Стратегия бэкапов + тест восстановления.</li>
+<li>Ритм 1-on-1 и review со вторым инженером.</li>
+<li>Карта техдолга и приоритетов.</li>
+</ul></div>
+<div class="card"><h4>61–90 дней</h4><ul>
+<li>Волна оптимизации pipeline (скорость/надёжность).</li>
+<li>SLO по критичным сервисам.</li>
+<li>Второй инженер самостоятелен в своей зоне.</li>
+<li>Дорожная карта devops-практик на год.</li>
+<li>Измеримый эффект: меньше инцидентов, быстрее доставка.</li>
+</ul></div>
+</div>
+<div class="kp">Принцип: «доверие → аудит → стандарты → надёжность → рост команды». Я усиливаю пару, а не перетягиваю всё на себя.</div>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- 20 QUESTIONS TO ASK -->
+<section id="questions-ask">
+<h2>20. Вопросы работодателю</h2>
+<div class="grid2">
+<div class="card"><h4>Проект / продукт</h4><ul>
+<li>Какие продукты (кредитование/инвестиции) и какая нагрузка?</li>
+<li>Какие SLO/доступность сейчас по критичным сервисам?</li>
+<li>Какой объём данных и сколько стендов?</li>
+<li>Какие главные боли инфраструктуры сейчас?</li>
+</ul></div>
+<div class="card"><h4>Техника</h4><ul>
+<li>Werf или Helm — основной инструмент деплоя?</li>
+<li>Какая СРК/бэкапы сейчас, есть ли Immutable?</li>
+<li>Yandex.Cloud или Selectel — основной облачный контур?</li>
+<li>Есть ли план миграции в K8s или он уже в проде?</li>
+</ul></div>
+<div class="card"><h4>Команда / роль</h4><ul>
+<li>Кто второй devops-инженер, какой у него грейд?</li>
+<li>Как устроено взаимодействие с разработкой и ИБ?</li>
+<li>Кто мой руководитель — tech lead, CTO, Head of Infra?</li>
+<li>Как выглядит «успех» этой роли на 6 месяцев?</li>
+</ul></div>
+<div class="card"><h4>Условия / рост</h4><ul>
+<li>Бюджет на позицию и состав (премия, бонус)?</li>
+<li>Грейдовая система — как растёт Senior?</li>
+<li>Соцпакет: ДМС, спорт, такси, обучение — детали?</li>
+<li>Как устроен график 7:00 МСК на практике?</li>
+</ul></div>
+</div>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- 21 GLOSSARY -->
+<section id="glossary">
+<h2>21. Глоссарий</h2>
+<table>
+<tr><th>Термин</th><th>Суть</th></tr>
+<tr><td><b>Werf</b></td><td>Инструмент сборки/деплоя в K8s (от Яндекса), git-based, поверх Docker, альтернатива helm+ci.</td></tr>
+<tr><td><b>Helm</b></td><td>Пакетный менеджер K8s: чарты + values, релизы, rollback.</td></tr>
+<tr><td><b>GitLab CI</b></td><td>CI/CD в GitLab: <code>.gitlab-ci.yml</code>, runners, environments, secrets.</td></tr>
+<tr><td><b>PostgreSQL</b></td><td>Реляционная СУБД; в финтехе — транзакции, HA через Patroni/replication.</td></tr>
+<tr><td><b>Maven</b></td><td>Сборщик Java: <code>pom.xml</code>, артефакты, Nexus/Artifactory.</td></tr>
+<tr><td><b>Prometheus/Grafana</b></td><td>Метрики + визуализация; Alertmanager для алертов.</td></tr>
+<tr><td><b>Loki</b></td><td>Лёгкий лог-стек (индексируются метки), Grafana-native.</td></tr>
+<tr><td><b>OpenSearch/ELK</b></td><td>Полнотекстовый поиск/аналитика по логам.</td></tr>
+<tr><td><b>Zabbix</b></td><td>Классический мониторинг инфраструктуры/железа.</td></tr>
+<tr><td><b>Yandex.Cloud</b></td><td>Облако Яндекса: Managed K8s/PostgreSQL/Redis, Object Storage, Lockbox.</td></tr>
+<tr><td><b>Selectel</b></td><td>Российский облако/хостинг: VDS, объектное хранилище, выделенные серверы.</td></tr>
+<tr><td><b>152-ФЗ</b></td><td>Закон РФ о персональных данных (локализация, обработка, согласие).</td></tr>
+<tr><td><b>ПитR / PITR</b></td><td>Point-in-time recovery — восстановление на момент времени через WAL.</td></tr>
+<tr><td><b>Immutable / WORM</b></td><td>Неизменяемые копии (защита от ransomware/инсайдеров).</td></tr>
+<tr><td><b>Лицензия ЦБ РФ</b></td><td>Регуляторный статус → требования к защите данных и комплаенсу.</td></tr>
+</table>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- 22 CHECKLIST -->
+<section id="checklist">
+<h2>22. Чек-лист перед интервью</h2>
+<div class="card"><ul>
+<li>✅ Спич с позиционированием «Senior-практик с банковским бэкграундом, старший в паре, не менеджер».</li>
+<li>✅ Часовой пояс 7:00 МСК решён: окно 7:00–16:00 МСК (гибкий график).</li>
+<li>✅ Werf: честно «знаю Helm/K8s, концепцию Werf понимаю, освою за недели».</li>
+<li>✅ K8s/Helm/GitLab CI/PostgreSQL/Docker/Linux/мониторинг — готов к глубоким вопросам.</li>
+<li>✅ Надзорные органы/ЦБ/152-ФЗ — мой козырь из ВТБ/Иннотех.</li>
+<li>✅ Maven/Java-сборка — понимаю процесс, готов углубить.</li>
+<li>✅ Менторство второго инженера — показать наставничество без «менеджерского размаха».</li>
+<li>✅ Зарплата: спросить бюджет, ориентир 420–460К gross, учесть соцпакет.</li>
+<li>✅ 8–12 сильных вопросов работодателю.</li>
+<li>✅ Говорю на языке финтеха: надёжность, комплаенс, деньги, продукт.</li>
+</ul></div>
+<div class="note"><b>Главный посыл:</b> «Я Senior DevOps с 9-летним опытом и банковским бэкграундом, точно попадающий в ваш стек (K8s/Helm, GitLab CI, PostgreSQL, Prometheus/Loki/OpenSearch, Yandex.Cloud). Я готов быть старшим в паре — вести технически и наставлять, но не претендую на роль менеджера. Мне интересна инженерная глубина в продукте финтеха с лицензией ЦБ, где надёжность и комплаенс критичны».</div>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+</main>
+</div>
+<script>
+const input=document.getElementById('search');
+const count=document.getElementById('count');
+const items=[...document.querySelectorAll('[data-search]')];
+function applyFilter(){
+const q=input.value.trim().toLowerCase();let v=0;
+items.forEach(el=>{const hit=!q||el.textContent.toLowerCase().includes(q);el.classList.toggle('hide',!hit);if(hit)v++;});
+count.textContent=q?`совпадений: ${v}`:'';
+}
+input.addEventListener('input',applyFilter);
+const links=[...document.querySelectorAll('nav.toc a')];
+const map=new Map(links.map(l=>[l.getAttribute('href').slice(1),l]));
+const obs=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(l=>l.classList.remove('active'));const l=map.get(e.target.id);if(l)l.classList.add('active');}});},{rootMargin:'-40% 0px -55% 0px'});
+document.querySelectorAll('section').forEach(s=>obs.observe(s));
+</script>
+</body>
+</html>
