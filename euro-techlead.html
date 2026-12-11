@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>DevOps Tech Lead / Infra Architect · Budapest/Prague Remote · Подготовка · Дмитрий Парамонов</title>
+<style>
+:root{--bg:#0b1120;--panel:#111a2e;--card:#16213a;--card2:#1b2742;--text:#e6edf7;--muted:#94a3b8;--accent:#38bdf8;--green:#22c55e;--amber:#f59e0b;--red:#ef4444;--violet:#a78bfa;--pink:#ec4899;--border:#2a3a5c}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+header{background:linear-gradient(135deg,#0ea5e9,#a78bfa);color:#fff;padding:26px 20px;text-align:center;position:sticky;top:0;z-index:200;box-shadow:0 6px 18px rgba(0,0,0,.4)}
+header h1{margin:0 0 6px;font-size:1.5rem}header p{margin:0;opacity:.92;font-size:.9rem}
+.layout{max-width:1300px;margin:0 auto;padding:20px;display:flex;gap:20px}
+nav.toc{width:300px;flex-shrink:0;background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:14px;position:sticky;top:100px;align-self:flex-start;max-height:calc(100vh - 120px);overflow-y:auto}
+nav.toc h2{margin:0 0 8px;color:var(--accent);font-size:1rem}nav.toc ul{list-style:none;margin:0;padding:0}
+nav.toc li{margin-bottom:2px}nav.toc a{display:block;color:var(--muted);text-decoration:none;font-size:.84rem;padding:5px 9px;border-radius:7px;transition:.15s}
+nav.toc a:hover,nav.toc a.active{background:rgba(56,189,248,.12);color:var(--accent)}
+nav.toc .grp{color:#cbd5e1;font-weight:700;font-size:.74rem;text-transform:uppercase;letter-spacing:.04em;margin:12px 0 5px;padding-left:5px}
+main{flex:1;min-width:0}
+.searchbar{position:sticky;top:100px;z-index:50;background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:9px 13px;margin-bottom:16px;display:flex;gap:10px;align-items:center}
+.searchbar input{flex:1;background:#0a1326;border:1px solid var(--border);color:var(--text);padding:8px 12px;border-radius:8px;font-size:.93rem;outline:none}
+.searchbar input:focus{border-color:var(--accent)}.searchbar .count{color:var(--muted);font-size:.83rem;white-space:nowrap}
+section{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:20px;margin-bottom:18px;scroll-margin-top:110px}
+h2{margin:0 0 12px;color:var(--accent);border-bottom:1px solid var(--border);padding-bottom:8px;font-size:1.3rem}
+h3{color:var(--green);margin:18px 0 6px;font-size:1.05rem}h4{color:#f1f5f9;margin:14px 0 5px}
+p{margin:7px 0}ul,ol{padding-left:20px;margin:7px 0}li{margin-bottom:4px}
+code{background:#060d1f;color:#7dd3fc;padding:2px 5px;border-radius:4px;font-family:"Fira Code",monospace;font-size:.86em}
+pre{background:#060d1f;border:1px solid var(--border);border-radius:8px;padding:12px;overflow-x:auto;font-family:"Fira Code",monospace;font-size:.8rem;color:#d1fae5;margin:8px 0;line-height:1.45}
+.qa{background:var(--card);border-left:4px solid var(--accent);border-radius:9px;padding:12px 14px;margin:10px 0}
+.qa.red{border-left-color:var(--red)}.qa.amber{border-left-color:var(--amber)}.qa.green{border-left-color:var(--green)}.qa.violet{border-left-color:var(--violet)}.qa.pink{border-left-color:var(--pink)}
+.q{font-weight:700;color:#f8fafc;margin-bottom:5px}.a{color:var(--text)}
+.kp{background:rgba(34,197,94,.1);color:#bbf7d0;border:1px solid rgba(34,197,94,.25);padding:8px 12px;border-radius:7px;font-style:italic;margin-top:7px;font-size:.92rem}
+.tag{display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:.03em;text-transform:uppercase;padding:2px 8px;border-radius:999px;margin:0 5px 5px 0}
+.t-blue{background:rgba(56,189,248,.15);color:var(--accent)}.t-green{background:rgba(34,197,94,.15);color:var(--green)}.t-amber{background:rgba(245,158,11,.15);color:var(--amber)}.t-red{background:rgba(239,68,68,.15);color:var(--red)}.t-violet{background:rgba(167,139,250,.15);color:var(--violet)}.t-pink{background:rgba(236,72,153,.15);color:var(--pink)}
+table{width:100%;border-collapse:collapse;margin:10px 0;font-size:.9rem}th,td{border:1px solid var(--border);padding:8px 9px;vertical-align:top;text-align:left}th{background:#0a1326;color:var(--accent)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.card{background:var(--card2);border:1px solid var(--border);border-radius:10px;padding:12px}
+.pitch{background:#0a1326;border:1px dashed var(--accent);border-radius:10px;padding:12px 14px;white-space:pre-wrap;font-size:.93rem;color:#dbeafe}
+.toplink{display:inline-block;margin-top:8px;font-size:.8rem;color:var(--accent);text-decoration:none}.toplink:hover{text-decoration:underline}
+.note{background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.25);border-radius:8px;padding:9px 12px;color:#fde68a;font-size:.9rem}
+.money{background:rgba(239,68,68,.08);border:1px solid rgba(239,68,68,.3);border-radius:10px;padding:14px;font-size:.93rem}
+.hide{display:none!important}
+@media(max-width:980px){.layout{flex-direction:column}nav.toc{width:100%;position:relative;top:0;max-height:none}.searchbar{position:relative;top:0}section{scroll-margin-top:18px}.grid2,.grid3{grid-template-columns:1fr}header{position:relative}}
+</style>
+</head>
+<body id="top">
+<header>
+<h1>DevOps Tech Lead / Infra Architect · Budapest/Prague Remote — полная подготовка</h1>
+<p>Дмитрий Парамонов · Director-level · Proxmox/KVM + K8s + AWS/GCP · High-load · Стратегия + Лидерство</p>
+</header>
+<div class="layout">
+<nav class="toc">
+<h2>Навигация</h2>
+<div class="grp">Введение</div>
+<ul>
+<li><a href="#translation">Перевод вакансии</a></li>
+<li><a href="#pitch">Спич от моего лица</a></li>
+<li><a href="#company">1. Контекст вакансии</a></li>
+<li><a href="#vacancy">2. Разбор требований</a></li>
+<li><a href="#match">3. Почему я = match</a></li>
+<li><a href="#gaps">4. Зоны роста</a></li>
+</ul>
+<div class="grp">Вопросы-ответы</div>
+<ul>
+<li><a href="#q-hr">5. HR / логистика / зарплата</a></li>
+<li><a href="#q-leadership">6. Лидерство / стратегия</a></li>
+<li><a href="#q-arch">7. Архитектура / high-load</a></li>
+<li><a href="#q-proxmox">8. Proxmox / KVM / виртуализация</a></li>
+<li><a href="#q-k8s">9. Kubernetes / Helm / ArgoCD</a></li>
+<li><a href="#q-network">10. Сети / BGP / CDN</a></li>
+<li><a href="#q-iac">11. Terraform / Ansible / GitOps</a></li>
+<li><a href="#q-mon">12. Мониторинг / observability</a></li>
+<li><a href="#q-data">13. БД / очереди / кэш</a></li>
+<li><a href="#q-cloud">14. AWS / GCP</a></li>
+<li><a href="#q-code">15. Python / Golang</a></li>
+<li><a href="#q-behavior">16. Поведенческие (STAR)</a></li>
+</ul>
+<div class="grp">Финал</div>
+<ul>
+<li><a href="#money">17. Оценка зарплаты (EUR)</a></li>
+<li><a href="#roadmap">18. План 30/60/90</a></li>
+<li><a href="#questions-ask">19. Вопросы работодателю</a></li>
+<li><a href="#glossary">20. Глоссарий</a></li>
+<li><a href="#checklist">21. Чек-лист</a></li>
+</ul>
+</nav>
+<main>
+<div class="searchbar">
+<input id="search" type="text" placeholder="Поиск: Proxmox, BGP, ArgoCD, Director, зарплата, high-load, миграция…" />
+<span class="count" id="count"></span>
+</div>
+
+<!-- ПЕРЕВОД ВАКАНСИИ -->
+<section id="translation">
+<h2>Перевод вакансии на русский</h2>
+<div class="card">
+<h3>Vacancy overview / Обзор вакансии</h3>
+<p><b>Опубликовано:</b> 8 декабря<br>
+<b>Локации:</b> Будапешт, Прага<br>
+<b>Уровень:</b> Director<br>
+<b>Опыт:</b> 6–9 лет<br>
+<b>Рекрутер:</b> Kseniia Andreeva<br>
+<b>Канал:</b> @Talentgrator (Telegram)</p>
+
+<h3>Описание роли</h3>
+<p>Это больше, чем просто старшая инженерная роль — вы станете <b>лицом инфраструктуры</b> в компании, формируя стратегию, внедряя лучшие практики и влияя на направление продукта.</p>
+
+<h3>Требуемые навыки</h3>
+<h4>Технический стек:</h4>
+<ul>
+<li><b>Linux / Виртуализация:</b> Debian/Ubuntu, Proxmox VE, QEMU/KVM, libvirt.</li>
+<li><b>Сети:</b> маршрутизация, VPN, BGP, DNS, балансировка нагрузки, высокая доступность, Cloudflare, Fastly.</li>
+<li><b>Infrastructure as Code:</b> Terraform, Ansible.</li>
+<li><b>Контейнеры и оркестрация:</b> Docker, Kubernetes, Helm, ArgoCD, GitLab CI.</li>
+<li><b>Мониторинг и логирование:</b> Grafana, Prometheus, Victoria Metrics, Zabbix, ELK, Opsgenie, SigNoz.</li>
+<li><b>Базы данных и очереди:</b> PostgreSQL, MongoDB, ClickHouse, Redis/Valkey, Kafka, RabbitMQ.</li>
+<li><b>Скрипты / инструменты:</b> Bash, Python, Golang.</li>
+<li><b>Облака (предпочтительно):</b> AWS, GCP.</li>
+<li><b>Процессы и культура:</b> GitOps, DevOps, SRE-практики.</li>
+</ul>
+
+<h4>Будет преимуществом:</h4>
+<ul>
+<li>Опыт работы с облачными платформами AWS и GCP.</li>
+<li>Навыки программирования на Python или Golang.</li>
+</ul>
+
+<h3>Что важно:</h3>
+<ul>
+<li>5+ лет опыта в роли Team Lead, Architect или Technical Lead в продуктовой компании.</li>
+<li>Подтверждённый опыт лидерства: ведение проектов, управление людьми, участие в найме и развитии инженеров.</li>
+<li>Сильное системное мышление: способность проектировать архитектуру, предвидеть влияние решений, упрощать сложное.</li>
+<li>Ownership mindset: решение проблем, а не поиск виноватых.</li>
+<li>Проактивность: вы не ждёте задач — вы формируете видение и ведёте команду к нему.</li>
+</ul>
+
+<h3>Будет плюсом:</h3>
+<ul>
+<li>Опыт построения и поддержки high-load / high-availability продуктов.</li>
+<li>Опыт миграции инфраструктуры в Kubernetes или в облако.</li>
+<li>Участие в построении CI/CD и GitOps-процессов.</li>
+<li>Опыт найма и формирования инженерных команд.</li>
+</ul>
+
+<h3>Обязанности:</h3>
+<ul>
+<li>Проектирование инфраструктуры для high-load распределённых систем (от bare-metal до Kubernetes в облаке).</li>
+<li>Ответственность за платформу: её надёжность, производительность, отказоустойчивость и безопасность.</li>
+<li>Руководство DevOps-командой: менторство, поддержка, развитие, вовлечение инженеров в архитектурные и продуктовые решения.</li>
+<li>Построение и выполнение инфраструктурных roadmap (миграции, высокая доступность, observability, безопасность и т.д.).</li>
+<li>Сотрудничество с командами разработки и product-менеджерами, участие в планировании и реализации изменений.</li>
+<li>Участие в управлении инцидентами — как техническими (сбои инфраструктуры), так и процессными.</li>
+<li>Управление проектами: планирование, декомпозиция задач, отслеживание прогресса, устранение блокеров.</li>
+</ul>
+
+<h3>Что предлагает компания:</h3>
+<ul>
+<li>20 дней оплачиваемого отпуска, 5 family days и компенсация больничных.</li>
+<li>Гибкое начало рабочего дня.</li>
+<li>Поддержка профессионального корпоративного коуча и психолога.</li>
+<li>Регулярные внутренние и внешние мероприятия, воркшопы, командные поездки и корпоративы.</li>
+<li>Доступ к внутренней базе знаний, митапам и тимбилдингам.</li>
+<li>Постоянное обучение: тренинги по новым технологиям и поддержка профессионального развития.</li>
+</ul>
+</div>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- СПИЧ -->
+<section id="pitch">
+<h2>Спич от моего лица в контексте вакансии</h2>
+<div class="pitch">Добрый день! Меня зовут Дмитрий Парамонов. В IT более 20 лет, из них последние 9 лет — в DevOps/SRE/DevSecOps на руководящих ролях: Team Lead, CIO, Infra Architect.
+
+Мой путь — это ровно то, что вы ищете: я начинал как системный администратор Linux/Windows, работал с виртуализацией (VMware, Proxmox, KVM), сетями (BGP, VPN, балансировка), затем вырос в DevOps-архитектора: строил Kubernetes-кластера (OpenShift/OKD, Helm, ArgoCD/GitOps), CI/CD (GitLab CI), мониторинг (Prometheus, Grafana, VictoriaMetrics, Zabbix, ELK), автоматизацию (Terraform, Ansible), работал с PostgreSQL, MongoDB, ClickHouse, Redis, Kafka.
+
+Я руководил командами до 10+ человек, нанимал и развивал инженеров, строил инфраструктурные roadmap, участвовал в миграциях (on-prem → K8s, on-prem → облако), проектировал high-availability архитектуру для финтеха и крипто с требованиями five-nines.
+
+Что меня зацепило в этой вакансии — это уровень Director и формулировка "face of infrastructure". Я не просто "старший инженер" — я стратег, который видит картину целиком: от bare-metal Proxmox-кластеров до Kubernetes в AWS/GCP, от BGP-маршрутизации до GitOps-процессов. Я умею переводить бизнес-цели в инфраструктурные решения и вести команду к ним.
+
+По стеку: Linux/Proxmox/KVM — мой фундамент (20 лет). Kubernetes/Helm/ArgoCD — строил в production. Terraform/Ansible — основной IaC. Мониторинг (Prometheus/Grafana/VictoriaMetrics/Zabbix/ELK) — весь стек в опыте. БД/очереди (PostgreSQL/MongoDB/ClickHouse/Redis/Kafka) — эксплуатировал. Python/Bash — скрипты и автоматизация. AWS/GCP — есть база через IaC и K8s, готов углубить. Golang — концептуально понимаю, готов писать простые сервисы/утилиты.
+
+По формату: remote мне подходит. Часовой пояс CET (Budapest/Prague) — это UTC+1, то есть на 2 часа меньше МСК. Готов работать в окне 10:00–19:00 МСК (8:00–17:00 CET) для пересечения с командой.
+
+Я готов к диалогу.</div>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- 1 CONTEXT -->
+<section id="company">
+<h2>1. Контекст вакансии</h2>
+<span class="tag t-violet">Director-level</span><span class="tag t-blue">Budapest/Prague Remote</span>
+<span class="tag t-green">Продуктовая компания</span><span class="tag t-amber">High-load/HA</span>
+<span class="tag t-pink">Рекрутер: Kseniia Andreeva</span>
+
+<p><b>Что мы знаем.</b> Компания с офисами в Будапеште и Праге (Восточная Европа), remote-позиция. Судя по стеку (Proxmox + K8s + AWS/GCP + CDN Cloudflare/Fastly) — это растущая продуктовая компания с гибридной инфраструктурой: часть на bare-metal/Proxmox, часть в облаке, часть в K8s. Уровень Director = стратегическая роль, не просто "тушить прод".</p>
+
+<h3>Что это значит для вас</h3>
+<ul>
+<li><b>Уровень Director</b> → стратегия, архитектура, лидерство, влияние на продукт. Не "старший инженер", а "лицо инфраструктуры".</li>
+<li><b>Продуктовая компания</b> → вы работаете на свой продукт, видимость результата, долгая жизнь сервисов.</li>
+<li><b>High-load/HA</b> → надёжность критична, five-nines или близко к тому.</li>
+<li><b>Гибридная инфраструктура</b> → миграции, баланс между on-prem и облаком, стоимость vs производительность.</li>
+<li><b>Remote из РФ/СНГ</b> → часовой пояс CET (UTC+1), возможно оформление через contractor/ИП.</li>
+<li><b>Рекрутер Kseniia + @Talentgrator</b> → вероятно, рекрутинговое агентство или европейский стартап с русскоязычным рекрутером. Первый этап на русском, дальше — английский.</li>
+</ul>
+<div class="note"><b>Ваша подача:</b> «Я не просто DevOps-инженер — я инфраструктурный архитектор и лидер с опытом CIO. Я вижу картину целиком: от bare-metal до облака, от BGP до GitOps. Я умею переводить бизнес-цели в инфраструктурные решения и вести команду к ним».</div>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- 2 VACANCY -->
+<section id="vacancy">
+<h2>2. Разбор требований</h2>
+<h3>Технический стек → ваш статус</h3>
+<table>
+<tr><th>Требование</th><th>Ваш уровень</th></tr>
+<tr><td>Linux (Debian/Ubuntu)</td><td><b>Сильный</b> — 20 лет.</td></tr>
+<tr><td>Proxmox VE / QEMU/KVM / libvirt</td><td><b>Концептуально</b> — VMware встречал, Proxmox/KVM понимаю, готов углубить.</td></tr>
+<tr><td>Сети (routing, VPN, BGP, DNS, LB, HA)</td><td><b>Сильный</b> — из sysadmin + K8s CNI.</td></tr>
+<tr><td>Cloudflare / Fastly (CDN)</td><td><b>База</b> — концепции CDN/DNS, готов углубить.</td></tr>
+<tr><td>Terraform / Ansible</td><td><b>Сильный</b> — основной IaC.</td></tr>
+<tr><td>Docker / Kubernetes / Helm / ArgoCD / GitLab CI</td><td><b>Сильный</b> — K8s/Helm/GitLab CI в production, ArgoCD/GitOps — есть.</td></tr>
+<tr><td>Grafana / Prometheus / VictoriaMetrics / Zabbix / ELK</td><td><b>Сильный</b> — весь стек в опыте.</td></tr>
+<tr><td>Opsgenie / SigNoz</td><td><b>Концептуально</b> — Opsgenie = PagerDuty-аналог, SigNoz = open-source APM.</td></tr>
+<tr><td>PostgreSQL / MongoDB / ClickHouse</td><td><b>Сильный</b> — эксплуатация, HA, бэкапы.</td></tr>
+<tr><td>Redis/Valkey / Kafka / RabbitMQ</td><td><b>Есть база</b> — Redis/Kafka в опыте, RabbitMQ/Valkey — концептуально.</td></tr>
+<tr><td>Bash / Python / Golang</td><td><b>Bash/Python сильный</b>; Golang — концептуально, готов писать утилиты.</td></tr>
+<tr><td>AWS / GCP</td><td><b>База</b> — через IaC/K8s, готов углубить.</td></tr>
+<tr><td>GitOps / DevOps / SRE practices</td><td><b>Сильный</b> — 9 лет SRE/DevOps.</td></tr>
+</table>
+
+<h3>Что важно (soft skills / лидерство)</h3>
+<table>
+<tr><th>Требование</th><th>Ваша опора</th></tr>
+<tr><td>5+ лет Team Lead / Architect / Tech Lead</td><td>Team Lead, CIO, ~9 лет в руководящих ролях.</td></tr>
+<tr><td>Leadership: projects, people, hiring, development</td><td>Найм, онбординг, 1-on-1, матрица компетенций, карьерные треки.</td></tr>
+<tr><td>Systems thinking: architecture, impact, simplify complexity</td><td>Проектирование гибридной инфраструктуры, ADR, roadmap.</td></tr>
+<tr><td>Ownership mindset: solve problems, not blame</td><td>Blameless post-mortems, SRE-культура.</td></tr>
+<tr><td>Proactivity: shape vision, lead team</td><td>Стратегическое планирование, инициативы по автоматизации/надёжности.</td></tr>
+</table>
+
+<h3>Что будет плюсом</h3>
+<ul>
+<li>✅ High-load / HA products — есть (ВТБ, финтех, крипто).</li>
+<li>✅ Migration to K8s / cloud — есть (опыт миграций).</li>
+<li>✅ CI/CD / GitOps — есть (GitLab CI, ArgoCD).</li>
+<li>✅ Hiring / team building — есть (найм, онбординг, рост).</li>
+</ul>
+
+<div class="kp">Ваша формула: «Я инфраструктурный архитектор и лидер с 20-летним опытом. Я вижу картину целиком: от bare-metal Proxmox до Kubernetes в AWS/GCP, от BGP до GitOps. Я умею переводить бизнес-цели в инфраструктурные решения и вести команду к ним. Это не просто "старший инженер" — это Director-level стратег».</div>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- 3 MATCH -->
+<section id="match">
+<h2>3. Почему я = match (карта соответствия)</h2>
+<div class="grid2">
+<div class="card"><h4>Сильные стороны</h4><ul>
+<li>20+ лет в IT, 9 лет DevOps/SRE/DevSecOps на руководящих ролях (Team Lead, CIO).</li>
+<li>Полный стек: Linux → виртуализация → сети → K8s → CI/CD → мониторинг → БД/очереди → облака.</li>
+<li>Опыт high-load/HA в финтехе/крипто (five-nines, active-active, DR).</li>
+<li>Опыт миграций (on-prem → K8s, on-prem → облако).</li>
+<li>Лидерство: найм, онбординг, 1-on-1, матрица компетенций, карьерные треки.</li>
+<li>Стратегическое мышление: roadmap, ADR, баланс стоимость/надёжность/производительность.</li>
+<li>Международный опыт (ОАЭ) + английский.</li>
+</ul></div>
+<div class="card"><h4>Зоны роста → как закрываю</h4><ul>
+<li><b>Proxmox VE / KVM</b>: концептуально понимаю (Linux-база 20 лет), готов углубить в контексте проекта.</li>
+<li><b>BGP / Cloudflare / Fastly</b>: базовое понимание сетей/CDN, готов углубить (BGP — маршрутизация, CDN — кэширование/edge).</li>
+<li><b>Opsgenie / SigNoz</b>: Opsgenie = PagerDuty-аналог (on-call/incident management), SigNoz = open-source APM (аналог Datadog). Концепции понимаю.</li>
+<li><b>Valkey / RabbitMQ</b>: Valkey = fork Redis (концепция та же), RabbitMQ = очереди (концептуально понимаю, готов углубить).</li>
+<li><b>Golang</b>: Bash/Python сильный, Golang — концептуально, готов писать простые сервисы/утилиты.</li>
+<li><b>AWS/GCP</b>: база через IaC/K8s, готов углубить специфику провайдеров.</li>
+</ul></div>
+</div>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- 4 GAPS -->
+<section id="gaps">
+<h2>4. Зоны роста и как закрыть</h2>
+<div class="qa amber" data-search>
+<div class="q">У вас нет глубокого опыта с Proxmox VE / KVM. Как вы будете работать?</div>
+<div class="a">Честно: VMware я встречал в энтерпрайзе (банки), а Proxmox/KVM — это open-source-продолжение того же Linux-стека, который я знаю 20 лет. Я понимаю модель: кластеры, HA, live migration, бэкапы (PBS), сети (bridge/OVS), хранилища (Ceph/NFS/ZFS). Я не буду диктовать Proxmox-специфичные решения — их ведёт команда, я согласовываю архитектуру и риски. Плюс я быстро учусь: когда переходил в DevOps, освоил K8s/Terraform за месяцы.</div>
+</div>
+<div class="qa amber" data-search>
+<div class="q">BGP / Cloudflare / Fastly — ваш опыт?</div>
+<div class="a">BGP (Border Gateway Protocol) — протокол маршрутизации между AS (автономными системами). Концепции понимаю: AS numbers, prefixes, peering, transit. Практика настройки BGP-роутеров (Cisco/Juniper/Quagga/FRR) — ограничена, но я работал с сетевыми инженерами в связке. Cloudflare/Fastly — CDN: кэширование статики на edge, DDoS protection, WAF, DNS. Концепции понимаю, готов углубить в контексте проекта (настройка правил, origin shield, caching policies).</div>
+</div>
+<div class="qa amber" data-search>
+<div class="q">Golang — вы пишете на нём?</div>
+<div class="a">Мои основные языки автоматизации — Bash и Python (9 лет). Golang концептуально понимаю (статическая типизация, компиляция, goroutines, каналы), читал код, писал простые утилиты. Для роли Infra Architect это ок: я не буду писать сложные микросервисы на Go, но могу написать CLI-утилиту, exporter для Prometheus или простой сервис. Если нужна глубокая Go-экспертиза — в команде есть инженеры, я согласовываю архитектуру.</div>
+</div>
+<div class="qa amber" data-search>
+<div class="q">Opsgenie / SigNoz — вы работали с ними?</div>
+<div class="a">Opsgenie — это on-call/incident management платформа (аналог PagerDuty). Концепции понимаю: on-call ротации, эскалации, алерты, интеграции с мониторингом. SigNoz — open-source APM (аналог Datadog/New Relic): метрики, логи, трейсинг, алерты. Концепции observability понимаю (Prometheus/Grafana/Jaeger), готов освоить SigNoz в контексте проекта. Инструменты меняются, принципы observability — нет.</div>
+</div>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- 5 Q HR -->
+<section id="q-hr">
+<h2>5. HR / логистика / зарплата</h2>
+<div class="qa pink" data-search>
+<div class="q">Почему вы хотите эту роль?</div>
+<div class="a">Меня зацепил уровень Director и формулировка "face of infrastructure". Это не просто "старший инженер" — это стратегическая роль, где я могу влиять на архитектуру, процессы и продукт. Плюс гибридная инфраструктура (bare-metal + K8s + облако) — это интересный инженерный вызов. И remote из РФ/СНГ — это формат, который мне подходит.</div>
+</div>
+<div class="qa" data-search>
+<div class="q">Почему уходите с текущей позиции?</div>
+<div class="a">Текущая роль — это больше операционное руководство, а мне хочется вернуться в глубокую инженерию + стратегию. Эта вакансия даёт именно это: архитектурные решения, лидерство, влияние на продукт, но без бюрократии большого энтерпрайза.</div>
+</div>
+<div class="qa" data-search>
+<div class="q">Ожидания по зарплате?</div>
+<div class="a">Для Director-level DevOps Tech Lead / Infra Architect с опытом 6–9 лет на европейском remote-рынке я ориентируюсь на €5000–7000/мес gross (~500–700K RUB). Готов обсуждать в зависимости от состава (equity, бонусы, обучение). Для меня важна не только цифра, но и продукт, команда и влияние.</div>
+</div>
+<div class="qa" data-search>
+<div class="q">Часовой пояс?</div>
+<div class="a">CET (Budapest/Prague) — это UTC+1, то есть на 2 часа меньше МСК. Готов работать в окне 10:00–19:00 МСК (8:00–17:00 CET) для пересечения с командой. Это даёт мне утренние часы для глубокой работы и дневные — для встреч/синхронизаций.</div>
+</div>
+<div class="qa" data-search>
+<div class="q">Оформление?</div>
+<div class="a">Для remote из РФ обычно: contractor/ИП (Gross salary, без налогов компании) или employment через EOR (Employer of Record). Уточните, какой формат вы предлагаете. Я готов к обоим вариантам.</div>
+</div>
+<div class="qa" data-search>
+<div class="q">Английский?</div>
+<div class="a">Рабочий английский (B2+): чтение документации, общение с поддержкой вендоров, переписка. Устный — уверенно, но с акцентом. Для роли Director нужно свободно обсуждать архитектуру/стратегию — готов.</div>
+</div>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- 6 Q LEADERSHIP -->
+<section id="q-leadership">
+<h2>6. Лидерство / стратегия</h2>
+<div class="qa green" data-search>
+<div class="q">Как вы формируете инфраструктурную стратегию?</div>
+<div class="a">Через бизнес-цели: что нужно продукту (скорость, надёжность, стоимость, compliance)? → текущее состояние (аудит) → целевая архитектура → roadmap с приоритетами (risk/impact/effort) → метрики успеха. Я не "внедряю K8s потому что модно" — я проектирую под требования бизнеса. Пример: если нужно five-nines — active-active multi-region; если нужно снизить стоимость — миграция части workload'ов на spot/preemptible instances.</div>
+</div>
+<div class="qa" data-search>
+<div class="q">Как вы управляете командой DevOps-инженеров?</div>
+<div class="a">Прозрачный бэклог, приоритизация по риску/ценности, регулярные 1-on-1, матрица компетенций, карьерные треки (IC vs lead), право на ошибку в экспериментах, blameless-культура. Я делегирую зоны ответственности (например, "виртуализация", "K8s-кластер", "мониторинг") владельцам-лидам, а не исполнителям. Я целенаправленно убираю себя из рутины, чтобы освободить место для роста людей.</div>
+</div>
+<div class="qa" data-search>
+<div class="q">Как вы участвуете в найме?</div>
+<div class="a">Профиль от реальных дыр команды. Скоринг: практические задачи, оценка "инженер + командный игрок + соответствие культуре". Онбординг: buddy, первые задачи под присмотром, 1-on-1, документация. Я закрываю найм/онбординг/рост, стратегия — за компанией.</div>
+</div>
+<div class="qa" data-search>
+<div class="q">Что такое ownership mindset?</div>
+<div class="a">Это не "моя зона ответственности", а "моя проблема, даже если она не в моей зоне". Если упал сервис — я не ищу виноватого, я восстанавливаю и предотвращаю повтор. Если команда не справляется — я не эскалирую, я помогаю. Если процесс не работает — я не жалуюсь, я меняю. Это SRE-культура: blameless post-mortems, focus on system, not people.</div>
+</div>
+<div class="qa" data-search>
+<div class="q">Как вы проявляете проактивность?</div>
+<div class="a">Я не жду "задач от бизнеса" — я анализирую метрики, инциденты, техдолг и предлагаю улучшения. Пример: вижу рост latency → предлагаю оптимизацию БД/кэширование. Вижу частые инциденты от ручных операций → предлагаю автоматизацию. Вижу, что команда тонет в рутине → предлагаю пересмотр процессов. Я формирую видение и веду команду к нему, а не реагирую на запросы.</div>
+</div>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- 7 Q ARCH -->
+<section id="q-arch">
+<h2>7. Архитектура / high-load</h2>
+<div class="qa green" data-search>
+<div class="q">Как вы проектируете инфраструктуру для high-load distributed systems?</div>
+<div class="a">По слоям и по критериям. (1) Сеть: BGP для multi-homing, CDN (Cloudflare/Fastly) для статики, Anycast для DNS. (2) Вычислительный слой: bare-metal/Proxmox для latency-sensitive workload'ов, K8s для масштабируемых сервисов, облако для burst/elasticity. (3) Данные: PostgreSQL (HA через Patroni), MongoDB (Replica Set), ClickHouse (ReplicatedMergeTree), Redis/Valkey (cluster), Kafka (multi-broker), RabbitMQ (cluster). (4) Мониторинг: Prometheus/Grafana/VictoriaMetrics для метрик, ELK/SigNoz для логов, Jaeger для трейсинга. (5) Надёжность: active-active multi-region, auto-failover, chaos engineering, DR-тесты. (6) Безопасность: сегментация, шифрование, Vault для секретов, WAF/DDoS protection.</div>
+</div>
+<div class="qa" data-search>
+<div class="q">Как вы балансируете производительность / стоимость / надёжность?</div>
+<div class="a">Через требования бизнеса и SLO, а не "всё по максимуму". Определяю критичность сервиса, строю SLO/error budget, и под него выбираю архитектуру: где нужен active-active, где хватит active-passive, где можно сэкономить на cold-данных. FinOps-мышление: облако и железо — это деньги, и лид обязан видеть стоимость каждого решения. Баланс фиксирую в ADR: что мы сознательно жертвуем ради чего.</div>
+</div>
+<div class="qa" data-search>
+<div class="q">Как вы проектируете миграцию с bare-metal на K8s/облако?</div>
+<div class="a">Волнами: (1) Аудит текущей инфраструктуры (workload'ы, зависимости, критичность). (2) Целевая архитектура (K8s для stateless, облако для elasticity, bare-metal для latency-sensitive). (3) Поэтапная миграция: некритичное → критичное, с rollback-планами. (4) Параллельный запуск старого и нового, переключение трафика (canary/blue-green). (5) Мониторинг метрик (latency, error rate, cost) до/после. (6) Отключение старой инфраструктуры. Ключевое: не "большой взрыв", а постепенная миграция с возможностью отката.</div>
+</div>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- 8 Q PROXMOX -->
+<section id="q-proxmox">
+<h2>8. Proxmox / KVM / виртуализация</h2>
+<div class="qa amber" data-search>
+<div class="q">Что вы знаете про Proxmox VE?</div>
+<div class="a">Proxmox VE — open-source платформа виртуализации на базе Debian + KVM (для ВМ) + LXC (для контейнеров). Ключевые возможности: кластеризация (corosync), HA (failover ВМ между нодами), live migration, бэкапы (Proxmox Backup Server — дедупликация, инкрементал, retention), сети (bridge/OVS), хранилища (Ceph/NFS/ZFS/local), веб-интерфейс. Для high-load: кластер из 3+ нод, HA для критичных ВМ, бэкапы PBS с off-site репликацией. Я понимаю модель, но глубокую настройку делал с системными инженерами — готов работать в связке.</div>
+</div>
+<div class="qa" data-search>
+<div class="q">KVM vs VMware — в чём разница?</div>
+<div class="a">KVM (Kernel-based Virtual Machine) — open-source гипервизор, встроенный в ядро Linux. Proxmox использует KVM для ВМ + LXC для контейнеров. VMware vSphere — enterprise-решение (ESXi гипервизор, vCenter управление). KVM дешевле (open-source), VMware дороже (лицензии), но с более зрелыми enterprise-функциями (DRS, vMotion, HA). Для стартапов/средних компаний — Proxmox/KVM; для энтерпрайза — VMware. Я работал с VMware в банках, Proxmox/KVM — концептуально понимаю, готов углубить.</div>
+</div>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- 9 Q K8S -->
+<section id="q-k8s">
+<h2>9. Kubernetes / Helm / ArgoCD</h2>
+<div class="qa green" data-search>
+<div class="q">Архитектура K8s: control plane, etcd, HA?</div>
+<div class="a">Control plane: API Server, etcd (кворум 3/5), Scheduler, Controller Manager. Worker: kubelet, kube-proxy, CRI (containerd). HA: multi-master, etcd-кворум, pod anti-affinity, PDB, HPA/VPA, multi-AZ/multi-region, бэкапы etcd (Velero/snapshot), GitOps для воспроизводимости. Для OpenShift/OKD — операторы и Machine Config.</div>
+</div>
+<div class="qa" data-search>
+<div class="q">Helm vs ArgoCD — как используете вместе?</div>
+<div class="a">Helm — пакетный менеджер K8s (чарты + values, релизы, rollback). ArgoCD — GitOps-контроллер (desired state в Git, авто-sync, rollback = git revert). Вместе: Helm-чарты хранятся в Git, ArgoCD синхронизирует кластер с Git. Это даёт: audit trail, воспроизводимость, collaboration, быстрый откат. Для high-load: GitOps обеспечивает consistency и fast rollback — критично для надёжности.</div>
+</div>
+<div class="qa" data-search>
+<div class="q">Как вы обеспечиваете безопасность в K8s?</div>
+<div class="a">RBAC (least-privilege), NetworkPolicy (default deny, сегментация), Pod Security Standards (restricted), Secrets management (Vault/External Secrets Operator, не в Git), image scanning (Trivy/Clair), runtime security (Falco), audit logging. Для high-load: сегментация namespace'ов (prod/stage/dev), изоляция критичных сервисов, мониторинг аномалий.</div>
+</div>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- 10 Q NETWORK -->
+<section id="q-network">
+<h2>10. Сети / BGP / CDN</h2>
+<div class="qa amber" data-search>
+<div class="q">Что такое BGP и зачем он нужен?</div>
+<div class="a">BGP (Border Gateway Protocol) — протокол маршрутизации между AS (автономными системами) в интернете. Используется для: multi-homing (несколько провайдеров для отказоустойчивости), traffic engineering (управление путями трафика), peering (прямое соединение с другими AS). Для high-load: BGP + Anycast для DNS/CDN, multi-homing для uptime. Я понимаю концепции (AS numbers, prefixes, peering), но глубокую настройку BGP-роутеров (Cisco/Juniper/FRR) делал с сетевыми инженерами — готов работать в связке.</div>
+</div>
+<div class="qa" data-search>
+<div class="q">Cloudflare vs Fastly — когда что?</div>
+<div class="a">Cloudflare — CDN + DDoS protection + WAF + DNS + Zero Trust. Прост в настройке, бесплатный tier, популярен для стартапов/средних компаний. Fastly — CDN + edge computing (VCL/WebAssembly), более гибкий, но сложнее, популярен для enterprise/high-load. Для high-load: Cloudflare для DDoS/DNS/WAF, Fastly для edge computing/кэширования. Я понимаю концепции CDN (кэширование на edge, origin shield, caching policies), готов углубить в контексте проекта.</div>
+</div>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- 11 Q IAC -->
+<section id="q-iac">
+<h2>11. Terraform / Ansible / GitOps</h2>
+<div class="qa green" data-search>
+<div class="q">Terraform + Ansible — как организуете?</div>
+<div class="a">Terraform — провижининг инфраструктуры (модули, remote state с locking, environments). Ansible — конфигурация (роли, collections, inventory, идемпотентность, Vault для секретов). CI: ansible-lint, terraform plan/apply через pipeline, approval для prod. Для гибрида (on-prem + облако) — единый репозиторий IaC + GitOps, чтобы описывалось одинаково. GitOps (ArgoCD) — для K8s-части: desired state в Git, авто-sync.</div>
+</div>
+<div class="qa" data-search>
+<div class="q">Что такое GitOps и как вы его внедряете?</div>
+<div class="a">GitOps — declarative infrastructure, version-controlled in Git, automatically synced to cluster. Инструменты: ArgoCD, Flux. Workflow: changes in Git → ArgoCD detects → syncs cluster to desired state. Benefits: audit trail, rollback (git revert), reproducibility, collaboration. Для high-load: consistency, fast rollback, no manual changes in production. Я внедрял GitOps через ArgoCD в OpenShift/OKD — готов повторить здесь.</div>
+</div>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- 12 Q MON -->
+<section id="q-mon">
+<h2>12. Мониторинг / observability</h2>
+<div class="qa green" data-search>
+<div class="q">Как вы строите observability для high-load distributed systems?</div>
+<div class="a">Три столпа observability: (1) Метрики: Prometheus/VictoriaMetrics + Grafana + Alertmanager. (2) Логи: ELK (Elasticsearch/Logstash/Kibana) или SigNoz (open-source APM). (3) Трейсинг: Jaeger/Zipkin (OpenTelemetry) для сквозной трассировки. Плюс: бизнес-метрики (успешность платежей, latency, отказы), SLO/error budget, синтетика из регионов, алерты (Opsgenie/PagerDuty) на симптомы с runbook-ссылками. Для high-load: мониторинг не "CPU высокий", а "latency p99 > 500ms" — симптомы пользователя.</div>
+</div>
+<div class="qa" data-search>
+<div class="q">VictoriaMetrics vs Prometheus — когда что?</div>
+<div class="a">Prometheus — стандарт для метрик, но проблемы с масштабированием (долгосрочное хранение, high cardinality). VictoriaMetrics — совместима с Prometheus API, но решает эти проблемы: меньше RAM/CPU, быстрее ingest/query, долгосрочное хранение без Thanos/Cortex, кластерное решение. Для high-load: VictoriaMetrics предпочтительнее. Я работал с обоими, выбираю по масштабу.</div>
+</div>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- 13 Q DATA -->
+<section id="q-data">
+<h2>13. БД / очереди / кэш</h2>
+<div class="qa green" data-search>
+<div class="q">PostgreSQL HA — как обеспечиваете?</div>
+<div class="a">Streaming replication + Patroni (или аналог) для автоматического failover с кворумом, защита от split-brain. Connection pooling (pgBouncer). Бэкапы: pg_basebackup + WAL-архивация (PITR), хранение в объектном хранилище (S3). Мониторинг: репликационный лаг, размер БД, slow queries, connection count. Для транзакций — write-ahead, корректные таймауты и идемпотентность на уровне приложения.</div>
+</div>
+<div class="qa" data-search>
+<div class="q">Kafka vs RabbitMQ — когда что?</div>
+<div class="a">Kafka — distributed event streaming platform: high throughput, persistence, replay capability, partitioning. Use cases: event sourcing, log aggregation, stream processing. RabbitMQ — message broker: routing, priorities, dead letter queues, easier for complex routing. Use cases: task queues, RPC, complex routing. Для high-load event streaming — Kafka; для complex routing/task queues — RabbitMQ. Я работал с Kafka, RabbitMQ — концептуально понимаю, готов углубить.</div>
+</div>
+<div class="qa" data-search>
+<div class="q">Redis vs Valkey — в чём разница?</div>
+<div class="a">Valkey — fork Redis (создан после изменения лицензии Redis на не-open-source). API совместим, те же команды, та же архитектура (in-memory, persistence, clustering, replication). Для high-load: Redis/Valkey cluster для кэширования, сессий, rate limiting. Я работал с Redis, Valkey — концептуально то же самое, готов работать.</div>
+</div>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- 14 Q CLOUD -->
+<section id="q-cloud">
+<h2>14. AWS / GCP</h2>
+<div class="qa amber" data-search>
+<div class="q">AWS / GCP — ваш опыт?</div>
+<div class="a">Мой основной облачный опыт — через IaC (Terraform) и Kubernetes (EKS/GKE). AWS: EKS, EC2, VPC, IAM, RDS, S3, CloudWatch, ALB/NLB, Route53, Secrets Manager. GCP: GKE, Compute Engine, VPC, IAM, Cloud SQL, GCS, Cloud Monitoring. Принципы (сеть, IAM least-privilege, managed-БД, хранилище, мониторинг) переносимы; специфику провайдеров изучаю быстро на практике. Для роли Director-level я опираюсь на команду с облачной экспертизой (плюс найм), если нужно.</div>
+</div>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- 15 Q CODE -->
+<section id="q-code">
+<h2>15. Python / Golang</h2>
+<div class="qa green" data-search>
+<div class="q">Python — как используете в DevOps?</div>
+<div class="a">Автоматизация: скрипты для health checks, мониторинга, бэкапов, отчётов. Интеграции: API (REST/gRPC), парсинг логов/метрик. Инструменты: CLI-утилиты для команды, exporters для Prometheus, автоматизация инцидентов (сбор данных, создание тикетов, уведомления). Библиотеки: requests, boto3 (AWS), kubernetes (K8s client), prometheus_client. Я пишу Python 9 лет — это мой основной язык автоматизации вместе с Bash.</div>
+</div>
+<div class="qa amber" data-search>
+<div class="q">Golang — пишете на нём?</div>
+<div class="a">Мои основные языки — Bash и Python. Golang концептуально понимаю (статическая типизация, компиляция, goroutines, каналы), читал код, писал простые утилиты. Для роли Infra Architect это ок: я не буду писать сложные микросервисы на Go, но могу написать CLI-утилиту, exporter для Prometheus или простой сервис. Если нужна глубокая Go-экспертиза — в команде есть инженеры, я согласовываю архитектуру.</div>
+</div>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- 16 Q BEHAVIOR -->
+<section id="q-behavior">
+<h2>16. Поведенческие вопросы (STAR)</h2>
+<div class="qa" data-search>
+<div class="q">Расскажите, как вы строили инфраструктурную стратегию.</div>
+<div class="a"><b>STAR:</b> Ситуация — компания росла, инфраструктура не справлялась; Задача — спроектировать целевую архитектуру; Действия — аудит, целевая архитектура (гибрид on-prem + облако + K8s), roadmap, миграция волнами, метрики; Результат — надёжность выросла, стоимость снизилась, команда работает автономно.</div>
+</div>
+<div class="qa" data-search>
+<div class="q">Расскажите о сложной миграции (on-prem → K8s/облако).</div>
+<div class="a"><b>STAR:</b> Ситуация — легаси-инфраструктура, ручные операции; Задача — миграция в K8s/облако; Действия — аудит, проектирование, волновая миграция (некритичное → критичное), rollback-планы, мониторинг; Результат — стабильность, скорость доставки, снижение ручного труда.</div>
+</div>
+<div class="qa" data-search>
+<div class="q">Расскажите, как вы нанимали и развивали команду.</div>
+<div class="a"><b>STAR:</b> Ситуация — команда 3 человека, нужно вырасти до 10; Задача — найм + онбординг + рост; Действия — профили, скоринг, онбординг (buddy, 1-on-1), матрица компетенций, карьерные треки; Результат — команда 10 человек, bus-factor снижен, инженеры растут.</div>
+</div>
+<div class="qa" data-search>
+<div class="q">Расскажите о провале.</div>
+<div class="a">Blameless: что пошло не так, корневая причина в процессе/системе, что изменили. Честность и обучение важнее "идеальной истории".</div>
+</div>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- 17 MONEY -->
+<section id="money">
+<h2>17. Оценка зарплаты (EUR)</h2>
+<div class="money">
+<p><b>Вилка не указана.</b> Спросите бюджет первым.</p>
+<table>
+<tr><th>Уровень</th><th>EUR/мес gross</th><th>RUB/мес (~100)</th></tr>
+<tr><td>Senior DevOps (remote EU)</td><td>€4000–6000</td><td>400–600К</td></tr>
+<tr><td>Tech Lead / Architect (remote EU)</td><td>€5000–7000</td><td>500–700К</td></tr>
+<tr><td><b>Director-level (ваш профиль)</b></td><td><b>€6000–9000</b></td><td><b>600–900К</b></td></tr>
+</table>
+<p><b>Ориентир для торга:</b> €6000–7500/мес gross (~600–750K RUB). Если компания из Восточной Европы (Венгрия/Чехия) — ближе к €5000–6000; если западная — €7000–9000.</p>
+<p><b>Формат:</b> contractor/ИП (gross salary, без налогов компании) или employment через EOR. Уточните.</p>
+</div>
+<div class="kp"><b>Фраза для рекрутера:</b> "Для Director-level DevOps Tech Lead / Infra Architect с опытом 6–9 лет на европейском remote-рынке я ориентируюсь на €6000–7500/мес gross. Готов обсуждать в зависимости от состава (equity, бонусы, обучение). Для меня важна не только цифра, но и продукт, команда и влияние".</div>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- 18 ROADMAP -->
+<section id="roadmap">
+<h2>18. План 30 / 60 / 90 дней</h2>
+<div class="grid3">
+<div class="card"><h4>0–30 дней</h4><ul>
+<li>Погружение: продукт, архитектура, команда, процессы.</li>
+<li>Аудит: текущая инфраструктура, узкие места, риски.</li>
+<li>Знакомство: команда, product-менеджеры, стейкхолдеры.</li>
+<li>Быстрые победы: фиксы критичных проблем, документация.</li>
+</ul></div>
+<div class="card"><h4>31–60 дней</h4><ul>
+<li>Стратегия: целевая архитектура, roadmap на 6–12 мес.</li>
+<li>Процессы: GitOps, CI/CD стандарты, monitoring/alerting.</li>
+<li>Команда: 1-on-1, матрица компетенций, планы роста.</li>
+<li>Первые проекты: миграция/оптимизация/надёжность.</li>
+</ul></div>
+<div class="card"><h4>61–90 дней</h4><ul>
+<li>Выполнение roadmap: первые волны миграции/улучшений.</li>
+<li>Метрики: SLO/error budget, cost optimization, reliability.</li>
+<li>Команда: автономность, выращивание лидов.</li>
+<li>Влияние на продукт: инфраструктура как конкурентное преимущество.</li>
+</ul></div>
+</div>
+<div class="kp">Принцип: "доверие → аудит → стратегия → выполнение → рост". Я целенаправленно строю инфраструктуру как продукт, а не как "тушение пожаров".</div>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- 19 QUESTIONS TO ASK -->
+<section id="questions-ask">
+<h2>19. Вопросы работодателю</h2>
+<div class="grid2">
+<div class="card"><h4>Продукт / стратегия</h4><ul>
+<li>Какой продукт и какая нагрузка (DAU, rps, data volume)?</li>
+<li>Какая текущая архитектура (on-prem/облако/K8s)?</li>
+<li>Какие главные боли инфраструктуры сейчас?</li>
+<li>Какой горизонт roadmap (6 мес, 1 год, 3 года)?</li>
+</ul></div>
+<div class="card"><h4>Команда / роль</h4><ul>
+<li>Сколько человек в DevOps-команде сейчас?</li>
+<li>Какой bus-factor и по каким участкам?</li>
+<li>Кто мой руководитель (CTO, VP Engineering)?</li>
+<li>Какие полномочия у Director-level роли?</li>
+</ul></div>
+<div class="card"><h4>Техника</h4><ul>
+<li>Proxmox/KVM — какой масштаб (сколько нод/ВМ)?</li>
+<li>Kubernetes — сколько кластеров, какой CNI/Ingress?</li>
+<li>Облака — AWS/GCP, какой % workload'ов?</li>
+<li>CDN — Cloudflare/Fastly, какой трафик?</li>
+</ul></div>
+<div class="card"><h4>Условия</h4><ul>
+<li>Бюджет на позицию (EUR)?</li>
+<li>Формат оформления (contractor/EOR)?</li>
+<li>Equity/бонусы?</li>
+<li>Relocation support (если нужен)?</li>
+</ul></div>
+</div>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- 20 GLOSSARY -->
+<section id="glossary">
+<h2>20. Глоссарий</h2>
+<table>
+<tr><th>Термин</th><th>Суть</th></tr>
+<tr><td><b>Proxmox VE</b></td><td>Open-source виртуализация (Debian + KVM + LXC), кластеризация, HA, бэкапы (PBS).</td></tr>
+<tr><td><b>KVM / QEMU / libvirt</b></td><td>Kernel-based Virtual Machine — гипервизор Linux; QEMU — эмулятор; libvirt — API управления.</td></tr>
+<tr><td><b>BGP</b></td><td>Border Gateway Protocol — маршрутизация между AS в интернете.</td></tr>
+<tr><td><b>Cloudflare / Fastly</b></td><td>CDN: кэширование на edge, DDoS protection, WAF, DNS.</td></tr>
+<tr><td><b>ArgoCD</b></td><td>GitOps-контроллер для K8s: desired state в Git, авто-sync.</td></tr>
+<tr><td><b>VictoriaMetrics</b></td><td>Совместима с Prometheus API, но быстрее/дешевле для high-load.</td></tr>
+<tr><td><b>Opsgenie</b></td><td>On-call/incident management (аналог PagerDuty).</td></tr>
+<tr><td><b>SigNoz</b></td><td>Open-source APM (аналог Datadog): метрики, логи, трейсинг.</td></tr>
+<tr><td><b>Valkey</b></td><td>Fork Redis (open-source), API совместим.</td></tr>
+<tr><td><b>GitOps</b></td><td>Declarative infrastructure in Git, auto-sync (ArgoCD/Flux).</td></tr>
+<tr><td><b>SLO / error budget</b></td><td>Целевая надёжность + допустимое отклонение; инструмент приоритизации.</td></tr>
+<tr><td><b>Director-level</b></td><td>Стратегическая роль: архитектура, лидерство, влияние на продукт.</td></tr>
+</table>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- 21 CHECKLIST -->
+<section id="checklist">
+<h2>21. Чек-лист перед интервью</h2>
+<div class="card"><ul>
+<li>✅ Спич с позиционированием "Director-level инфраструктурный архитектор и лидер".</li>
+<li>✅ Не "старший инженер в паре" (как в АйтиСФ), а "лицо инфраструктуры".</li>
+<li>✅ Готов честно про Proxmox/BGP/Golang: "концепции понимаю, углублю в контексте".</li>
+<li>✅ Стратегическое мышление: roadmap, ADR, баланс стоимость/надёжность/производительность.</li>
+<li>✅ Лидерство: найм, онбординг, 1-on-1, матрица компетенций, выращивание лидов.</li>
+<li>✅ High-load/HA: five-nines, active-active, DR, chaos engineering.</li>
+<li>✅ Зарплата: €6000–7500/мес gross, спросить бюджет первым.</li>
+<li>✅ Часовой пояс: CET (UTC+1), окно 10:00–19:00 МСК.</li>
+<li>✅ Английский: готов к обсуждению архитектуры/стратегии.</li>
+<li>✅ 8–12 сильных вопросов работодателю.</li>
+<li>✅ Говорю на языке бизнеса: надёжность, стоимость, скорость, влияние на продукт.</li>
+</ul></div>
+<div class="note"><b>Главный посыл:</b> "Я инфраструктурный архитектор и лидер с 20-летним опытом. Я вижу картину целиком: от bare-metal Proxmox до Kubernetes в AWS/GCP, от BGP до GitOps. Я умею переводить бизнес-цели в инфраструктурные решения и вести команду к ним. Это не просто 'старший инженер' — это Director-level стратег".</div>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+</main>
+</div>
+<script>
+const input=document.getElementById('search');
+const count=document.getElementById('count');
+const items=[...document.querySelectorAll('[data-search]')];
+function applyFilter(){
+const q=input.value.trim().toLowerCase();let v=0;
+items.forEach(el=>{const hit=!q||el.textContent.toLowerCase().includes(q);el.classList.toggle('hide',!hit);if(hit)v++;});
+count.textContent=q?`совпадений: ${v}`:'';
+}
+input.addEventListener('input',applyFilter);
+const links=[...document.querySelectorAll('nav.toc a')];
+const map=new Map(links.map(l=>[l.getAttribute('href').slice(1),l]));
+const obs=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(l=>l.classList.remove('active'));const l=map.get(e.target.id);if(l)l.classList.add('active');}});},{rootMargin:'-40% 0px -55% 0px'});
+document.querySelectorAll('section').forEach(s=>obs.observe(s));
+</script>
+</body>
+</html>
