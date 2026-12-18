@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Главный специалист/Системный администратор · Газпром ЦПС · Подготовка · Дмитрий Парамонов</title>
+<style>
+:root{--bg:#0b1120;--panel:#111a2e;--card:#16213a;--card2:#1b2742;--text:#e6edf7;--muted:#94a3b8;--accent:#38bdf8;--green:#22c55e;--amber:#f59e0b;--red:#ef4444;--violet:#a78bfa;--pink:#ec4899;--border:#2a3a5c}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+header{background:linear-gradient(135deg,#0ea5e9,#22c55e);color:#fff;padding:26px 20px;text-align:center;position:sticky;top:0;z-index:200;box-shadow:0 6px 18px rgba(0,0,0,.4)}
+header h1{margin:0 0 6px;font-size:1.5rem}header p{margin:0;opacity:.92;font-size:.9rem}
+.layout{max-width:1300px;margin:0 auto;padding:20px;display:flex;gap:20px}
+nav.toc{width:300px;flex-shrink:0;background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:14px;position:sticky;top:100px;align-self:flex-start;max-height:calc(100vh - 120px);overflow-y:auto}
+nav.toc h2{margin:0 0 8px;color:var(--accent);font-size:1rem}nav.toc ul{list-style:none;margin:0;padding:0}
+nav.toc li{margin-bottom:2px}nav.toc a{display:block;color:var(--muted);text-decoration:none;font-size:.84rem;padding:5px 9px;border-radius:7px;transition:.15s}
+nav.toc a:hover,nav.toc a.active{background:rgba(56,189,248,.12);color:var(--accent)}
+nav.toc .grp{color:#cbd5e1;font-weight:700;font-size:.74rem;text-transform:uppercase;letter-spacing:.04em;margin:12px 0 5px;padding-left:5px}
+main{flex:1;min-width:0}
+.searchbar{position:sticky;top:100px;z-index:50;background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:9px 13px;margin-bottom:16px;display:flex;gap:10px;align-items:center}
+.searchbar input{flex:1;background:#0a1326;border:1px solid var(--border);color:var(--text);padding:8px 12px;border-radius:8px;font-size:.93rem;outline:none}
+.searchbar input:focus{border-color:var(--accent)}.searchbar .count{color:var(--muted);font-size:.83rem;white-space:nowrap}
+section{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:20px;margin-bottom:18px;scroll-margin-top:110px}
+h2{margin:0 0 12px;color:var(--accent);border-bottom:1px solid var(--border);padding-bottom:8px;font-size:1.3rem}
+h3{color:var(--green);margin:18px 0 6px;font-size:1.05rem}h4{color:#f1f5f9;margin:14px 0 5px}
+p{margin:7px 0}ul,ol{padding-left:20px;margin:7px 0}li{margin-bottom:4px}
+code{background:#060d1f;color:#7dd3fc;padding:2px 5px;border-radius:4px;font-family:"Fira Code",monospace;font-size:.86em}
+pre{background:#060d1f;border:1px solid var(--border);border-radius:8px;padding:12px;overflow-x:auto;font-family:"Fira Code",monospace;font-size:.8rem;color:#d1fae5;margin:8px 0;line-height:1.45}
+.qa{background:var(--card);border-left:4px solid var(--accent);border-radius:9px;padding:12px 14px;margin:10px 0}
+.qa.red{border-left-color:var(--red)}.qa.amber{border-left-color:var(--amber)}.qa.green{border-left-color:var(--green)}.qa.violet{border-left-color:var(--violet)}.qa.pink{border-left-color:var(--pink)}
+.q{font-weight:700;color:#f8fafc;margin-bottom:5px}.a{color:var(--text)}
+.kp{background:rgba(34,197,94,.1);color:#bbf7d0;border:1px solid rgba(34,197,94,.25);padding:8px 12px;border-radius:7px;font-style:italic;margin-top:7px;font-size:.92rem}
+.tag{display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:.03em;text-transform:uppercase;padding:2px 8px;border-radius:999px;margin:0 5px 5px 0}
+.t-blue{background:rgba(56,189,248,.15);color:var(--accent)}.t-green{background:rgba(34,197,94,.15);color:var(--green)}.t-amber{background:rgba(245,158,11,.15);color:var(--amber)}.t-red{background:rgba(239,68,68,.15);color:var(--red)}.t-violet{background:rgba(167,139,250,.15);color:var(--violet)}.t-pink{background:rgba(236,72,153,.15);color:var(--pink)}
+table{width:100%;border-collapse:collapse;margin:10px 0;font-size:.9rem}th,td{border:1px solid var(--border);padding:8px 9px;vertical-align:top;text-align:left}th{background:#0a1326;color:var(--accent)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.card{background:var(--card2);border:1px solid var(--border);border-radius:10px;padding:12px}
+.pitch{background:#0a1326;border:1px dashed var(--accent);border-radius:10px;padding:12px 14px;white-space:pre-wrap;font-size:.93rem;color:#dbeafe}
+.toplink{display:inline-block;margin-top:8px;font-size:.8rem;color:var(--accent);text-decoration:none}.toplink:hover{text-decoration:underline}
+.note{background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.25);border-radius:8px;padding:9px 12px;color:#fde68a;font-size:.9rem}
+.money{background:rgba(239,68,68,.08);border:1px solid rgba(239,68,68,.3);border-radius:10px;padding:14px;font-size:.93rem}
+.hide{display:none!important}
+@media(max-width:980px){.layout{flex-direction:column}nav.toc{width:100%;position:relative;top:0;max-height:none}.searchbar{position:relative;top:0}section{scroll-margin-top:18px}.grid2,.grid3{grid-template-columns:1fr}header{position:relative}}
+</style>
+</head>
+<body id="top">
+<header>
+<h1>Главный специалист/Системный администратор · Газпром ЦПС — полная подготовка</h1>
+<p>Дмитрий Парамонов · Импортозамещение · Astra Linux/РЕД ОС · РЕД ВИРТ/zVirt · KVM · Офис СПб · ITSM</p>
+</header>
+<div class="layout">
+<nav class="toc">
+<h2>Навигация</h2>
+<div class="grp">Введение</div>
+<ul>
+<li><a href="#pitch">Спич от моего лица</a></li>
+<li><a href="#company">1. Компания Газпром ЦПС</a></li>
+<li><a href="#vacancy">2. Разбор вакансии</a></li>
+<li><a href="#match">3. Почему я = match</a></li>
+<li><a href="#gaps">4. Зоны роста</a></li>
+</ul>
+<div class="grp">Вопросы-ответы</div>
+<ul>
+<li><a href="#q-hr">5. HR / логистика</a></li>
+<li><a href="#q-linux">6. Linux (Debian/Ubuntu/RHEL/Astra/РЕД)</a></li>
+<li><a href="#q-virt">7. Виртуализация (KVM/РЕД ВИРТ/zVirt)</a></li>
+<li><a href="#q-network">8. Сети (DNS/DHCP/NTP/VPN/Firewall)</a></li>
+<li><a href="#q-web">9. Веб-серверы (Nginx/Apache/HAProxy)</a></li>
+<li><a href="#q-db">10. СУБД (PostgreSQL/MySQL)</a></li>
+<li><a href="#q-auto">11. Автоматизация (Bash/Python/Ansible/GitLab)</a></li>
+<li><a href="#q-container">12. Контейнеры (Docker/Kubernetes)</a></li>
+<li><a href="#q-mon">13. Мониторинг (Zabbix/Prometheus/Grafana/ELK)</a></li>
+<li><a href="#q-backup">14. Бэкапы / RPO/RTO</a></li>
+<li><a href="#q-itsm">15. ITSM / incident/change management</a></li>
+<li><a href="#q-import">16. Импортозамещение / ФСТЭК</a></li>
+<li><a href="#q-behavior">17. Поведенческие (STAR)</a></li>
+</ul>
+<div class="grp">Финал</div>
+<ul>
+<li><a href="#money">18. Оценка зарплаты</a></li>
+<li><a href="#roadmap">19. План 30/60/90</a></li>
+<li><a href="#questions-ask">20. Вопросы работодателю</a></li>
+<li><a href="#glossary">21. Глоссарий</a></li>
+<li><a href="#checklist">22. Чек-лист</a></li>
+</ul>
+</nav>
+<main>
+<div class="searchbar">
+<input id="search" type="text" placeholder="Поиск: Astra Linux, РЕД ВИРТ, KVM, импортозамещение, ФСТЭК, ITSM, бэкапы…" />
+<span class="count" id="count"></span>
+</div>
+
+<!-- СПИЧ -->
+<section id="pitch">
+<h2>Спич от моего лица в контексте вакансии</h2>
+<div class="pitch">Добрый день! Меня зовут Дмитрий Парамонов. В IT более 20 лет. Начинал как инженер технической поддержки и системный администратор — ставил Linux-серверы (Debian, Ubuntu, RHEL/CentOS) с нуля, настраивал сети (DNS, DHCP, NTP, VPN, iptables), веб-серверы (Nginx, Apache), базы данных (PostgreSQL, MySQL), виртуализацию (KVM, VMware), автоматизацию (Bash, Python, Ansible), мониторинг (Zabbix, Prometheus, Grafana), бэкапы, восстановление после отказов. Это мой фундамент.
+
+Потом вырос в DevOps/SRE/DevSecOps: строил CI/CD (GitLab CI), контейнеризацию (Docker, Kubernetes), облака (Yandex.Cloud, AWS), работал в энтерпрайзе — банк (ВТБ/Иннотех), финтех, крипто. Параллельно был в руководящих ролях: Team Lead, CIO, внедрял ITSM/ITIL на базе GLPI.
+
+Вашу вакансию я прочитал внимательно и вижу точное попадание по стеку: Linux (Debian/Ubuntu/RHEL), виртуализация (KVM), сети (DNS/DHCP/NTP/VPN/iptables), веб-серверы (Nginx/Apache/HAProxy), СУБД (PostgreSQL/MySQL), автоматизация (Bash/Python/Ansible/GitLab), контейнеры (Docker/Kubernetes), мониторинг (Zabbix/Prometheus/Grafana/ELK), бэкапы, ITSM.
+
+Отдельно про импортозамещение: я понимаю контекст Газпрома и готовность работать с отечественными ОС (Astra Linux, РЕД ОС) и платформами виртуализации (РЕД ВИРТ, zVirt). Это не "урезанный Linux" — это сертифицированные ОС для госсектора (ФСТЭК, ФСБ), и я готов быстро освоить специфику.
+
+По формату: офис в СПб на Университетской набережной (м. Спортивная/Василеостровская) мне подходит. Я живу в СПб, готов к офисному формату 5/2.
+
+По роли: я вижу, что это "Главный специалист" — senior individual contributor, не руководитель. Мне это близко: у меня есть опыт руководства, но я иду именно как старший инженер-практик, который работает руками и усиливает команду экспертизой, а не как менеджер. Мне интересна стабильность Газпрома и масштаб проектов внутренней инфраструктуры.</div>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- 1 COMPANY -->
+<section id="company">
+<h2>1. Компания Газпром ЦПС</h2>
+<span class="tag t-blue">Дочка Газпрома</span><span class="tag t-green">Аккредитованная IT-компания</span>
+<span class="tag t-violet">Цифровая трансформация Газпрома</span><span class="tag t-amber">Импортозамещение</span>
+<span class="tag t-pink">Рейтинг 3.5 · 81 отзыв</span><span class="tag t-red">Не работает с отзывами</span>
+
+<p><b>Кто они.</b> Газпром ЦПС (Центр Программных Решений) — дочерняя структура ПАО "Газпром", аккредитованная IT-компания. Осуществляет цифровую трансформацию Группы "Газпром" и реализует сложные консалтинговые проекты. Офис в СПб на Университетской набережной (м. Спортивная/Василеостровская).</p>
+
+<h3>Контекст роли</h3>
+<ul>
+<li><b>Импортозамещение</b> — ключевой приоритет: переход с западного ПО на отечественное (Astra Linux, РЕД ОС, РЕД ВИРТ, zVirt).</li>
+<li><b>Госсектор</b> — требования ФСТЭК, ФСБ, сертификация ОС, защита информации.</li>
+<li><b>Масштаб</b> — Газпром = тысячи серверов, распределённая инфраструктура, критичные системы.</li>
+<li><b>Стабильность</b> — госкорпорация, соцпакет, ДМС, компенсация спорта/детского отдыха, корпоративное обучение.</li>
+<li><b>Бюрократия</b> — процессы, согласования, ITSM, change management — это не "гибкий стартап".</li>
+<li><b>Рейтинг 3.5 и "не работает с отзывами"</b> — тревожный сигнал: возможно, токсичная культура или страх негативных отзывов. Уточните на интервью.</li>
+</ul>
+
+<div class="note"><b>Ваша подача:</b> «Я понимаю контекст импортозамещения и готов работать с отечественным ПО. У меня есть опыт в энтерпрайзе (ВТБ/Иннотех), где процессы и ITSM критичны. Мне интересна стабильность Газпрома и масштаб проектов».</div>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- 2 VACANCY -->
+<section id="vacancy">
+<h2>2. Разбор вакансии: что реально хотят</h2>
+<h3>Задачи → перевод в ожидания</h3>
+<table>
+<tr><th>Формулировка</th><th>Что за ней стоит</th></tr>
+<tr><td>Администрирование Linux (Debian/Ubuntu/RHEL + Astra/РЕД)</td><td>Основная работа: установка, настройка, обновление, troubleshooting. Импортозамещение = Astra/РЕД.</td></tr>
+<tr><td>Виртуализация (KVM + РЕД ВИРТ/zVirt)</td><td>Создание/миграция ВМ, кластеризация, HA, бэкапы. Переход с VMware на отечественные платформы.</td></tr>
+<tr><td>Сетевые службы (DNS/DHCP/NTP/VPN/файрволы)</td><td>Bind/PowerDNS, isc-dhcp, chrony/ntp, OpenVPN/IPSec, iptables/nftables.</td></tr>
+<tr><td>Веб-серверы (Nginx/Apache/HAProxy) + СУБД (PostgreSQL/MySQL)</td><td>Настройка, тюнинг, бэкапы, репликация. Базовая поддержка, не deep DBA.</td></tr>
+<tr><td>Автоматизация (Bash/Python/Ansible/GitLab)</td><td>Скрипты, IaC, CI/CD для инфраструктуры.</td></tr>
+<tr><td>Контейнеры (Docker/Kubernetes)</td><td>Эксплуатация Docker, участие в развитии K8s-кластеров.</td></tr>
+<tr><td>Мониторинг (Zabbix/Prometheus/Grafana/ELK)</td><td>Настройка, алерты, дашборды.</td></tr>
+<tr><td>Бэкапы / RPO/RTO</td><td>Организация, контроль, тестирование восстановления.</td></tr>
+<tr><td>ITSM (incident/change management)</td><td>Процессы, тикеты, согласования, SLA.</td></tr>
+</table>
+
+<h3>Требования → ваш статус</h3>
+<table>
+<tr><th>Требование</th><th>Ваш уровень</th></tr>
+<tr><td>Высшее техническое образование</td><td><b>Есть</b> (укажите в резюме).</td></tr>
+<tr><td>Опыт от 5 лет, из них 1–2 года Linux</td><td><b>20+ лет IT, 9 лет DevOps/SRE</b> — с запасом.</td></tr>
+<tr><td>Понимание архитектуры Linux (ядро, память, диски, systemd)</td><td><b>Сильный</b> — 20 лет.</td></tr>
+<tr><td>TCP/IP, OSI, маршрутизация, адресация</td><td><b>Сильный</b> — из sysadmin-опыта.</td></tr>
+<tr><td>Облака (Yandex/VK/AWS/Azure — одна)</td><td><b>Есть</b> — Yandex.Cloud, AWS.</td></tr>
+<tr><td>Bash/Python</td><td><b>Сильный</b> — 9 лет.</td></tr>
+<tr><td>Ответственность, команда, troubleshooting</td><td><b>Сильный</b> — SRE-практики.</td></tr>
+</table>
+
+<h3>Что они НЕ требуют (важно)</h3>
+<ul>
+<li>❌ Руководство командой — это individual contributor, не Lead.</li>
+<li>❌ Deep DevOps/K8s-архитектура — базовая эксплуатация.</li>
+<li>❌ Удалёнка — только офис.</li>
+</ul>
+
+<div class="kp">Ваша формула: «Я системный администратор с 20-летним опытом, который начинал с Linux/сетей/виртуализации и вырос в DevOps/SRE. Я точно попадаю в ваш стек и готов работать руками как главный специалист. Мне интересна стабильность Газпрома и масштаб проектов импортозамещения».</div>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- 3 MATCH -->
+<section id="match">
+<h2>3. Почему я = match (карта соответствия)</h2>
+<div class="grid2">
+<div class="card"><h4>Сильные стороны</h4><ul>
+<li>20+ лет в IT, начинал системным администратором Linux/Windows — это их основной стек.</li>
+<li>Linux (Debian/Ubuntu/RHEL) — 20 лет.</li>
+<li>Сети (DNS/DHCP/NTP/VPN/iptables) — из sysadmin-опыта.</li>
+<li>Веб-серверы (Nginx/Apache) — сильный опыт.</li>
+<li>СУБД (PostgreSQL/MySQL) — эксплуатация, бэкапы, репликация.</li>
+<li>Автоматизация (Bash/Python/Ansible/GitLab) — 9 лет DevOps.</li>
+<li>Контейнеры (Docker/Kubernetes) — 9 лет.</li>
+<li>Мониторинг (Zabbix/Prometheus/Grafana/ELK) — весь стек.</li>
+<li>Бэкапы/RPO/RTO — SRE-практики.</li>
+<li>ITSM/ITIL (GLPI) — внедрял.</li>
+<li>Облака (Yandex.Cloud/AWS) — есть.</li>
+<li>Офис в СПб — живу в СПб.</li>
+</ul></div>
+<div class="card"><h4>Зоны роста → как закрываю</h4><ul>
+<li><b>Astra Linux/РЕД ОС</b>: не работал напрямую, но это сертифицированные Linux-дистрибутивы (Debian/RHEL-база). Готов быстро освоить специфику (ФСТЭК, мандатный контроль).</li>
+<li><b>РЕД ВИРТ/zVirt</b>: KVM-платформы, концептуально понимаю (кластеры, HA, миграции). Готов углубить.</li>
+<li><b>zVirt</b>: на базе oVirt/RHEV, веб-интерфейс управления KVM. Освою быстро.</li>
+<li><b>Роль "Главный специалист", не Lead</b>: показать зрелость без "менеджерского размаха".</li>
+</ul></div>
+</div>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- 4 GAPS -->
+<section id="gaps">
+<h2>4. Зоны роста и как закрыть</h2>
+<div class="qa amber" data-search>
+<div class="q">У вас нет опыта с Astra Linux/РЕД ОС. Как вы будете работать?</div>
+<div class="a">Честно: я не работал напрямую с Astra Linux/РЕД ОС, но понимаю контекст импортозамещения. Это сертифицированные Linux-дистрибутивы (Astra — Debian-база, РЕД ОС — RHEL-база) с требованиями ФСТЭК/ФСБ (мандатный контроль, замкнутая программная среда). Я знаю Linux 20 лет, поэтому основа (ядро, systemd, сети, пакеты) та же. Специфику (ФСТЭК-настройки, сертификация) готов быстро освоить. Плюс у меня есть опыт работы в энтерпрайзе с жёсткими требованиями ИБ (ВТБ/Иннотех).</div>
+</div>
+<div class="qa amber" data-search>
+<div class="q">РЕД ВИРТ / zVirt — ваш опыт?</div>
+<div class="a">РЕД ВИРТ и zVirt — это отечественные платформы виртуализации на базе KVM. РЕД ВИРТ — от "РЕД Софт", zVirt — от "Системный софт" (на базе oVirt/RHEV). Концепции те же, что у VMware/KVM: кластеры, HA, live migration, бэкапы, сети, хранилища. Я работал с VMware и KVM, поэтому модель понимаю. Готов быстро освоить веб-интерфейс и специфику.</div>
+</div>
+<div class="qa red" data-search>
+<div class="q">Вы были CIO/Team Lead. Не переросли ли вы позицию "Главный специалист"?</div>
+<div class="a">Нет, это осознанный выбор. Я уже был в руководящих ролях и сейчас хочу вернуться в глубокую инженерию — работать руками, решать задачи, а не координировать. Роль "Главный специалист" — это senior individual contributor, где я могу дать максимум экспертизы без менеджмента. Мне интересна стабильность Газпрома и масштаб проектов импортозамещения, а не "карьерный рост" в классическом смысле.</div>
+<div class="kp">Это ключевой "калибровочный" вопрос. Отвечайте спокойно и без "мне скучно без команды из 10" — иначе решат, что вы уйдёте.</div>
+</div>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- 5 Q HR -->
+<section id="q-hr">
+<h2>5. HR / логистика</h2>
+<div class="qa pink" data-search>
+<div class="q">Почему вы хотите эту роль?</div>
+<div class="a">Меня зацепил контекст импортозамещения и масштаб Газпрома. Я понимаю, что переход на отечественное ПО — это не просто "замена вендора", а перестройка инфраструктуры с учётом требований ФСТЭК/ФСБ. Мне интересна инженерная задача и стабильность госкорпорации. Плюс офис в СПб мне подходит — я живу здесь.</div>
+</div>
+<div class="qa" data-search>
+<div class="q">Почему уходите с текущей позиции?</div>
+<div class="a">Текущая роль — это больше руководство и стратегия. Мне хочется вернуться в глубокую инженерию, к стеку, который я люблю: Linux, сети, виртуализация, автоматизация. Эта вакансия даёт именно это — инженерную глубину плюс стабильность Газпрома.</div>
+</div>
+<div class="qa" data-search>
+<div class="q">Ожидания по зарплате?</div>
+<div class="a">Вилка в вакансии не указана — подскажите, пожалуйста, бюджет на позицию? Для "Главного специалиста" в Газпром ЦПС в СПб я ориентируюсь на 200–250К gross, готов обсуждать с учётом грейда, премии и соцпакета. Для меня важна не только цифра, но и стабильность, ДМС, обучение.</div>
+</div>
+<div class="qa" data-search>
+<div class="q">Офисный формат — готовы?</div>
+<div class="a">Да, офис на Университетской набережной мне подходит. Я живу в СПб, готов к формату 5/2. Метро Спортивная/Василеостровская — удобно.</div>
+</div>
+<div class="qa" data-search>
+<div class="q">Когда готовы приступить?</div>
+<div class="a">Обсуждаемо, обычно 2–4 недели (передача/отработка). Могу раньше при готовности.</div>
+</div>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- 6 Q LINUX -->
+<section id="q-linux">
+<h2>6. Linux (Debian/Ubuntu/RHEL/Astra/РЕД)</h2>
+<div class="qa green" data-search>
+<div class="q">В чём разница между Debian/Ubuntu и RHEL/CentOS?</div>
+<div class="a">Debian/Ubuntu: пакетный менеджер apt, репозитории .deb, выпуск каждые 2 года (LTS 5 лет), широкое community. RHEL/CentOS/Alma/Rocky: пакетный менеджер dnf/yum, репозитории .rpm, выпуск каждые 3 года (поддержка 10 лет), enterprise-фокус. Для импортозамещения: Astra Linux — Debian-база, РЕД ОС — RHEL-база. Я работал с обоими семействами, понимаю различия.</div>
+</div>
+<div class="qa" data-search>
+<div class="q">Что такое systemd и как работает?</div>
+<div class="a">systemd — init-система и менеджер сервисов (PID 1). Unit-файлы в /etc/systemd/system/: [Unit] (описание, зависимости), [Service] (ExecStart, Restart, User), [Install] (WantedBy). Команды: systemctl start/stop/restart/status/enable/disable, journalctl для логов. Отличия от SysVinit: параллельный запуск, декларативность, socket activation, cgroups.</div>
+</div>
+<div class="qa" data-search>
+<div class="q">Как работает управление памятью в Linux?</div>
+<div class="a">Page cache (ускоряет дисковый I/O), swap (расширение RAM на диске, медленно), OOM Killer (убивает процессы при нехватке памяти). Параметры: vm.swappiness (0–100, для серверов 10–20), vm.overcommit_memory. Диагностика: free -h, vmstat, /proc/meminfo. Для БД: swappiness=1 или отключить swap.</div>
+</div>
+<div class="qa" data-search>
+<div class="q">Что такое Astra Linux и в чём её специфика?</div>
+<div class="a">Astra Linux — сертифицированный Linux-дистрибутив (ФСТЭК, ФСБ) для госсектора. База: Debian. Специфика: мандатный контроль целостности (МКЦ), замкнутая программная среда (ЗПС), уровни доверия (Орёл — максимальный, Смоленск — средний). Для Газпрома: соответствие требованиям защиты информации. Я готов освоить специфику (настройка МКЦ, ЗПС, работа с сертифицированными компонентами).</div>
+</div>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- 7 Q VIRT -->
+<section id="q-virt">
+<h2>7. Виртуализация (KVM/РЕД ВИРТ/zVirt)</h2>
+<div class="qa green" data-search>
+<div class="q">Как работает KVM?</div>
+<div class="a">KVM (Kernel-based Virtual Machine) — гипервизор, встроенный в ядро Linux. Превращает Linux в гипервизор для создания ВМ. Управление через libvirt (virsh, virt-manager). Ключевые возможности: создание ВМ, снапшоты, live migration, кластеризация (через oVirt/Proxmox), сети (bridge/OVS), хранилища (LVM/Ceph/NFS). Для импортозамещения: РЕД ВИРТ и zVirt — надстройки над KVM с веб-интерфейсом.</div>
+</div>
+<div class="qa" data-search>
+<div class="q">Что такое РЕД ВИРТ и zVirt?</div>
+<div class="a">РЕД ВИРТ — платформа виртуализации от "РЕД Софт" (создатели РЕД ОС). На базе KVM, веб-интерфейс, кластеризация, HA, live migration, бэкапы. zVirt — платформа от "Системный софт" на базе oVirt/RHEV (Red Hat Enterprise Virtualization). Тоже KVM, веб-интерфейс, кластеры, HA. Обе — отечественные аналоги VMware vSphere. Я понимаю модель (кластеры, HA, миграции), готов освоить веб-интерфейс.</div>
+</div>
+<div class="qa" data-search>
+<div class="q">Как обеспечиваете HA в виртуализации?</div>
+<div class="a">Кластер из 3+ хостов, shared storage (SAN/NFS/Ceph), HA-агент (мониторинг ВМ, автоматический restart на другом хосте при падении), live migration (перенос ВМ без простоя для обслуживания). Для Газпрома: вероятно, РЕД ВИРТ/zVirt кластеры с HA. Я понимаю принципы, готов работать в связке с командой.</div>
+</div>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- 8 Q NETWORK -->
+<section id="q-network">
+<h2>8. Сети (DNS/DHCP/NTP/VPN/Firewall)</h2>
+<div class="qa green" data-search>
+<div class="q">Как настроить DNS-сервер?</div>
+<div class="a">Bind9 или PowerDNS. Конфиг: zones (forward/reverse), records (A, AAAA, CNAME, MX, TXT), forwarding, caching. Для Газпрома: вероятно, внутренний DNS для домена gazprom.ru, интеграция с Active Directory. Диагностика: dig, nslookup, named-checkconf. Я настраивал DNS 20 лет — готов к любым задачам.</div>
+</div>
+<div class="qa" data-search>
+<div class="q">DHCP — как работает?</div>
+<div class="a">isc-dhcp-server или dnsmasq. Конфиг: subnet, range, option routers/DNS, leases. Для Газпрома: вероятно, DHCP для внутренних сетей, интеграция с DNS (DDNS). Я работал с DHCP — готов.</div>
+</div>
+<div class="qa" data-search>
+<div class="q">NTP/chrony — зачем и как?</div>
+<div class="a">Синхронизация времени между серверами (критично для логирования, БД, Kerberos). chrony — современная замена ntpd. Конфиг: server ntp1.gazprom.ru iburst. Проверка: chronyc tracking. Для Газпрома: внутренний NTP-сервер, синхронизация с внешними источниками.</div>
+</div>
+<div class="qa" data-search>
+<div class="q">VPN (OpenVPN/IPSec) — как настраиваете?</div>
+<div class="a">OpenVPN — SSL/TLS VPN, проще в настройке, хорош для remote access. IPSec — site-to-site VPN, сложнее, но быстрее. Для Газпрома: вероятно, IPSec для связи между площадками, OpenVPN для удалённого доступа. Я работал с обоими — готов.</div>
+</div>
+<div class="qa" data-search>
+<div class="q">iptables vs nftables — в чём разница?</div>
+<div class="a">iptables — legacy firewall (tables: filter, nat, mangle). nftables — современная замена (единый синтаксис, лучше производительность). Для Газпрома: вероятно, nftables (новые ОС). Правила: INPUT/OUTPUT/FORWARD chains, ACCEPT/DROP/REJECT. Я работал с обоими — готов.</div>
+</div>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- 9 Q WEB -->
+<section id="q-web">
+<h2>9. Веб-серверы (Nginx/Apache/HAProxy)</h2>
+<div class="qa green" data-search>
+<div class="q">Nginx vs Apache — когда что?</div>
+<div class="a">Nginx — event-driven, высокая производительность для статики и reverse proxy, низкое потребление памяти. Apache — process-driven, модульность (.htaccess), хорош для dynamic content. Для Газпрома: вероятно, Nginx как reverse proxy/load balancer, Apache для legacy-приложений. Я работал с обоими — готов.</div>
+</div>
+<div class="qa" data-search>
+<div class="q">HAProxy — как используете?</div>
+<div class="a">HAProxy — L4/L7 load balancer. Конфиг: frontend (listen), backend (servers), balance (round-robin/leastconn/ip-hash), health checks. Для Газпрома: балансировка между веб-серверами/БД. Я работал с HAProxy — готов.</div>
+</div>
+<div class="qa" data-search>
+<div class="q">Как тюнингуете Nginx для high-load?</div>
+<div class="a">worker_processes auto, worker_connections 4096, keepalive_timeout 65s, client_max_body_size, gzip on, proxy_cache, upstream keepalive. Для high-load: tuning TCP (somaxconn, tcp_tw_reuse), file descriptors (fs.file-max), epoll. Я тюнил Nginx для high-load — готов.</div>
+</div>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- 10 Q DB -->
+<section id="q-db">
+<h2>10. СУБД (PostgreSQL/MySQL)</h2>
+<div class="qa green" data-search>
+<div class="q">Как обеспечиваете HA для PostgreSQL?</div>
+<div class="a">Streaming replication + Patroni (автоматический failover с кворумом), защита от split-brain. Connection pooling (pgBouncer). Бэкапы: pg_basebackup + WAL-архивация (PITR). Мониторинг: репликационный лаг, slow queries, connection count. Для Газпрома: вероятно, Patroni-кластер для критичных БД.</div>
+</div>
+<div class="qa" data-search>
+<div class="q">MySQL/MariaDB — репликация?</div>
+<div class="a">Master-slave replication (binlog), master-master (active-active, сложнее). Для HA: MariaDB Galera Cluster (multi-master). Бэкапы: mysqldump, xtrabackup. Я работал с MySQL/MariaDB — готов.</div>
+</div>
+<div class="qa" data-search>
+<div class="q">Как диагностируете медленный запрос?</div>
+<div class="a">PostgreSQL: EXPLAIN (ANALYZE, BUFFERS), pg_stat_statements, индексы (missing/unused), блокировки (pg_locks), autovacuum. MySQL: EXPLAIN, slow query log, индексы. Fix: индексы, переписать запрос, пул соединений, тюнинг (shared_buffers/work_mem для PG, innodb_buffer_pool_size для MySQL).</div>
+</div>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- 11 Q AUTO -->
+<section id="q-auto">
+<h2>11. Автоматизация (Bash/Python/Ansible/GitLab)</h2>
+<div class="qa green" data-search>
+<div class="q">Как автоматизируете рутинные задачи?</div>
+<div class="a">Bash — простые скрипты (бэкапы, мониторинг, cleanup). Python — сложные скрипты (API, парсинг, интеграции). Ansible — управление конфигурациями (playbooks, roles, inventory). GitLab — CI/CD для инфраструктуры (terraform plan/apply, ansible-playbook через pipeline). Я автоматизирую всё, что повторяется >2 раз.</div>
+</div>
+<div class="qa" data-search>
+<div class="q">Ansible — как организуете?</div>
+<div class="a">Playbooks (YAML), roles (переиспользуемые), inventory (hosts), Vault (секреты). Идемпотентность (безопасно запускать многократно). CI: ansible-lint, dry-run перед применением. Для Газпрома: вероятно, Ansible для управления парком серверов (Astra/РЕД ОС).</div>
+</div>
+<div class="qa" data-search>
+<div class="q">GitLab CI — как используете?</div>
+<div class="a">.gitlab-ci.yml (pipeline as code), stages (build/test/deploy), runners (self-hosted для Газпрома), environments (dev/stage/prod), secrets (GitLab CI/CD variables). Для инфраструктуры: terraform plan/apply, ansible-playbook через pipeline. Я работал с GitLab CI 9 лет — готов.</div>
+</div>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- 12 Q CONTAINER -->
+<section id="q-container">
+<h2>12. Контейнеры (Docker/Kubernetes)</h2>
+<div class="qa green" data-search>
+<div class="q">Docker — как используете?</div>
+<div class="a">Dockerfile (multi-stage build, лёгкий base, USER не root, HEALTHCHECK), docker-compose для dev/test, Docker Hub/private registry. Для Газпрома: вероятно, private registry (Harbor) для импортозамещения. Я работал с Docker 9 лет — готов.</div>
+</div>
+<div class="qa" data-search>
+<div class="q">Kubernetes — ваш опыт?</div>
+<div class="a">Kubernetes — оркестрация контейнеров. Я строил K8s-кластера (OpenShift/OKD) в production: Helm, GitOps (ArgoCD), мониторинг, HA. Для Газпрома: "участие в развитии Kubernetes-кластеров" — значит, есть команда K8s-инженеров, я помогаю с инфраструктурной частью (ноды, сети, хранилища). Я понимаю K8s — готов.</div>
+</div>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- 13 Q MON -->
+<section id="q-mon">
+<h2>13. Мониторинг (Zabbix/Prometheus/Grafana/ELK)</h2>
+<div class="qa green" data-search>
+<div class="q">Как строите мониторинг?</div>
+<div class="a">Слои: метрики (Prometheus/VictoriaMetrics + Grafana), логи (ELK или Loki), алерты (Alertmanager/Opsgenie). Zabbix — для классической инфраструктуры/железа. Для Газпрома: вероятно, Zabbix для серверов/сетей, Prometheus/Grafana для K8s/приложений, ELK для логов. Я работал со всем стеком — готов.</div>
+</div>
+<div class="qa" data-search>
+<div class="q">Как избегаете alert fatigue?</div>
+<div class="a">Алерт на симптомы (user-facing), не на причины (CPU high). Группировка (Alertmanager group_by). Severity levels (critical = page 24/7, warning = ticket). Rate limiting. Runbook links. Регулярный review (отключить бесполезные алерты). Я внедрял это в SRE-практиках — готов.</div>
+</div>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- 14 Q BACKUP -->
+<section id="q-backup">
+<h2>14. Бэкапы / RPO/RTO</h2>
+<div class="qa green" data-search>
+<div class="q">Что такое RPO и RTO?</div>
+<div class="a">RPO (Recovery Point Objective) — допустимая потеря данных (например, 1 час = можно потерять данные за последний час). RTO (Recovery Time Objective) — время восстановления (например, 4 часа = сервис должен быть восстановлен за 4 часа). Для Газпрома: критичные системы — RPO ≤ 1 час, RTO ≤ 4 часа; менее критичные — RPO/RTO ≤ 24 часа.</div>
+</div>
+<div class="qa" data-search>
+<div class="q">Как организуете бэкапы?</div>
+<div class="a">Политика по критичности: ежедневный full + hourly incremental + PITR (для БД). Хранение: off-site, шифрование, retention (30/90/365 дней). Тестирование восстановления: ежеквартально. Для Газпрома: вероятно, Immutable-бэкапы (защита от ransomware), аудит, отчёты для ИБ.</div>
+</div>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- 15 Q ITSM -->
+<section id="q-itsm">
+<h2>15. ITSM / incident/change management</h2>
+<div class="qa green" data-search>
+<div class="q">Что такое ITSM и как вы с ним работали?</div>
+<div class="a">ITSM (IT Service Management) — управление IT-услугами через процессы. Я внедрял ITSM/ITIL на базе GLPI: incident management (тикеты, SLA, эскалации), change management (CAB, approval, rollback plan), problem management (root cause analysis), configuration management (CMDB). Для Газпрома: ITSM критичен — процессы, согласования, аудит.</div>
+</div>
+<div class="qa" data-search>
+<div class="q">Как управляете инцидентами?</div>
+<div class="a">Обнаружение (мониторинг) → регистрация (тикет) → классификация (severity) → эскалация → стабилизация (fix/rollback) → разрешение → закрытие → постмортем (blameless). SLA: критичные — 1 час, высокие — 4 часа, средние — 24 часа. Я работал в ITSM — готов.</div>
+</div>
+<div class="qa" data-search>
+<div class="q">Как управляете изменениями?</div>
+<div class="a">Change request → оценка риска → CAB (Change Advisory Board) approval → план внедрения → rollback plan → внедрение → проверка → закрытие. Для Газпрома: вероятно, строгий change management с CAB. Я работал в энтерпрайзе с change management — готов.</div>
+</div>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- 16 Q IMPORT -->
+<section id="q-import">
+<h2>16. Импортозамещение / ФСТЭК</h2>
+<div class="qa violet" data-search>
+<div class="q">Что вы знаете про импортозамещение в IT?</div>
+<div class="a">Импортозамещение — переход с западного ПО на отечественное (санкции, безопасность). Для Газпрома: ОС (Astra Linux, РЕД ОС вместо Windows/RHEL), виртуализация (РЕД ВИРТ, zVirt вместо VMware), СУБД (PostgreSQL вместо Oracle), офисные пакеты (МойОфис вместо MS Office). Требования: ФСТЭК (защита информации), ФСБ (криптография), сертификация. Я понимаю контекст и готов работать в этой парадигме.</div>
+</div>
+<div class="qa" data-search>
+<div class="q">Что такое ФСТЭК и зачем он нужен?</div>
+<div class="a">ФСТЭК (Федеральная служба по техническому и экспортному контролю) — регулятор защиты информации в РФ. Требования: сертификация ОС/ПО, мандатный контроль целостности, замкнутая программная среда, аудит, защита от НСД. Для Газпрома: все системы должны соответствовать требованиям ФСТЭК. Я готов работать в этом контуре.</div>
+</div>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- 17 Q BEHAVIOR -->
+<section id="q-behavior">
+<h2>17. Поведенческие вопросы (STAR)</h2>
+<div class="qa" data-search>
+<div class="q">Расскажите о сложном инциденте.</div>
+<div class="a"><b>STAR:</b> Ситуация — деградация сервиса; Задача — восстановить; Действия — подтвердить, оценить impact, стабилизировать (fix/rollback), найти root cause, постмортем; Результат — сервис восстановлен, предотвращение повтора. Покажите дисциплину, а не героизм.</div>
+</div>
+<div class="qa" data-search>
+<div class="q">Расскажите, как автоматизировали рутину.</div>
+<div class="a"><b>STAR:</b> Ситуация — ручная задача занимала X часов/неделю; Задача — автоматизировать; Действия — скрипт (Bash/Python/Ansible), интеграция в CI/CD; Результат — время сократилось, ошибки устранены.</div>
+</div>
+<div class="qa" data-search>
+<div class="q">Расскажите о работе в команде.</div>
+<div class="a"><b>STAR:</b> Ситуация — конфликт/несогласие; Действия — 1-on-1, факты, компромисс; Результат — решение принято, отношения сохранены.</div>
+</div>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- 18 MONEY -->
+<section id="money">
+<h2>18. Оценка зарплаты</h2>
+<div class="money">
+<p><b>Вилка не указана.</b> Спросите бюджет первым.</p>
+<table>
+<tr><th>Уровень</th><th>Gross</th><th>Net (ТК, 13%)</th></tr>
+<tr><td>Специалист IT (3–5 лет)</td><td>120–180К</td><td>~104–156К</td></tr>
+<tr><td>Ведущий специалист</td><td>150–220К</td><td>~130–191К</td></tr>
+<tr><td><b>Главный специалист (ваш грейд)</b></td><td><b>180–280К</b></td><td><b>~156–243К</b></td></tr>
+<tr><td>Начальник отдела</td><td>250–400К</td><td>~217–348К</td></tr>
+</table>
+<p><b>Вердикт:</b> для вашего профиля (CIO/Team Lead, 20+ лет опыта) это <b>downgrade по деньгам</b> (~−100–200К net относительно рынка). Но: стабильность госкорпорации, ДМС со стоматологией с первого месяца, компенсация спорта/детского отдыха, корпоративное обучение, ИТ-аккредитация (отсрочка от мобилизации).</p>
+<p><b>Ориентир для торга:</b> 220–250К gross (~191–217К net). Нижняя граница (180К) для вас нежизнеспособна.</p>
+</div>
+<div class="kp"><b>Фраза для HR:</b> "Подскажите, какой бюджет на позицию? Для 'Главного специалиста' в Газпром ЦПС в СПб я ориентируюсь на 220–250К gross, готов обсуждать с учётом грейда, премии и соцпакета. Для меня важна не только цифра, но и стабильность, ДМС, обучение".</div>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- 19 ROADMAP -->
+<section id="roadmap">
+<h2>19. План 30 / 60 / 90 дней</h2>
+<div class="grid3">
+<div class="card"><h4>0–30 дней</h4><ul>
+<li>Погружение: инфраструктура, процессы, команда.</li>
+<li>Изучение Astra Linux/РЕД ОС/РЕД ВИРТ/zVirt.</li>
+<li>Знакомство с ITSM-процессами.</li>
+<li>Первые задачи под присмотром.</li>
+</ul></div>
+<div class="card"><h4>31–60 дней</h4><ul>
+<li>Самостоятельная работа по зоне ответственности.</li>
+<li>Автоматизация рутины (скрипты/Ansible).</li>
+<li>Участие в инцидентах/изменениях.</li>
+<li>Предложения по улучшению.</li>
+</ul></div>
+<div class="card"><h4>61–90 дней</h4><ul>
+<li>Полная самостоятельность.</li>
+<li>Менторство младших коллег.</li>
+<li>Участие в проектах импортозамещения.</li>
+<li>Измеримый результат (автоматизация, надёжность).</li>
+</ul></div>
+</div>
+<div class="kp">Принцип: "погружение → самостоятельность → влияние". Я целенаправленно становлюсь экспертом в отечественном стеке.</div>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- 20 QUESTIONS TO ASK -->
+<section id="questions-ask">
+<h2>20. Вопросы работодателю</h2>
+<div class="grid2">
+<div class="card"><h4>Проект / инфраструктура</h4><ul>
+<li>Какой масштаб инфраструктуры (сколько серверов/ВМ)?</li>
+<li>Какой % уже мигрирован на отечественное ПО?</li>
+<li>Какие главные боли сейчас?</li>
+<li>Какой горизонт проектов импортозамещения?</li>
+</ul></div>
+<div class="card"><h4>Команда / роль</h4><ul>
+<li>Сколько человек в команде?</li>
+<li>Кто мой руководитель?</li>
+<li>Как устроены дежурства/on-call?</li>
+<li>Какой bus-factor?</li>
+</ul></div>
+<div class="card"><h4>Техника</h4><ul>
+<li>Astra Linux или РЕД ОС — основной дистрибутив?</li>
+<li>РЕД ВИРТ или zVirt — основная платформа виртуализации?</li>
+<li>Какой облачный провайдер (Yandex/VK)?</li>
+<li>Какие ITSM-инструменты (GLPI/ServiceNow)?</li>
+</ul></div>
+<div class="card"><h4>Условия</h4><ul>
+<li>Бюджет на позицию?</li>
+<li>Премия/бонусы?</li>
+<li>ДМС — с какого месяца?</li>
+<li>Компенсация спорта/детского отдыха — детали?</li>
+</ul></div>
+</div>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- 21 GLOSSARY -->
+<section id="glossary">
+<h2>21. Глоссарий</h2>
+<table>
+<tr><th>Термин</th><th>Суть</th></tr>
+<tr><td><b>Газпром ЦПС</b></td><td>Центр Программных Решений — дочка Газпрома, цифровая трансформация.</td></tr>
+<tr><td><b>Импортозамещение</b></td><td>Переход с западного ПО на отечественное (санкции, безопасность).</td></tr>
+<tr><td><b>Astra Linux</b></td><td>Сертифицированный Linux (Debian-база) для госсектора (ФСТЭК/ФСБ).</td></tr>
+<tr><td><b>РЕД ОС</b></td><td>Сертифицированный Linux (RHEL-база) для госсектора.</td></tr>
+<tr><td><b>РЕД ВИРТ</b></td><td>Отечественная платформа виртуализации на базе KVM (от "РЕД Софт").</td></tr>
+<tr><td><b>zVirt</b></td><td>Отечественная платформа виртуализации на базе oVirt/RHEV (от "Системный софт").</td></tr>
+<tr><td><b>ФСТЭК</b></td><td>Федеральная служба по техническому и экспортному контролю (защита информации).</td></tr>
+<tr><td><b>ITSM</b></td><td>IT Service Management — управление IT-услугами через процессы (ITIL).</td></tr>
+<tr><td><b>RPO/RTO</b></td><td>Recovery Point/Time Objective — допустимая потеря данных/время восстановления.</td></tr>
+<tr><td><b>Главный специалист</b></td><td>Грейд в Газпроме: senior individual contributor, не руководитель.</td></tr>
+</table>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- 22 CHECKLIST -->
+<section id="checklist">
+<h2>22. Чек-лист перед интервью</h2>
+<div class="card"><ul>
+<li>✅ Спич с позиционированием "системный администратор с 20-летним опытом, готовый к импортозамещению".</li>
+<li>✅ Готов честно про Astra Linux/РЕД ВИРТ: "концепции понимаю, готов быстро освоить".</li>
+<li>✅ Не "перерос позицию" — показать зрелость без "менеджерского размаха".</li>
+<li>✅ Linux/сети/виртуализация/автоматизация — готов к глубоким вопросам.</li>
+<li>✅ ITSM/бэкапы/мониторинг — сильный опыт.</li>
+<li>✅ Импортозамещение/ФСТЭК — понимаю контекст.</li>
+<li>✅ Зарплата: спросить бюджет, ориентир 220–250К gross.</li>
+<li>✅ Офис в СПб — готов.</li>
+<li>✅ 8–12 сильных вопросов работодателю.</li>
+<li>✅ Говорю на языке Газпрома: стабильность, процессы, импортозамещение.</li>
+</ul></div>
+<div class="note"><b>Главный посыл:</b> "Я системный администратор с 20-летним опытом, который начинал с Linux/сетей/виртуализации и вырос в DevOps/SRE. Я точно попадаю в ваш стек и готов работать руками как главный специалист. Мне интересна стабильность Газпрома и масштаб проектов импортозамещения".</div>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+</main>
+</div>
+<script>
+const input=document.getElementById('search');
+const count=document.getElementById('count');
+const items=[...document.querySelectorAll('[data-search]')];
+function applyFilter(){
+const q=input.value.trim().toLowerCase();let v=0;
+items.forEach(el=>{const hit=!q||el.textContent.toLowerCase().includes(q);el.classList.toggle('hide',!hit);if(hit)v++;});
+count.textContent=q?`совпадений: ${v}`:'';
+}
+input.addEventListener('input',applyFilter);
+const links=[...document.querySelectorAll('nav.toc a')];
+const map=new Map(links.map(l=>[l.getAttribute('href').slice(1),l]));
+const obs=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(l=>l.classList.remove('active'));const l=map.get(e.target.id);if(l)l.classList.add('active');}});},{rootMargin:'-40% 0px -55% 0px'});
+document.querySelectorAll('section').forEach(s=>obs.observe(s));
+</script>
+</body>
+</html>
