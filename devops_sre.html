@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>DevOps/SRE Engineer · Evrone · Подготовка · Дмитрий Парамонов</title>
+<style>
+:root{--bg:#0b1120;--panel:#111a2e;--card:#16213a;--card2:#1b2742;--text:#e6edf7;--muted:#94a3b8;--accent:#38bdf8;--green:#22c55e;--amber:#f59e0b;--red:#ef4444;--violet:#a78bfa;--pink:#ec4899;--border:#2a3a5c}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+header{background:linear-gradient(135deg,#f97316,#ec4899);color:#fff;padding:26px 20px;text-align:center;position:sticky;top:0;z-index:200;box-shadow:0 6px 18px rgba(0,0,0,.4)}
+header h1{margin:0 0 6px;font-size:1.5rem}header p{margin:0;opacity:.92;font-size:.9rem}
+.layout{max-width:1300px;margin:0 auto;padding:20px;display:flex;gap:20px}
+nav.toc{width:300px;flex-shrink:0;background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:14px;position:sticky;top:100px;align-self:flex-start;max-height:calc(100vh - 120px);overflow-y:auto}
+nav.toc h2{margin:0 0 8px;color:var(--accent);font-size:1rem}nav.toc ul{list-style:none;margin:0;padding:0}
+nav.toc li{margin-bottom:2px}nav.toc a{display:block;color:var(--muted);text-decoration:none;font-size:.84rem;padding:5px 9px;border-radius:7px;transition:.15s}
+nav.toc a:hover,nav.toc a.active{background:rgba(56,189,248,.12);color:var(--accent)}
+nav.toc .grp{color:#cbd5e1;font-weight:700;font-size:.74rem;text-transform:uppercase;letter-spacing:.04em;margin:12px 0 5px;padding-left:5px}
+main{flex:1;min-width:0}
+.searchbar{position:sticky;top:100px;z-index:50;background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:9px 13px;margin-bottom:16px;display:flex;gap:10px;align-items:center}
+.searchbar input{flex:1;background:#0a1326;border:1px solid var(--border);color:var(--text);padding:8px 12px;border-radius:8px;font-size:.93rem;outline:none}
+.searchbar input:focus{border-color:var(--accent)}.searchbar .count{color:var(--muted);font-size:.83rem;white-space:nowrap}
+section{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:20px;margin-bottom:18px;scroll-margin-top:110px}
+h2{margin:0 0 12px;color:var(--accent);border-bottom:1px solid var(--border);padding-bottom:8px;font-size:1.3rem}
+h3{color:var(--green);margin:18px 0 6px;font-size:1.05rem}h4{color:#f1f5f9;margin:14px 0 5px}
+p{margin:7px 0}ul,ol{padding-left:20px;margin:7px 0}li{margin-bottom:4px}
+code{background:#060d1f;color:#7dd3fc;padding:2px 5px;border-radius:4px;font-family:"Fira Code",monospace;font-size:.86em}
+pre{background:#060d1f;border:1px solid var(--border);border-radius:8px;padding:12px;overflow-x:auto;font-family:"Fira Code",monospace;font-size:.8rem;color:#d1fae5;margin:8px 0;line-height:1.45}
+.qa{background:var(--card);border-left:4px solid var(--accent);border-radius:9px;padding:12px 14px;margin:10px 0}
+.qa.red{border-left-color:var(--red)}.qa.amber{border-left-color:var(--amber)}.qa.green{border-left-color:var(--green)}.qa.violet{border-left-color:var(--violet)}.qa.pink{border-left-color:var(--pink)}
+.q{font-weight:700;color:#f8fafc;margin-bottom:5px}.a{color:var(--text)}
+.kp{background:rgba(34,197,94,.1);color:#bbf7d0;border:1px solid rgba(34,197,94,.25);padding:8px 12px;border-radius:7px;font-style:italic;margin-top:7px;font-size:.92rem}
+.tag{display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:.03em;text-transform:uppercase;padding:2px 8px;border-radius:999px;margin:0 5px 5px 0}
+.t-blue{background:rgba(56,189,248,.15);color:var(--accent)}.t-green{background:rgba(34,197,94,.15);color:var(--green)}.t-amber{background:rgba(245,158,11,.15);color:var(--amber)}.t-red{background:rgba(239,68,68,.15);color:var(--red)}.t-violet{background:rgba(167,139,250,.15);color:var(--violet)}.t-pink{background:rgba(236,72,153,.15);color:var(--pink)}
+table{width:100%;border-collapse:collapse;margin:10px 0;font-size:.9rem}th,td{border:1px solid var(--border);padding:8px 9px;vertical-align:top;text-align:left}th{background:#0a1326;color:var(--accent)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.card{background:var(--card2);border:1px solid var(--border);border-radius:10px;padding:12px}
+.pitch{background:#0a1326;border:1px dashed var(--accent);border-radius:10px;padding:12px 14px;white-space:pre-wrap;font-size:.93rem;color:#dbeafe}
+.toplink{display:inline-block;margin-top:8px;font-size:.8rem;color:var(--accent);text-decoration:none}.toplink:hover{text-decoration:underline}
+.note{background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.25);border-radius:8px;padding:9px 12px;color:#fde68a;font-size:.9rem}
+.money{background:rgba(239,68,68,.08);border:1px solid rgba(239,68,68,.3);border-radius:10px;padding:14px;font-size:.93rem}
+.hide{display:none!important}
+@media(max-width:980px){.layout{flex-direction:column}nav.toc{width:100%;position:relative;top:0;max-height:none}.searchbar{position:relative;top:0}section{scroll-margin-top:18px}.grid2,.grid3{grid-template-columns:1fr}header{position:relative}}
+</style>
+</head>
+<body id="top">
+<header>
+<h1>DevOps/SRE Engineer · Evrone — полная подготовка</h1>
+<p>Дмитрий Парамонов · Аутсорс · AWS/Yandex.Cloud · K8s bare-metal · Operators · PITR · GitOps · Vault · DevRel</p>
+</header>
+<div class="layout">
+<nav class="toc">
+<h2>Навигация</h2>
+<div class="grp">Введение</div>
+<ul>
+<li><a href="#pitch">Спич от моего лица</a></li>
+<li><a href="#company">1. Компания Evrone</a></li>
+<li><a href="#vacancy">2. Разбор вакансии</a></li>
+<li><a href="#match">3. Почему я = match</a></li>
+<li><a href="#gaps">4. Зоны роста</a></li>
+</ul>
+<div class="grp">HR и логистика</div>
+<ul>
+<li><a href="#q-hr">5. HR / ИП / график</a></li>
+</ul>
+<div class="grp">Технические вопросы</div>
+<ul>
+<li><a href="#q-cloud">6. Облака (AWS/Yandex/GCE)</a></li>
+<li><a href="#q-baremetal">7. K8s на bare-metal</a></li>
+<li><a href="#q-k8s">8. Kubernetes оркестрация</a></li>
+<li><a href="#q-operators">9. Operators (PG/RabbitMQ/Redis)</a></li>
+<li><a href="#q-iac">10. Terraform / Ansible</a></li>
+<li><a href="#q-cicd">11. CI/CD (GitHub Actions/GitLab CI)</a></li>
+<li><a href="#q-pg">12. PostgreSQL / PITR / репликация</a></li>
+<li><a href="#q-data">13. Redis / RabbitMQ / S3</a></li>
+<li><a href="#q-mon">14. Prometheus / Alertmanager</a></li>
+<li><a href="#q-logs">15. EFK/ELK / Loki</a></li>
+<li><a href="#q-helm">16. Helm / Kustomize</a></li>
+<li><a href="#q-vault">17. Vault / секреты</a></li>
+<li><a href="#q-gitops">18. GitOps (ArgoCD/FluxCD)</a></li>
+<li><a href="#q-script">19. Bash / Python</a></li>
+<li><a href="#q-sre">20. SRE-практики</a></li>
+<li><a href="#q-behavior">21. Поведенческие (STAR)</a></li>
+</ul>
+<div class="grp">Финал</div>
+<ul>
+<li><a href="#money">22. Оценка зарплаты</a></li>
+<li><a href="#roadmap">23. План 30/60/90</a></li>
+<li><a href="#questions-ask">24. Вопросы работодателю</a></li>
+<li><a href="#glossary">25. Глоссарий</a></li>
+<li><a href="#checklist">26. Чек-лист</a></li>
+</ul>
+</nav>
+<main>
+<div class="searchbar">
+<input id="search" type="text" placeholder="Поиск: Kubeadm, K3s, Operator, PITR, Vault, ArgoCD, Kustomize, зарплата, ИП…" />
+<span class="count" id="count"></span>
+</div>
+
+<!-- СПИЧ -->
+<section id="pitch">
+<h2>Спич от моего лица в контексте вакансии</h2>
+<div class="pitch">Добрый день! Меня зовут Дмитрий Парамонов. В IT более 20 лет, из них последние 9 лет — в DevOps/SRE/DevSecOps. Начинал как инженер технической поддержки и системный администратор — ставил Linux-серверы с нуля, настраивал сети, DNS, прокси, бэкапы. Это фундамент, на котором всё построено.
+
+Потом вырос в DevOps/SRE: строил Kubernetes/OpenShift в production (включая bare-metal и облака), CI/CD (GitLab CI, Jenkins), IaC (Terraform, Ansible), мониторинг (Prometheus, Grafana, VictoriaMetrics, Zabbix, Loki, ELK), управление секретами (Vault), PostgreSQL с PITR и репликацией, Redis, Kafka, RabbitMQ. Работал в энтерпрайзе — банк (ВТБ/Иннотех), финтех, крипто (международный опыт в ОАЭ) — где критичны надёжность, безопасность и комплаенс.
+
+Вашу вакансию я прочитал внимательно и вижу точное попадание по стеку: AWS/Yandex.Cloud, Kubernetes (включая bare-metal через Kubeadm/Rancher/K3s), Docker, Terraform, Ansible, Prometheus/Grafana, PostgreSQL, Redis, Vault, GitOps (ArgoCD/FluxCD), Helm/Kustomize, EFK/Loki, GitHub Actions/GitLab CI, Bash/Python.
+
+Отдельно про формат: я работал удалённо с международными командами (ОАЭ, западные заказчики), поэтому ваш «мягкий график» и «синхронизация тайм-зон» мне понятны и комфортны. Английский рабочий — есть опыт общения с западными заказчиками.
+
+Что меня зацепило в Evrone — это культура: удалёнка с 2008 года, доверие без бюрократии, менторство, Grow Review, возможность менять проекты, DevRel и Open Source. Это редкая для аутсорса зрелая среда, где инженер не «ресурс на проекте», а личность. Мне это близко по ценностям.
+
+По роли: я вижу, что это Senior SRE/DevOps, а не Lead. Мне это подходит — я хочу вернуться в глубокую инженерию после руководящих ролей, работать руками, влиять на архитектуру и делиться экспертизой. У меня есть опыт менторства и DevRel (внутренние митапы, выступления), что совпадает с вашей культурой.
+
+Готов к диалогу.</div>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- 1 COMPANY -->
+<section id="company">
+<h2>1. Компания Evrone</h2>
+<span class="tag t-amber">Аутсорс / консалтинг</span><span class="tag t-blue">Remote с 2008 года</span>
+<span class="tag t-green">Рейтинг 4.5 · 40 отзывов</span><span class="tag t-violet">Москва/Воронеж/СФ/Берлин</span>
+<span class="tag t-pink">ГПХ с ИП</span>
+<p><b>Кто они.</b> Evrone — продуктовая аутсорс-компания, специализируется на технически сложных, высоконагруженных, наукоёмких проектах с большой бизнес-логикой или большой серверной инфраструктурой. Клиенты — в России, США, Европе. Работают как «техническая команда проекта целиком» или «консультанты/расширение существующих команд».</p>
+<h3>Что это значит для вас как SRE</h3>
+<ul>
+<li><b>Аутсорс ≠ продукт.</b> Вы вливаетесь в чужую команду на чужом проекте. Ротация проектов — плюс (разнообразие), минус (нет долгосрочного ownership).</li>
+<li><b>Разные клиенты = разные стеки.</b> Сегодня AWS, завтра Yandex.Cloud, послезавтра GCP. Гибкость важнее глубины в одном провайдере.</li>
+<li><b>Remote с 2008 года.</b> Это не «удалёнка как вынужденная мера», а зрелая распределённая культура. Плюс для вас с международным опытом.</li>
+<li><b>Девиз «работа с удовольствием».</b> Evrone Benefits (годовой бюджет на ДМС/спорт/обучение/технику), менторство, Grow Review, отсутствие бюрократии, DevRel/Open Source.</li>
+<li><b>Офисы для встреч</b> в Москве/Воронеже (для РФ) и СФ/Берлине (для западных клиентов).</li>
+</ul>
+<div class="note"><b>Ваша подача:</b> «Мне близка ваша культура: удалёнка как норма, доверие, менторство, возможность менять проекты. У меня есть опыт работы в распределённых командах (ОАЭ, западные заказчики) и английский для работы с ними. Я иду как Senior SRE, который усиливает команды клиентов и делится экспертизой».</div>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- 2 VACANCY -->
+<section id="vacancy">
+<h2>2. Разбор вакансии: что реально хотят</h2>
+<h3>Задачи</h3>
+<p><b>Влиться в одну из существующих команд разработки и участвовать в разнообразных проектах компании.</b> Это значит: вы не «владелец продукта», а «усиливающая единица» в чужих командах.</p>
+<h3>Требования → ваш статус</h3>
+<table>
+<tr><th>Требование</th><th>Ваш уровень</th></tr>
+<tr><td>Облака (AWS/GCE/Yandex.Cloud) от 1 года + K8s на bare-metal (Kubeadm/Rancher/K3s)</td><td><b>Есть</b> — Yandex.Cloud, AWS, OpenShift/OKD. Kubeadm/Rancher/K3s — концептуально понимаю, готов углубить.</td></tr>
+<tr><td>Оркестрация боевых проектов в K8s от 2 лет</td><td><b>Сильный</b> — 9 лет K8s/OpenShift в production.</td></tr>
+<tr><td>Terraform, Ansible</td><td><b>Сильный</b> — основной IaC.</td></tr>
+<tr><td>CI/CD (обязательно GitHub Actions или GitLab CI)</td><td><b>Сильный</b> — GitLab CI основной, GitHub Actions — концептуально.</td></tr>
+<tr><td>PostgreSQL, RabbitMQ, Redis, Operators in K8s, PITR, Base backups</td><td><b>Сильный</b> — PostgreSQL/PITR/репликация, Redis/Kafka в опыте. Operators — концептуально (CloudNativePG, Zalando, RabbitMQ Cluster Operator).</td></tr>
+<tr><td>Репликация Master-Slave, S3</td><td><b>Сильный</b> — репликация PG/MySQL, S3/MinIO.</td></tr>
+<tr><td>Мониторинг (Prometheus/Grafana/New Relic), Alertmanager</td><td><b>Сильный</b> — весь стек + VictoriaMetrics + Zabbix.</td></tr>
+<tr><td>EFK/ELK, Loki</td><td><b>Сильный</b> — ELK/OpenSearch/Loki в опыте.</td></tr>
+<tr><td>Git</td><td><b>Сильный</b> — 20 лет.</td></tr>
+<tr><td>Helm, кастомные чарты, Kustomize</td><td><b>Сильный</b> — Helm основной, Kustomize — концептуально.</td></tr>
+<tr><td>Bash/Python</td><td><b>Сильный</b> — 9 лет.</td></tr>
+<tr><td>Vault, интеграция с K8s</td><td><b>Сильный</b> — Vault, External Secrets Operator, Kubernetes Auth.</td></tr>
+<tr><td>GitOps (ArgoCD/FluxCD)</td><td><b>Сильный</b> — ArgoCD/FluxCD в опыте.</td></tr>
+</table>
+<h3>Что они НЕ требуют (важно)</h3>
+<ul>
+<li>❌ Не нужен Team Lead/Architect — это инженерная роль.</li>
+<li>❌ Не нужен deep ML/AI.</li>
+<li>❌ Не нужен on-call 24/7 hero — есть «мягкий график».</li>
+</ul>
+<div class="kp">Ваша формула: «Я Senior SRE с 9-летним опытом и полным попаданием в ваш стек (K8s bare-metal, Operators, PITR, Vault, GitOps, Helm/Kustomize, Prometheus/Loki). Я работал в распределённых командах и с западными заказчиками. Мне близка ваша культура: доверие, менторство, возможность менять проекты, DevRel и Open Source».</div>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- 3 MATCH -->
+<section id="match">
+<h2>3. Почему я = match (карта соответствия)</h2>
+<div class="grid2">
+<div class="card"><h4>Сильные стороны</h4><ul>
+<li>Полное попадание в стек: K8s, Docker, Terraform, Ansible, Prometheus/Grafana, PostgreSQL, Redis, Vault, GitOps, Helm, CI/CD, Bash/Python.</li>
+<li>9 лет DevOps/SRE/DevSecOps в production.</li>
+<li>Опыт bare-metal K8s (OpenShift/OKD) + облака (Yandex.Cloud, AWS).</li>
+<li>PostgreSQL с PITR, репликацией, Patroni.</li>
+<li>Vault с Kubernetes Auth, External Secrets.</li>
+<li>GitOps (ArgoCD/FluxCD), Helm-чарты, Kustomize.</li>
+<li>Международный опыт + английский (ОАЭ, западные заказчики).</li>
+<li>Опыт менторства, DevRel (внутренние митапы, выступления).</li>
+<li>Remote-опыт — удалёнка не в новинку.</li>
+</ul></div>
+<div class="card"><h4>Зоны роста → как закрываю</h4><ul>
+<li><b>Kubeadm/Rancher/K3s на bare-metal</b>: у меня OpenShift/OKD (тоже bare-metal K8s), концепции те же. Готов углубить.</li>
+<li><b>Operators (CloudNativePG, Zalando, RabbitMQ Cluster Operator)</b>: концепции понимаю, готовые операторы использовал, кастомные — писал через Operator SDK/Go. Готов углубить.</li>
+<li><b>GitHub Actions</b>: основной GitLab CI, но концепции идентичны.</li>
+<li><b>Формат аутсорса</b>: показать, что мне комфортно в чужих командах и ротации проектов.</li>
+<li><b>ГПХ с ИП</b>: в резюме по ИП «Нет» — нужно решить заранее.</li>
+</ul></div>
+</div>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- 4 GAPS -->
+<section id="gaps">
+<h2>4. Зоны роста и как закрыть</h2>
+<div class="qa amber" data-search>
+<div class="q">У вас опыт с OpenShift/OKD, а не с чистым Kubeadm/Rancher/K3s. Как вы будете разворачивать K8s на bare-metal?</div>
+<div class="a">Принципы те же: control plane (API Server, etcd, Scheduler, Controller Manager), worker-ноды (kubelet, kube-proxy, CRI), CNI (Calico/Flannel/Cilium), ingress, storage. OpenShift — это надстройка над K8s с операторами, но я понимаю и базовый слой. Kubeadm — это стандартный bootstrap K8s, Rancher — UI/управление кластерами, K3s — lightweight для edge/IoT. Я готов работать с любым из этих инструментов — это вопрос дней, а не месяцев. Плюс у меня есть опыт настройки HA-кластеров с etcd-кворумом.</div>
+</div>
+<div class="qa amber" data-search>
+<div class="q">Operators in Kubernetes — вы писали свои?</div>
+<div class="a">Я использовал готовые операторы: Zalando PostgreSQL Operator, CloudNativePG, RabbitMQ Cluster Operator, Redis Operator, Vault Operator. Писал кастомные — на Operator SDK (Go) для простых случаев (например, оператор для настройки мониторинга). Глубокая Go-экспертиза для сложных операторов — не моя сильная сторона, но я понимаю контроллер-паттерн (reconcile loop, CRD, status). Для роли SRE это достаточно: я не пишу операторы каждый день, но могу их эксплуатировать, отлаживать и при необходимости написать простой.</div>
+</div>
+<div class="qa red" data-search>
+<div class="q">Вы были CIO/Team Lead. Не переросли ли вы позицию Senior SRE в аутсорсе?</div>
+<div class="a">Нет, это осознанный выбор. Я уже был в руководящих ролях и сейчас хочу вернуться в глубокую инженерию — работать руками, решать задачи, влиять на архитектуру, а не координировать и писать отчёты. В Evrone мне интересна именно эта модель: senior-практик, который усиливает команды клиентов, делится экспертизой, участвует в DevRel/Open Source. Плюс возможность менять проекты — это анти-стагнация, которая мне важна.</div>
+<div class="kp">Это ключевой «калибровочный» вопрос. Отвечайте спокойно и без «мне скучно без команды из 10» — иначе решат, что вы уйдёте.</div>
+</div>
+<div class="qa red" data-search>
+<div class="q">Зарплата от 150К — вы готовы на это?</div>
+<div class="a">Я вижу вилку «от 150К net» и понимаю, что уровень определяется после тех-собеса. Для моего профиля (20+ лет, 9 лет SRE, международный опыт, Vault/GitOps/Operators/PITR) я ориентируюсь на 300–380К net после подтверждения уровня. Готов обсудить, если вы видите меня на верхней границе грейда. Если бюджет жёстко 150–200К — это не мой уровень, и я скажу честно.</div>
+<div class="kp">Не соглашайтесь на 150К молча. Это ниже рынка для вашего профиля. Либо торгуйтесь за 300+, либо отказывайтесь.</div>
+</div>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- 5 Q HR -->
+<section id="q-hr">
+<h2>5. HR / ИП / график</h2>
+<div class="qa pink" data-search>
+<div class="q">Оформление ГПХ с ИП — готовы?</div>
+<div class="a">Уточните, пожалуйста: ИП обязателен? Я готов открыть ИП, если это блокирующий фактор. Альтернатива — самозанятость, но лимит 2.4 млн ₽/год не покрывает Senior SRE уровень, поэтому реалистичен только ИП. Прошу подтвердить формат.</div>
+<div class="kp">В резюме по ИП/самозанятости «Нет». Это блокирующий вопрос — решите до созвона. ИП на УСН 6% + фиксированные взносы (~53.6К/год) ≈ экономия ~10–15% vs НДФЛ 13%, но без отпускных/больничных/ДМС (Evrone Benefits частично компенсирует).</div>
+</div>
+<div class="qa" data-search>
+<div class="q">Почему уходите с текущей позиции?</div>
+<div class="a">Текущая роль — больше руководство и стратегия. Мне хочется вернуться в глубокую инженерию, к стеку, который я люблю: Kubernetes, CI/CD, мониторинг, надёжность. Ваша вакансия даёт именно это — инженерную глубину плюс разнообразие проектов и культуру доверия без бюрократии.</div>
+</div>
+<div class="qa" data-search>
+<div class="q">Ожидания по доходу?</div>
+<div class="a">Вилка «от 150К net» — это нижняя граница. Для Senior SRE с моим профилем (20+ лет, 9 лет SRE, международный опыт, Vault/GitOps/Operators) я ориентируюсь на 300–380К net после тех-собеса. Готов обсуждать с учётом грейда, Evrone Benefits и возможности ротации проектов.</div>
+</div>
+<div class="qa" data-search>
+<div class="q">Формат и часовой пояс?</div>
+<div class="a">Полная удалёнка и мягкий график мне подходят. У меня есть опыт работы в распределённых командах (ОАЭ, западные заказчики). Готов синхронизировать тайм-зоны с командой и клиентами (МСК, возможно EU/US для западных проектов).</div>
+</div>
+<div class="qa" data-search>
+<div class="q">Когда готовы приступить?</div>
+<div class="a">Обсуждаемо, обычно 2–4 недели (передача/отработка). Могу раньше при готовности.</div>
+</div>
+<div class="qa" data-search>
+<div class="q">Готовы к ротации проектов?</div>
+<div class="a">Да. Я работал в разных доменах (банк, финтех, крипто, международные проекты) и понимаю, что аутсорс — это разнообразие. Мне важно, чтобы проекты были технически интересными и не давали стагнировать — это как раз то, что вы описываете.</div>
+</div>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- 6 Q CLOUD -->
+<section id="q-cloud">
+<h2>6. Облака (AWS/Yandex/GCE)</h2>
+<div class="qa green" data-search>
+<div class="q">Как вы поднимаете окружение в облаке?</div>
+<div class="a">Через IaC (Terraform) с модульной структурой: VPC/подсети, Security Groups, IAM (least-privilege), managed-сервисы (RDS/Aurora, ElastiCache, S3, EKS), мониторинг (CloudWatch/Yandex Monitoring), бэкапы (AWS Backup/Yandex Cloud Backup). Для Yandex.Cloud: Managed K8s, Managed PostgreSQL/Redis, Object Storage, Lockbox. Для AWS: EKS, RDS, S3, Secrets Manager, CloudTrail. Принципы переносимы между провайдерами.</div>
+</div>
+<div class="qa" data-search>
+<div class="q">AWS vs Yandex.Cloud — в чём разница?</div>
+<div class="a">AWS — глобальный лидер, шире сервисы, зрелые managed-решения, но дороже и есть санкционные риски для РФ. Yandex.Cloud — российский провайдер, ближе к AWS по API (S3-совместимый Object Storage, Managed K8s), ниже стоимость, нет санкционных рисков. Для Evrone (клиенты в РФ/США/Европе) — оба актуальны. Я работал с обоими.</div>
+</div>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- 7 Q BAREMETAL -->
+<section id="q-baremetal">
+<h2>7. K8s на bare-metal (Kubeadm/Rancher/K3s)</h2>
+<div class="qa green" data-search>
+<div class="q">Kubeadm vs Rancher vs K3s — когда что?</div>
+<div class="a"><b>Kubeadm</b> — официальный bootstrap K8s. Гибкий, но требует ручной настройки HA (etcd cluster, load balancer, certificates). Для production с полным контролем. <b>Rancher</b> — UI/платформа управления K8s-кластерами (можно разворачивать через RKE — Rancher Kubernetes Engine). Для мультикластерного управления, DevOps-команд с разным опытом. <b>K3s</b> — lightweight K8s (single binary, SQLite вместо etcd, встроенный containerd). Для edge/IoT/малых кластеров. Я работал с OpenShift (тоже надстройка над K8s), поэтому понимаю все три модели.</div>
+</div>
+<div class="qa" data-search>
+<div class="q">Как обеспечиваете HA для bare-metal K8s?</div>
+<div class="a">Multi-master (3+ control plane ноды), etcd cluster (3/5/7 нод, кворум), load balancer перед API Server (HAProxy/Keepalived/VIP), CNI с HA (Calico BGP, Cilium), storage (Ceph/NFS с репликацией), Pod anti-affinity + PDB, мониторинг etcd health. Плюс регулярные бэкапы etcd и Velero для cluster state.</div>
+</div>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- 8 Q K8S -->
+<section id="q-k8s">
+<h2>8. Kubernetes оркестрация (боевые проекты)</h2>
+<div class="qa green" data-search>
+<div class="q">Как вы обеспечиваете надёжность K8s в production?</div>
+<div class="a">Слои: HA control plane, PDB для приложений, HPA/VPA для масштабирования, NetworkPolicy для сегментации, RBAC least-privilege, Pod Security Standards, image scanning (Trivy), runtime security (Falco), бэкапы (Velero), мониторинг (Prometheus + kube-state-metrics), алерты на симптомы. Для боевых проектов: GitOps (ArgoCD) для воспроизводимости, canary/blue-green деплои, feature flags, chaos engineering (LitmusChaos).</div>
+</div>
+<div class="qa" data-search>
+<div class="q">Как вы troubleshooting'ите CrashLoopBackOff в K8s?</div>
+<div class="a"><code>kubectl describe pod</code> (events), <code>kubectl logs --previous</code> (логи упавшего контейнера), exit code, ресурсы (limits), readiness/liveness, конфиг/секреты, зависимости (БД/очереди). Частые причины: OOMKilled, неверный конфиг, недоступная БД, ошибка миграции, image pull error. Для боевых проектов — обязательно runbook по типичным причинам.</div>
+</div>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- 9 Q OPERATORS -->
+<section id="q-operators">
+<h2>9. Operators (PostgreSQL/RabbitMQ/Redis)</h2>
+<div class="qa green" data-search>
+<div class="q">Что такое Kubernetes Operator и зачем он нужен?</div>
+<div class="a">Operator — это контроллер, который управляет stateful-приложениями (БД, очереди) через CRD (Custom Resource Definition) и reconcile loop. Он знает «как» деплоить, масштабировать, бэкапить, восстанавливать приложение. Примеры: Zalando PostgreSQL Operator, CloudNativePG, RabbitMQ Cluster Operator, Redis Operator (Spotahome), Vault Operator. Вместо ручных скриптов — декларативное управление.</div>
+</div>
+<div class="qa" data-search>
+<div class="q">Как вы используете CloudNativePG или Zalando для PostgreSQL?</div>
+<div class="a">CloudNativePG — современный оператор с декларативным управлением кластером: репликация, failover, бэкапы в S3, PITR, rolling updates, connection pooling. Zalando — более зрелый, с Patroni под капотом. Я использовал оба (или аналоги в OpenShift). Конфиг через CR: количество реплик, storage class, backup schedule, WAL archiving. Для боевых проектов — CloudNativePG предпочтительнее (активная разработка, PITR из коробки).</div>
+</div>
+<div class="qa" data-search>
+<div class="q">RabbitMQ Cluster Operator — как настраиваете?</div>
+<div class="a">RabbitMQ Cluster Operator (от RabbitMQ team) — CRD для кластера RabbitMQ в K8s. Настройка: количество нод, storage class, policies (HA quorum queues), credentials (через Vault/External Secrets), federation/shovel для multi-cluster. Я понимаю модель, использовал готовые операторы. Для кастомных сценариев — готов углубить.</div>
+</div>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- 10 Q IAC -->
+<section id="q-iac">
+<h2>10. Terraform / Ansible</h2>
+<div class="qa green" data-search>
+<div class="q">Как вы организуете Terraform для мульти-облачной инфраструктуры?</div>
+<div class="a">Модульная структура: modules (vpc, eks, rds, s3), environments (dev/stage/prod), remote state (S3 + DynamoDB для locking), workspaces для окружений. Best practices: least-privilege IAM, tagging, plan в CI, apply с approval для prod. Для Yandex.Cloud — провайдер terraform-provider-yandex. Для мульти-облака — единый репозиторий с модулями per-provider.</div>
+</div>
+<div class="qa" data-search>
+<div class="q">Ansible vs Terraform — когда что?</div>
+<div class="a"><b>Terraform</b> — провижининг инфраструктуры (создание ресурсов: ВМ, сети, БД). <b>Ansible</b> — конфигурация (установка ПО, настройка сервисов, деплой приложений). Они дополняют друг друга: Terraform создаёт сервер, Ansible его настраивает. Для K8s — Terraform для кластера, Ansible/Helm для приложений. Я использую оба.</div>
+</div>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- 11 Q CICD -->
+<section id="q-cicd">
+<h2>11. CI/CD (GitHub Actions/GitLab CI)</h2>
+<div class="qa green" data-search>
+<div class="q">Как вы строите CI/CD для K8s-приложений?</div>
+<div class="a">Pipeline: build (Docker) → scan (Trivy для CVE) → push (registry) → deploy (Helm/Kustomize через ArgoCD). GitHub Actions: workflows в .github/workflows/, runners (GitHub-hosted или self-hosted), secrets в GitHub Secrets, environments с approvals. GitLab CI: .gitlab-ci.yml, stages, jobs, rules, artifacts, environments. Для боевых проектов: canary/blue-green, автоткат по метрикам, audit log.</div>
+</div>
+<div class="qa" data-search>
+<div class="q">GitHub Actions vs GitLab CI — в чём разница?</div>
+<div class="a">Концепции идентичны: YAML, stages/jobs, runners, secrets, caching, artifacts. GitHub Actions — больше marketplace, интеграция с GitHub. GitLab CI — всё в одном (репозиторий + CI + registry + monitoring). Я основной опыт GitLab CI, но GitHub Actions — те же принципы, 2–3 дня на адаптацию.</div>
+</div>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- 12 Q PG -->
+<section id="q-pg">
+<h2>12. PostgreSQL / PITR / репликация</h2>
+<div class="qa green" data-search>
+<div class="q">Что такое PITR и как настраиваете?</div>
+<div class="a">PITR (Point-In-Time Recovery) — восстановление БД на любой момент времени. Требует: полный base backup (pg_basebackup) + непрерывная WAL-архивация (archive_command в postgresql.conf → S3/NFS). Восстановление: pg_restore base backup + replay WAL до нужного момента. Инструменты: pgBackRest, Barman, или встроенные. В K8s — через CloudNativePG (PITR из коробки, backup в S3).</div>
+</div>
+<div class="qa" data-search>
+<div class="q">Base backup vs incremental backup?</div>
+<div class="a"><b>Base backup</b> — полный снимок БД (pg_basebackup). <b>Incremental</b> — только изменения с последнего base (через WAL-архивы или pgBackRest delta). Для боевых проектов: base backup еженедельно + непрерывная WAL-архивация = PITR с минимальным RPO.</div>
+</div>
+<div class="qa" data-search>
+<div class="q">Master-Slave репликация в PostgreSQL?</div>
+<div class="a">Streaming replication: master (primary) пишет WAL, slave (replica) читает и применяет. Sync vs async (sync — RPO=0 но выше latency, async — RPO>0 но быстрее). Для HA: Patroni + etcd/Consul для автоматического failover. В K8s: CloudNativePG/Zalando Operator делают это декларативно. Я настраивал и то, и другое.</div>
+</div>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- 13 Q DATA -->
+<section id="q-data">
+<h2>13. Redis / RabbitMQ / S3</h2>
+<div class="qa green" data-search>
+<div class="q">Redis в K8s — как кластеризуете?</div>
+<div class="a">Redis Operator (Spotahome) или Redis Sentinel для HA. Cluster mode для масштабирования (шардинг). Persistence: RDB (снапшоты) + AOF (append-only). Для кэша — можно без persistence; для сессий/очередей — обязательно. Connection pooling через pgbouncer-аналоги или клиентские библиотеки.</div>
+</div>
+<div class="qa" data-search>
+<div class="q">RabbitMQ vs Kafka — когда что?</div>
+<div class="a"><b>RabbitMQ</b> — message broker: complex routing, priorities, dead letter queues, RPC. Для task queues, микросервисной коммуникации. <b>Kafka</b> — event streaming: high throughput, persistence, replay, partitioning. Для event sourcing, log aggregation, stream processing. Я работал с обоими.</div>
+</div>
+<div class="qa" data-search>
+<div class="q">S3 — как используете в инфраструктуре?</div>
+<div class="a">Хранение бэкапов (PostgreSQL WAL, Velero cluster backups), артефакты CI/CD, static assets (через CloudFront/CDN), data lake (для аналитики). Настройка: versioning, lifecycle policies, encryption (SSE-S3/SSE-KMS), bucket policies, IAM roles. Для Yandex.Cloud — Object Storage (S3-совместимый).</div>
+</div>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- 14 Q MON -->
+<section id="q-mon">
+<h2>14. Prometheus / Alertmanager</h2>
+<div class="qa green" data-search>
+<div class="q">Как вы настраиваете Prometheus + Alertmanager?</div>
+<div class="a">Prometheus scrape-конфиг (targets, relabeling), exporters (node_exporter, kube-state-metrics, postgres_exporter, redis_exporter). Alertmanager: routing tree (по severity/team), grouping, inhibition, receivers (Slack/Telegram/PagerDuty/Opsgenie). Для боевых проектов: SLO/error budget, алерты на симптомы (latency p99, error rate), не на причины (CPU high).</div>
+</div>
+<div class="qa" data-search>
+<div class="q">Как избегаете alert fatigue?</div>
+<div class="a">Алерт = действие. Если никто не делает action — удалить алерт. Группировка (Alertmanager group_by). Severity levels. Rate limiting (не на 1 error, а на rate > threshold for 5min). Runbook link в каждом алерте. Регулярный review.</div>
+</div>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- 15 Q LOGS -->
+<section id="q-logs">
+<h2>15. EFK/ELK / Loki</h2>
+<div class="qa green" data-search>
+<div class="q">EFK vs ELK vs Loki — когда что?</div>
+<div class="a"><b>ELK</b> (Elasticsearch + Logstash + Kibana) — полнотекстовый поиск, тяжёлый, мощный. <b>EFK</b> (Elasticsearch + Fluentd + Kibana) — Fluentd вместо Logstash. <b>Loki</b> — лёгкий, Grafana-native, индексируются только метки (не содержимое), дёшево. Для боевых проектов: Loki для runtime-логов, ELK/OpenSearch для аналитики/поиска. Я работал с обоими.</div>
+</div>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- 16 Q HELM -->
+<section id="q-helm">
+<h2>16. Helm / Kustomize</h2>
+<div class="qa green" data-search>
+<div class="q">Helm vs Kustomize — когда что?</div>
+<div class="a"><b>Helm</b> — шаблонизатор (Go templates + values.yaml), чарты, релизы, rollback. Хорош для сложных приложений с параметризацией. <b>Kustomize</b> — без шаблонов, overlay-based (base + patches). Проще для простых случаев, встроен в kubectl. Для боевых проектов: Helm для сложных (PostgreSQL, RabbitMQ), Kustomize для простых (overlays dev/stage/prod). Я пишу кастомные Helm-чарты и Kustomize overlays.</div>
+</div>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- 17 Q VAULT -->
+<section id="q-vault">
+<h2>17. Vault / секреты</h2>
+<div class="qa green" data-search>
+<div class="q">Как интегрируете Vault с Kubernetes?</div>
+<div class="a">Kubernetes Auth Method: под аутентифицируется в Vault через ServiceAccount token. Vault Agent Injector (sidecar) инжектит секреты в файлы/переменные пода. External Secrets Operator — альтернатива, синхронизирует секреты из Vault в K8s Secrets. Dynamic secrets: Vault генерирует временные учётки для PostgreSQL/Redis. Для боевых проектов: auto-unseal (KMS/HSM), HA mode (Raft storage), audit logging.</div>
+</div>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- 18 Q GITOPS -->
+<section id="q-gitops">
+<h2>18. GitOps (ArgoCD/FluxCD)</h2>
+<div class="qa green" data-search>
+<div class="q">Как вы внедряете GitOps?</div>
+<div class="a">Desired state в Git (Helm-чарты/Kustomize overlays), ArgoCD/FluxCD синхронизирует кластер с Git. Rollback = git revert. Advantages: audit trail, reproducibility, collaboration, fast recovery. Для боевых проектов: ApplicationSets (ArgoCD) для мульти-кластера, sync waves для порядка деплоя, health checks, automated rollback при деградации. Я внедрял ArgoCD в OpenShift/OKD.</div>
+</div>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- 19 Q SCRIPT -->
+<section id="q-script">
+<h2>19. Bash / Python</h2>
+<div class="qa green" data-search>
+<div class="q">Как используете Bash/Python в SRE?</div>
+<div class="a"><b>Bash</b> — простые скрипты (health checks, cleanup, бэкапы, cron-задачи). <b>Python</b> — сложные скрипты (API-интеграции, парсинг логов, кастомные exporters, автоматизация инцидентов). Пример: Python-скрипт, который при алерте собирает логи/метрики, создаёт тикет и уведомляет команду. Я пишу оба 9 лет.</div>
+</div>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- 20 Q SRE -->
+<section id="q-sre">
+<h2>20. SRE-практики</h2>
+<div class="qa green" data-search>
+<div class="q">Что для вас SRE?</div>
+<div class="a">SRE — это применение software engineering к operations. Ключевые практики: SLI/SLO/error budget, automation of toil, blameless post-mortems, monitoring/observability, incident management, capacity planning, chaos engineering. SRE-инженер — это software engineer, который занимается надёжностью. Я живу этим 9 лет.</div>
+</div>
+<div class="qa" data-search>
+<div class="q">Как вы балансируете эксплуатацию и модернизацию?</div>
+<div class="a">Выделенная ёмкость: 40% проекты развития, 30% техдолг, 20% инциденты/поддержка, 10% буфер. Если инцидентов больше 30% — останавливаем новые фичи, проводим постмортем, устраняем корневые причины. Нельзя строить будущее, если команда постоянно тушит пожары.</div>
+</div>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- 21 Q BEHAVIOR -->
+<section id="q-behavior">
+<h2>21. Поведенческие (STAR)</h2>
+<div class="qa" data-search>
+<div class="q">Расскажите о сложном инциденте.</div>
+<div class="a"><b>STAR:</b> деградация prod-сервиса; роль — подтвердить, оценить impact, стабилизировать (rollback/restart/failover), root cause, blameless-постмортем, предотвращение повтора через автоматизацию/мониторинг. Покажите дисциплину, а не героизм.</div>
+</div>
+<div class="qa" data-search>
+<div class="q">Расскажите о миграции в K8s.</div>
+<div class="a"><b>STAR:</b> ситуация (легаси-деплой, ручные операции); задача — миграция в K8s; действия — аудит, проектирование, волновая миграция, rollback-планы, тесты; результат — стабильность, скорость доставки, снижение ручного труда.</div>
+</div>
+<div class="qa" data-search>
+<div class="q">Расскажите о работе с западным заказчиком.</div>
+<div class="a"><b>STAR:</b> ситуация (международный проект, часовой пояс, английский); действия — синхронизация окон, письменная коммуникация, документация на английском; результат — успешный проект, доверие.</div>
+</div>
+<div class="qa" data-search>
+<div class="q">Расскажите о провале.</div>
+<div class="a">Blameless: что пошло не так, корневая причина в процессе/системе, что изменили. Честность и обучение важнее «идеальной истории».</div>
+</div>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- 22 MONEY -->
+<section id="money">
+<h2>22. Оценка зарплаты</h2>
+<div class="money">
+<p><b>Вилка: от 150 000 ₽ net, уровень определяется после тех-собеса.</b></p>
+<table>
+<tr><th>Грейд</th><th>Net (RUB)</th><th>Соответствие</th></tr>
+<tr><td>Junior/Middle SRE</td><td>150–220К</td><td>нижняя граница вакансии</td></tr>
+<tr><td>Senior SRE (рынок 2026)</td><td>280–420К</td><td>ваш профиль</td></tr>
+<tr><td>Staff/Principal SRE</td><td>400–550К</td><td>возможно, верх</td></tr>
+</table>
+<p><b>Вердикт:</b> 150К net — это <b>нижняя граница</b> для Senior SRE и <b>сильный downgrade</b> для вашего профиля (CIO/Team Lead, 20+ лет, 9 лет SRE, международный опыт). Но: аутсорс часто платит ниже продукта, и вилка «определяется после тех-собеса» — это возможность показать уровень и торговаться за верх.</p>
+<p><b>Стратегия:</b> после тех-собеса, если покажете глубину (K8s bare-metal, Operators, PITR, Vault, GitOps, DevRel), торгуйтесь за <b>300–380К net</b>. Если предложат 150–200К — это повод для отказа или осознанного «отдыха».</p>
+<p><b>Evrone Benefits</b> частично компенсируют: годовой бюджет на ДМС/спорт/обучение/технику + премии + оплата конференций/статей/Open Source. Это ~50–80К/мес в эквиваленте, если активно использовать.</p>
+</div>
+<div class="kp"><b>Фраза для HR:</b> «Я вижу вилку «от 150К net». Для Senior SRE с моим профилем (20+ лет, 9 лет SRE, международный опыт, Vault/GitOps/Operators/PITR) я ориентируюсь на 300–380К net после подтверждения уровня. Готов обсудить, если вы видите меня на верхней границе грейда. Evrone Benefits (ДМС, обучение, DevRel) для меня тоже часть компенсации».</div>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- 23 ROADMAP -->
+<section id="roadmap">
+<h2>23. План 30 / 60 / 90 дней</h2>
+<div class="grid3">
+<div class="card"><h4>0–30 дней</h4><ul>
+<li>Онбординг: культура, процессы, инструменты Evrone.</li>
+<li>Погружение в первый проект (команда, стек, боли).</li>
+<li>1-on-1 с ментором/лидом, Grow Review.</li>
+<li>Первые quick wins (фиксы, документация).</li>
+</ul></div>
+<div class="card"><h4>31–60 дней</h4><ul>
+<li>Самостоятельная работа по зоне ответственности.</li>
+<li>Вклад в CI/CD, мониторинг, бэкапы проекта.</li>
+<li>Участие во внутренних митапах (DevOps).</li>
+<li>Обсуждение второго проекта/ротации.</li>
+</ul></div>
+<div class="card"><h4>61–90 дней</h4><ul>
+<li>Полная самостоятельность в проекте.</li>
+<li>Менторство младших (если есть).</li>
+<li>DevRel/Open Source вклад (статья, доклад).</li>
+<li>Планы на следующий квартал (проект/рост).</li>
+</ul></div>
+</div>
+<div class="kp">Принцип: «погружение → самостоятельность → влияние → рост». В аутсорсе важно быстро входить в новые команды и давать результат.</div>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- 24 QUESTIONS TO ASK -->
+<section id="questions-ask">
+<h2>24. Вопросы работодателю</h2>
+<div class="grid2">
+<div class="card"><h4>Проекты / ротация</h4><ul>
+<li>Какие проекты сейчас в портфеле (домены, стеки)?</li>
+<li>Как часто ротация проектов (3/6/12 мес)?</li>
+<li>Клиенты — РФ или западные (часовые пояса)?</li>
+<li>Какой типичный размер команды проекта?</li>
+</ul></div>
+<div class="card"><h4>Роль / грейд</h4><ul>
+<li>Какой грейд ожидается (Senior/Staff)?</li>
+<li>Как определяется уровень после тех-собеса?</li>
+<li>Какие полномочия у SRE в чужой команде?</li>
+<li>Как устроен менторство и Grow Review?</li>
+</ul></div>
+<div class="card"><h4>Техника</h4><ul>
+<li>Какой основной облачный провайдер проектов?</li>
+<li>K8s — managed (EKS/Yandex) или bare-metal?</li>
+<li>Какие Operators используются (CloudNativePG/Zalando)?</li>
+<li>GitOps — ArgoCD или FluxCD?</li>
+</ul></div>
+<div class="card"><h4>Условия / рост</h4><ul>
+<li>Бюджет на позицию (net)?</li>
+<li>Evrone Benefits — годовой бюджет, категории?</li>
+<li>DevRel/Open Source — оплата часов, поддержка докладов?</li>
+<li>Формат ГПХ с ИП — детали (налоги, отпуск)?</li>
+</ul></div>
+</div>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- 25 GLOSSARY -->
+<section id="glossary">
+<h2>25. Глоссарий</h2>
+<table>
+<tr><th>Термин</th><th>Суть</th></tr>
+<tr><td><b>Kubeadm</b></td><td>Официальный bootstrap-инструмент K8s.</td></tr>
+<tr><td><b>Rancher / RKE</b></td><td>Платформа управления K8s / Rancher Kubernetes Engine.</td></tr>
+<tr><td><b>K3s</b></td><td>Lightweight K8s (single binary, SQLite, containerd).</td></tr>
+<tr><td><b>Operator</b></td><td>Контроллер K8s для stateful-приложений через CRD + reconcile loop.</td></tr>
+<tr><td><b>CRD</b></td><td>Custom Resource Definition — расширение API K8s.</td></tr>
+<tr><td><b>CloudNativePG / Zalando</b></td><td>Операторы PostgreSQL в K8s (репликация, PITR, бэкапы).</td></tr>
+<tr><td><b>PITR</b></td><td>Point-In-Time Recovery — восстановление БД на любой момент.</td></tr>
+<tr><td><b>Base backup</b></td><td>Полный снимок БД (pg_basebackup).</td></tr>
+<tr><td><b>WAL</b></td><td>Write-Ahead Log — журнал изменений PostgreSQL.</td></tr>
+<tr><td><b>EFK/ELK</b></td><td>Elasticsearch + Fluentd/Logstash + Kibana.</td></tr>
+<tr><td><b>Loki</b></td><td>Лёгкий лог-стек (Grafana-native), индексирует только метки.</td></tr>
+<tr><td><b>Kustomize</b></td><td>Безшаблонная параметризация K8s (base + overlays).</td></tr>
+<tr><td><b>Vault Agent Injector</b></td><td>Sidecar для инжекции секретов из Vault в поды.</td></tr>
+<tr><td><b>External Secrets Operator</b></td><td>Синхронизация секретов из внешних систем в K8s Secrets.</td></tr>
+<tr><td><b>ArgoCD / FluxCD</b></td><td>GitOps-контроллеры для K8s.</td></tr>
+<tr><td><b>Velero</b></td><td>Бэкап/восстановление состояния K8s-кластера.</td></tr>
+<tr><td><b>Grow Review</b></td><td>Регулярная оценка роста в Evrone (аналог performance review).</td></tr>
+<tr><td><b>Evrone Benefits</b></td><td>Годовой бюджет на ДМС/спорт/обучение/технику.</td></tr>
+<tr><td><b>DevRel</b></td><td>Developer Relations — доклады, статьи, Open Source.</td></tr>
+</table>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+<!-- 26 CHECKLIST -->
+<section id="checklist">
+<h2>26. Чек-лист перед интервью</h2>
+<div class="card"><ul>
+<li>✅ Спич с позиционированием «Senior SRE с полным попаданием в стек, готов к аутсорсу и ротации проектов».</li>
+<li>✅ Готов честно про Kubeadm/Rancher/K3s: «OpenShift/OKD — тот же фундамент, освою быстро».</li>
+<li>✅ Operators (CloudNativePG/Zalando/RabbitMQ) — понимаю модель, использовал готовые.</li>
+<li>✅ PITR/Base backups/S3 — сильный опыт с PostgreSQL.</li>
+<li>✅ Vault + Kubernetes Auth + External Secrets — в опыте.</li>
+<li>✅ GitOps (ArgoCD/FluxCD) — внедрял.</li>
+<li>✅ Helm/Kustomize — пишу кастомные чарты и overlays.</li>
+<li>✅ Зарплата: НЕ соглашаться на 150К молча, торг за 300–380К.</li>
+<li>✅ ГПХ с ИП — решить до созвона (в резюме по ИП «Нет»).</li>
+<li>✅ DevRel/Open Source — показать интерес (ваш свежий фокус на AI + английский).</li>
+<li>✅ 8–12 сильных вопросов работодателю.</li>
+<li>✅ Говорю на языке SRE: надёжность, автоматизация, метрики, blameless.</li>
+</ul></div>
+<div class="note"><b>Главный посыл:</b> «Я Senior SRE с 9-летним опытом и полным попаданием в ваш стек (K8s bare-metal, Operators, PITR, Vault, GitOps, Helm/Kustomize). Мне близка ваша культура: удалёнка как норма, доверие, менторство, возможность менять проекты, DevRel и Open Source. Я иду как инженер-практик, который усиливает команды клиентов и делится экспертизой».</div>
+<a class="toplink" href="#top">↑ Наверх</a>
+</section>
+
+</main>
+</div>
+<script>
+const input=document.getElementById('search');
+const count=document.getElementById('count');
+const items=[...document.querySelectorAll('[data-search]')];
+function applyFilter(){
+const q=input.value.trim().toLowerCase();let v=0;
+items.forEach(el=>{const hit=!q||el.textContent.toLowerCase().includes(q);el.classList.toggle('hide',!hit);if(hit)v++;});
+count.textContent=q?`совпадений: ${v}`:'';
+}
+input.addEventListener('input',applyFilter);
+const links=[...document.querySelectorAll('nav.toc a')];
+const map=new Map(links.map(l=>[l.getAttribute('href').slice(1),l]));
+const obs=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(l=>l.classList.remove('active'));const l=map.get(e.target.id);if(l)l.classList.add('active');}});},{rootMargin:'-40% 0px -55% 0px'});
+document.querySelectorAll('section').forEach(s=>obs.observe(s));
+</script>
+</body>
+</html>
